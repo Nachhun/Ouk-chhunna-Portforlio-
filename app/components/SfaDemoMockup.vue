@@ -53,7 +53,7 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold tracking-tight text-white">Sales Force Automation (SFA)</span>
-            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-gray-300">1,088 commits</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-gray-300">Web/PWA</span>
           </div>
           <p class="text-[10px] text-gray-400">Phnom Penh &amp; Provinces · Field Visits, Stock Aging &amp; ASM</p>
         </div>
