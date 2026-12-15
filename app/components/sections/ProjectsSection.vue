@@ -81,7 +81,8 @@
                   <!-- Live Demo CTA Button for Interactive Demo Projects (Prominent placement) -->
                   <div v-if="project.hasInteractiveDemo" class="mb-8 flex flex-wrap items-center gap-3">
                     <a
-                      :href="project.demoUrl || 'https://afc-direct-sales-demo.vercel.app'"
+                      v-if="project.demoUrl"
+                      :href="project.demoUrl"
                       target="_blank"
                       rel="noopener"
                       class="inline-flex items-center gap-2.5 bg-ink text-white font-display font-bold text-xs sm:text-sm tracking-[0.08em] uppercase px-6 py-3.5 rounded-full hover:bg-ink/85 active:scale-98 transition-all shadow-md hover:shadow-lg group"
@@ -106,7 +107,7 @@
                       <span>Demo Repo</span>
                     </a>
                     <span class="inline-flex items-center gap-1.5 text-xs font-mono text-ink-muted bg-white border border-border px-3 py-2 rounded-full shadow-xs">
-                      ⚡ 100% Synthetic Demo
+                      ⚡ 100% Synthetic Interactive Demo
                     </span>
                   </div>
 
@@ -143,8 +144,14 @@
                 <div class="project-image-wrap">
                   <!-- Custom Interactive High-Fidelity Demo for Project 01 -->
                   <DirectSalesDemoMockup
-                    v-if="project.hasInteractiveDemo"
+                    v-if="project.demoComponent === 'direct-sales'"
                     :demo-url="project.demoUrl || 'http://localhost:3001'"
+                  />
+
+                  <!-- Custom Interactive High-Fidelity Demo for Project 02 (SFA) -->
+                  <SfaDemoMockup
+                    v-else-if="project.demoComponent === 'sfa'"
+                    :demo-url="project.demoUrl || '/sfa-demo.html'"
                   />
 
                   <!-- Standard Mockup placeholder for other projects -->
@@ -228,6 +235,7 @@
 
 <script setup lang="ts">
 import DirectSalesDemoMockup from '~/components/DirectSalesDemoMockup.vue'
+import SfaDemoMockup from '~/components/SfaDemoMockup.vue'
 
 interface Project {
   id: string
@@ -244,6 +252,7 @@ interface Project {
   mockupBg: string
   url?: string
   hasInteractiveDemo?: boolean
+  demoComponent?: 'direct-sales' | 'sfa'
   demoUrl?: string
   githubDemoUrl?: string
 }
@@ -273,18 +282,19 @@ const projects: Project[] = [
     hasMap: true,
     mockupBg: '#0b132b',
     hasInteractiveDemo: true,
+    demoComponent: 'direct-sales',
     demoUrl: 'https://afc-direct-sales-demo.vercel.app',
     githubDemoUrl: 'https://github.com/Nachhun/afc-direct-sales-demo',
   },
   {
     id: '02',
-    title: 'GT Field Sales & Inventory Management Platform',
+    title: 'Sales Force Automation Management System',
     type: 'Web Application + PWA',
     commits: '1,088 Commits',
     description:
-      'Developed a General Trade Sales Force Automation (SFA) Web/PWA Platform covering store visits, stock counting, route execution, and geolocation-verified tracking without native apps.',
+      'Developed a Sales Force Automation (SFA) Management System Web/PWA Platform covering store visits, stock counting, route execution, and geolocation-verified tracking without native apps.',
     bullets: [
-      'Developed a General Trade Sales Force Automation Web/PWA Platform.',
+      'Developed a Sales Force Automation (SFA) Management System Web/PWA Platform.',
       'Built workflows covering store visits, sales orders, inventory management, route execution, customer/store information, and sales-representative tracking.',
       'Implemented GPS and geolocation functionality for routes, store arrival, visit duration, and field activities.',
       'Developed stock counting, stock aging, expiry monitoring, damaged/returned SKU management, and reorder management.',
@@ -297,9 +307,12 @@ const projects: Project[] = [
     tech: ['Nuxt 3/4', 'Vue 3', 'TypeScript', 'Tailwind CSS', 'Laravel', 'PHP', 'MySQL', 'GPS', 'GIS'],
     role: 'Full-Stack Developer / System Architect',
     impact: '1,088 Git production commits; eliminated manual paper reporting across field sales operations.',
-    confidential: true,
+    confidential: false,
     hasMap: true,
-    mockupBg: '#F8FAFC',
+    mockupBg: '#0d1424',
+    hasInteractiveDemo: true,
+    demoComponent: 'sfa',
+    demoUrl: '/sfa-demo.html',
   },
   {
     id: '03',

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Force Automation Management System — Interactive Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F6FA;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --brand: #D44A1C;
+      --blue: #2563EB;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --red: #EF4444;
+      --sidebar: #0F172A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Demo Banner */
+    .demo-banner {
+      background: #0B1120;
+      color: #E2E8F0;
+      padding: 8px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .demo-banner-left { display: flex; align-items: center; gap: 10px; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16,185,129,0.16); color: #34D399;
+      border: 1px solid rgba(16,185,129,0.35);
+      padding: 2px 9px; border-radius: 999px; font-weight: 600; font-size: 11px;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .back-link {
+      color: #93C5FD; text-decoration: none; font-weight: 600;
+      padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.08);
+    }
+    .back-link:hover { background: rgba(255,255,255,0.16); color: #fff; }
+
+    /* App Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      flex: 1;
+    }
+
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar);
+      color: #CBD5E1;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .brand-box {
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #D44A1C, #F59E0B);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-family: 'Manrope'; font-weight: 800; font-size: 14px;
+    }
+    .brand-title { font-family: 'Manrope'; font-weight: 800; font-size: 13.5px; color: #fff; line-height: 1.2; }
+    .brand-sub { font-size: 10.5px; color: #94A3B8; }
+
+    .nav-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+      color: #64748B; padding: 0 8px 6px;
+    }
+    .nav-list { list-style: none; display: grid; gap: 4px; }
+    .nav-btn {
+      width: 100%; text-align: left; border: none; background: transparent;
+      color: #CBD5E1; font-family: inherit; font-size: 13px; font-weight: 500;
+      padding: 9px 11px; border-radius: 9px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .nav-btn.active { background: var(--brand); color: #fff; font-weight: 600; }
+
+    /* Main Content */
+    .main {
+      padding: 20px 24px 32px;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Mobile Tab Bar */
+    .mobile-tabs {
+      display: none;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 860px) {
+      .mobile-tabs { display: flex; }
+      .main { padding: 14px 14px 28px; }
+    }
+    .m-tab {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+    }
+    .m-tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    /* Page Header */
+    .page-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .page-head h1 { font-family: 'Manrope'; font-size: 22px; font-weight: 800; color: var(--ink); }
+    .page-head p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .filter-pills { display: flex; gap: 6px; }
+    .pill-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pill-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-family: 'Manrope'; font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--ink); }
+    .kpi-sub { font-size: 11.5px; margin-top: 3px; font-weight: 600; }
+
+    /* Layout Rows */
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; margin-bottom: 14px; }
+    .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 860px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; font-family: 'Manrope'; font-weight: 800; font-size: 14px;
+    }
+    .card-head span { font-family: 'Inter'; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+
+    /* Bar chart */
+    .bars { display: flex; align-items: flex-end; gap: 10px; height: 155px; padding-top: 16px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bar-track { width: 100%; max-width: 34px; height: 118px; background: #F1F5F9; border-radius: 6px; display: flex; align-items: flex-end; overflow: hidden; }
+    .bar-fill { width: 100%; background: linear-gradient(180deg, #2563EB, #1D4ED8); border-radius: 6px 6px 0 0; transition: height 0.35s ease; }
+    .bar-day { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    /* Rep Rows */
+    .rep-row {
+      display: flex; align-items: center; gap: 10px; padding: 9px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .rep-row:last-child { border-bottom: none; }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 11.5px; flex-shrink: 0;
+    }
+    .rep-meta { flex: 1; min-width: 0; }
+    .rep-name { font-size: 13px; font-weight: 600; }
+    .rep-zone { font-size: 11px; color: var(--muted); }
+    .prog-wrap { width: 110px; }
+    .prog-bg { height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; }
+
+    .badge {
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .b-green { background: #DCFCE7; color: #15803D; }
+    .b-amber { background: #FEF3C7; color: #B45309; }
+    .b-red { background: #FEE2E2; color: #B91C1C; }
+    .b-blue { background: #DBEAFE; color: #1D4ED8; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--border); background: #F8FAFC;
+    }
+    td { padding: 10px; border-bottom: 1px solid #F1F5F9; }
+    tr:last-child td { border-bottom: none; }
+
+    .action-btn {
+      border: none; padding: 6px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: #1E293B; }
+    .btn-brand { background: var(--brand); color: #fff; }
+    .btn-brand:hover { background: #B83E15; }
+    .btn-ok { background: #DCFCE7; color: #15803D; }
+
+    /* Map box */
+    .map-canvas {
+      background: #0B1528; border-radius: 10px; overflow: hidden; border: 1px solid #1E293B;
+      position: relative; min-height: 280px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 99;
+      background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <div class="demo-banner-left">
+      <span class="live-pill"><span class="live-dot"></span> Interactive Synthetic Demo</span>
+      <span><strong>Sales Force Automation Management System</strong> (Web/PWA · 1,088 Production Commits)</span>
+    </div>
+    <a href="/" class="back-link">← Back to Portfolio</a>
+  </div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-icon">SFA</div>
+        <div>
+          <div class="brand-title">SFA Management</div>
+          <div class="brand-sub">Web/PWA · Synthetic Demo</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-label">Modules</div>
+        <ul class="nav-list">
+          <li><button class="nav-btn active" data-view="asm">ASM Dashboard <span>Live</span></button></li>
+          <li><button class="nav-btn" data-view="gps">GPS Route &amp; Check-In <span>Map</span></button></li>
+          <li><button class="nav-btn" data-view="stock">Stock Count &amp; Expiry <span>SKU</span></button></li>
+          <li><button class="nav-btn" data-view="orders">Orders &amp; FOC Promos <span>Cart</span></button></li>
+          <li><button class="nav-btn" data-view="approvals">ASM Approvals <span>3</span></button></li>
+        </ul>
+      </div>
+
+      <div style="margin-top: auto; padding: 11px; border-radius: 10px; background: rgba(255,255,255,0.05); font-size: 11px; line-height: 1.5; color: #94A3B8;">
+        <strong style="color: #fff; display: block; margin-bottom: 2px;">Zero Confidential Data</strong>
+        All stores, reps, SKUs, and figures in this demo are 100% synthetic.
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="mobile-tabs">
+        <button class="m-tab active" data-view="asm">ASM Dashboard</button>
+        <button class="m-tab" data-view="gps">GPS Check-In</button>
+        <button class="m-tab" data-view="stock">Stock &amp; Expiry</button>
+        <button class="m-tab" data-view="orders">Orders &amp; FOC</button>
+        <button class="m-tab" data-view="approvals">Approvals (3)</button>
+      </div>
+
+      <div id="view-root"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const state = {
+      view: 'asm',
+      period: 'month',
+      selectedStop: 4,
+      checkedInStops: [1, 2, 3],
+      reordered: [],
+      approvals: [
+        { id: 'REQ-401', rep: 'Vanna P.', type: 'New Store Registration', detail: 'Sen Sok Mini Mart (GPS Verified)', status: 'Pending' },
+        { id: 'REQ-402', rep: 'Dara K.', type: 'Near-Expiry Return (6 cs)', detail: 'Mint Cool Candy Jar · Batch #2604', status: 'Pending' },
+        { id: 'REQ-403', rep: 'Sokha M.', type: 'Special FOC Tier Override', detail: 'Kandal Wholesale · Buy 20 Get 2 FOC', status: 'Pending' },
+      ],
+      cart: [
+        { sku: 'SFA-001', name: 'Assorted Fruit Pack 24ct', price: 18.5, qty: 12 },
+        { sku: 'SFA-002', name: 'Mint Cool Jar 12ct', price: 14.0, qty: 8 },
+        { sku: 'SFA-003', name: 'Milk Chewy Box 36ct', price: 22.0, qty: 5 },
+      ],
+    }
+
+    const PERIOD_DATA = {
+      month: {
+        sales: '$148,920', salesSub: '+14.2% vs target', visits: '3,420', visitsSub: '92.4% call plan',
+        hitRate: '86.4%', hitSub: '+3.8% vs last mo', dropSize: '$43.54', dropSub: '1,420 active outlets',
+        bars: [['Mon', 72], ['Tue', 85], ['Wed', 68], ['Thu', 94], ['Fri', 88], ['Sat', 96], ['Sun', 61]],
+      },
+      week: {
+        sales: '$38,450', salesSub: '+9.6% vs target', visits: '842', visitsSub: '94.1% call plan',
+        hitRate: '88.1%', hitSub: '+2.1% vs last wk', dropSize: '$45.66', dropSub: '412 outlets visited',
+        bars: [['Mon', 80], ['Tue', 76], ['Wed', 92], ['Thu', 84], ['Fri', 95], ['Sat', 89], ['Sun', 55]],
+      },
+      today: {
+        sales: '$6,840', salesSub: '91% of daily target', visits: '148', visitsSub: '148 / 160 planned',
+        hitRate: '87.8%', hitSub: '130 productive calls', dropSize: '$52.61', dropSub: '18 reps on-route',
+        bars: [['8am', 45], ['9am', 78], ['10am', 92], ['11am', 86], ['1pm', 70], ['2pm', 88], ['3pm', 64]],
+      },
+    }
+
+    const REPS = [
+      { init: 'VP', name: 'Vanna P.', zone: 'Sen Sok · Toul Kork', pct: 96, color: '#10B981' },
+      { init: 'DK', name: 'Dara K.', zone: 'Chbar Ampov · Meanchey', pct: 88, color: '#2563EB' },
+      { init: 'SM', name: 'Sokha M.', zone: 'Russey Keo · Chroy Changvar', pct: 82, color: '#D44A1C' },
+      { init: 'SR', name: 'Sophy R.', zone: 'Por Sen Chey · Kamboul', pct: 71, color: '#F59E0B' },
+      { init: 'CL', name: 'Chantha L.', zone: 'Kandal Provincial Route', pct: 62, color: '#EF4444' },
+    ]
+
+    const STOPS = [
+      { id: 1, code: 'ST-01', store: 'Sokha Mini Mart', khan: 'Sen Sok', rep: 'Vanna P.', time: '08:45 AM', order: '$420', x: 85, y: 195 },
+      { id: 2, code: 'ST-02', store: 'Kandal Wholesale', khan: 'Toul Kork', rep: 'Vanna P.', time: '09:30 AM', order: '$1,180', x: 185, y: 150 },
+      { id: 3, code: 'ST-03', store: 'Chbar Ampov Mart', khan: 'Chbar Ampov', rep: 'Dara K.', time: '10:15 AM', order: '$690', x: 295, y: 125 },
+      { id: 4, code: 'ST-04', store: 'Meanchey GT Depot', khan: 'Meanchey', rep: 'Sokha M.', time: '11:05 AM', order: '$940', x: 395, y: 80 },
+    ]
+
+    const STOCK = [
+      { sku: 'SFA-001', name: 'Assorted Fruit Pack 24ct', shelf: 42, aging: '180 days left', status: 'Fresh' },
+      { sku: 'SFA-002', name: 'Mint Cool Jar 12ct', shelf: 9, aging: '22 days left', status: 'Near Expiry' },
+      { sku: 'SFA-003', name: 'Milk Chewy Box 36ct', shelf: 28, aging: '140 days left', status: 'Fresh' },
+      { sku: 'SFA-004', name: 'Fruity Jelly Cup Box', shelf: 4, aging: 'Damaged Seal', status: 'Return/Damage' },
+    ]
+
+    function showToast(msg) {
+      const t = document.getElementById('toast')
+      t.textContent = msg
+      t.style.display = 'block'
+      clearTimeout(window._toastTimer)
+      window._toastTimer = setTimeout(() => { t.style.display = 'none' }, 2400)
+    }
+
+    function renderAsm() {
+      const d = PERIOD_DATA[state.period]
+      return `
+        <div class="page-head">
+          <div>
+            <h1>ASM Dashboard — Phnom Penh &amp; Kandal</h1>
+            <p>Real-time Sales Force Automation KPIs, channel mix, and field-rep execution</p>
+          </div>
+          <div class="filter-pills">
+            ${['month', 'week', 'today'].map(p => `<button class="pill-btn ${state.period === p ? 'active' : ''}" onclick="setPeriod('${p}')">${p === 'month' ? 'This Month' : p === 'week' ? 'This Week' : 'Today'}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Total Sales</div><div class="kpi-val">${d.sales}</div><div class="kpi-sub" style="color:#10B981;">${d.salesSub}</div></div>
+          <div class="kpi-card"><div class="kpi-label">GPS Store Visits</div><div class="kpi-val">${d.visits}</div><div class="kpi-sub" style="color:#2563EB;">${d.visitsSub}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Productive Hit Rate</div><div class="kpi-val">${d.hitRate}</div><div class="kpi-sub" style="color:#10B981;">${d.hitSub}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Avg Drop Size</div><div class="kpi-val">${d.dropSize}</div><div class="kpi-sub" style="color:#64748B;">${d.dropSub}</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">Daily Sales vs Target <span>% of daily quota</span></div>
+            <div class="bars">
+              ${d.bars.map(([day, pct]) => `
+                <div class="bar-col">
+                  <div style="font-size:10.5px;font-weight:700;color:#1E293B;">${pct}%</div>
+                  <div class="bar-track"><div class="bar-fill" style="height:${pct}%;"></div></div>
+                  <div class="bar-day">${day}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">Sales by Channel <span>GT + Wholesale Split</span></div>
+            <div style="display:grid;gap:12px;margin-top:8px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;"><span>GT Modern Trade</span><span>42%</span></div>
+                <div class="prog-bg" style="height:10px;"><div class="prog-fill" style="width:42%;background:#2563EB;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;"><span>GT Traditional Stores</span><span>33%</span></div>
+                <div class="prog-bg" style="height:10px;"><div class="prog-fill" style="width:33%;background:#10B981;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;"><span>Wholesale Depots</span><span>25%</span></div>
+                <div class="prog-bg" style="height:10px;"><div class="prog-fill" style="width:25%;background:#F59E0B;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">Sales Rep Performance <span>% of Territory Target</span></div>
+          ${REPS.map(r => `
+            <div class="rep-row">
+              <div class="avatar" style="background:${r.color}20;color:${r.color};">${r.init}</div>
+              <div class="rep-meta"><div class="rep-name">${r.name}</div><div class="rep-zone">${r.zone}</div></div>
+              <div class="prog-wrap">
+                <div class="prog-bg"><div class="prog-fill" style="width:${r.pct}%;background:${r.color};"></div></div>
+                <div style="font-size:11px;font-weight:700;text-align:right;margin-top:2px;">${r.pct}%</div>
+              </div>
+              <span class="badge ${r.pct >= 80 ? 'b-green' : r.pct >= 65 ? 'b-amber' : 'b-red'}">
+                ${r.pct >= 80 ? 'On Track' : r.pct >= 65 ? 'Behind' : 'At Risk'}
+              </span>
+            </div>
+          `).join('')}
+        </div>
+      `
+    }
+
+    function renderGps() {
+      const active = STOPS.find(s => s.id === state.selectedStop) || STOPS[0]
+      const isChecked = state.checkedInStops.includes(active.id)
+      return `
+        <div class="page-head">
+          <div>
+            <h1>Live GPS Route &amp; Store Check-In</h1>
+            <p>Geofence-verified store visits, arrival timestamps, and field call execution</p>
+          </div>
+          <button class="action-btn ${isChecked ? 'btn-ok' : 'btn-brand'}" onclick="checkIn(${active.id})">
+            ${isChecked ? '✓ GPS Checked In (' + active.code + ')' : 'Simulate GPS Check-In at ' + active.code}
+          </button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="padding:12px;">
+            <div class="map-canvas">
+              <svg width="100%" height="280" viewBox="0 0 480 260" fill="none">
+                <defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs>
+                <rect width="480" height="260" fill="url(#g)" />
+                <path d="M 85 195 L 185 150 L 295 125 L 395 80" stroke="#D44A1C" stroke-width="3" stroke-dasharray="6 4" />
+                ${STOPS.map(s => {
+                  const sel = s.id === state.selectedStop
+                  const done = state.checkedInStops.includes(s.id)
+                  return `
+                    <g style="cursor:pointer;" onclick="selectStop(${s.id})">
+                      <circle cx="${s.x}" cy="${s.y}" r="${sel ? 22 : 13}" fill="${sel ? 'rgba(212,74,28,0.25)' : 'rgba(16,185,129,0.14)'}" stroke="${done ? '#10B981' : '#D44A1C'}" stroke-dasharray="3 2" />
+                      <circle cx="${s.x}" cy="${s.y}" r="6" fill="${done ? '#10B981' : '#D44A1C'}" stroke="#fff" stroke-width="2" />
+                      <text x="${s.x}" y="${s.y - 16}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${s.code}</text>
+                    </g>
+                  `
+                }).join('')}
+              </svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">Today's Call Plan <span>Click any store</span></div>
+            ${STOPS.map(s => {
+              const done = state.checkedInStops.includes(s.id)
+              return `
+                <div class="rep-row" style="cursor:pointer;padding:10px;border-radius:8px;${s.id === state.selectedStop ? 'background:#FFF7ED;' : ''}" onclick="selectStop(${s.id})">
+                  <div class="rep-meta">
+                    <div class="rep-name">${s.store} (${s.code})</div>
+                    <div class="rep-zone">${s.khan} · Rep: ${s.rep} · ${s.time} · Order ${s.order}</div>
+                  </div>
+                  <span class="badge ${done ? 'b-green' : 'b-amber'}">${done ? 'Verified' : 'On-Site'}</span>
+                </div>
+              `
+            }).join('')}
+          </div>
+        </div>
+      `
+    }
+
+    function renderStock() {
+      return `
+        <div class="page-head">
+          <div>
+            <h1>Stock Count, Aging &amp; Expiry Monitor</h1>
+            <p>Field shelf audits, near-expiry SKU alerts, damaged returns, and instant replenishment</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>SKU</th><th>Product Name</th><th>On-Shelf</th><th>Aging / Expiry</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                ${STOCK.map(i => {
+                  const done = state.reordered.includes(i.sku)
+                  return `
+                    <tr>
+                      <td style="font-family:'JetBrains Mono';font-weight:600;">${i.sku}</td>
+                      <td style="font-weight:600;">${i.name}</td>
+                      <td>${i.shelf} cases</td>
+                      <td>${i.aging}</td>
+                      <td><span class="badge ${i.status === 'Fresh' ? 'b-green' : i.status === 'Near Expiry' ? 'b-amber' : 'b-red'}">${i.status}</span></td>
+                      <td>
+                        <button class="action-btn ${done ? 'btn-ok' : 'btn-brand'}" onclick="reorderSku('${i.sku}')">
+                          ${done ? '✓ Reorder Sent' : 'Trigger Reorder'}
+                        </button>
+                      </td>
+                    </tr>
+                  `
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+    }
+
+    function renderOrders() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0)
+      const totalCases = state.cart.reduce((s, i) => s + i.qty, 0)
+      const focCases = Math.floor(totalCases / 10)
+      return `
+        <div class="page-head">
+          <div>
+            <h1>Field Order Capture &amp; Automatic FOC Promotions</h1>
+            <p>Buy 10 Cases → Auto-Unlock 1 FOC Case (Synthetic Promo Engine)</p>
+          </div>
+          <button class="action-btn btn-brand" onclick="submitOrder()">Submit Sales Order ($${subtotal.toFixed(2)})</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">Order Line Items <span>Adjust quantities live</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Product</th><th>Unit Price</th><th>Cases</th><th>Total</th></tr></thead>
+                <tbody>
+                  ${state.cart.map((item, idx) => `
+                    <tr>
+                      <td style="font-weight:600;">${item.name}</td>
+                      <td>$${item.price.toFixed(2)}</td>
+                      <td>
+                        <button class="pill-btn" style="padding:2px 8px;" onclick="chgQty(${idx}, -1)">-</button>
+                        <strong style="margin:0 8px;">${item.qty}</strong>
+                        <button class="pill-btn" style="padding:2px 8px;" onclick="chgQty(${idx}, 1)">+</button>
+                      </td>
+                      <td style="font-weight:700;">$${(item.price * item.qty).toFixed(2)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">Invoice &amp; FOC Summary <span>Auto-Calculated</span></div>
+            <div style="display:grid;gap:10px;font-size:13px;">
+              <div style="display:flex;justify-content:space-between;"><span>Total Ordered Cases</span><strong>${totalCases} cases</strong></div>
+              <div style="display:flex;justify-content:space-between;color:#15803D;"><span>FOC Promo Unlocked (10+1)</span><strong>+${focCases} FREE cases</strong></div>
+              <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);font-size:16px;">
+                <strong>Net Payable</strong><strong>$${subtotal.toFixed(2)}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+    }
+
+    function renderApprovals() {
+      return `
+        <div class="page-head">
+          <div>
+            <h1>ASM Approvals Queue</h1>
+            <p>Review field store registrations, damaged returns, and special FOC overrides</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Sales Rep</th><th>Request Type</th><th>Details</th><th>Status</th><th>Decision</th></tr></thead>
+              <tbody>
+                ${state.approvals.map((a, idx) => `
+                  <tr>
+                    <td style="font-family:'JetBrains Mono';font-weight:600;">${a.id}</td>
+                    <td style="font-weight:600;">${a.rep}</td>
+                    <td>${a.type}</td>
+                    <td>${a.detail}</td>
+                    <td><span class="badge ${a.status === 'Approved' ? 'b-green' : a.status === 'Rejected' ? 'b-red' : 'b-amber'}">${a.status}</span></td>
+                    <td style="display:flex;gap:6px;">
+                      <button class="action-btn btn-ok" onclick="decide(${idx}, 'Approved')">Approve</button>
+                      <button class="action-btn btn-dark" onclick="decide(${idx}, 'Rejected')">Reject</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+    }
+
+    function render() {
+      const root = document.getElementById('view-root')
+      const views = { asm: renderAsm, gps: renderGps, stock: renderStock, orders: renderOrders, approvals: renderApprovals }
+      root.innerHTML = (views[state.view] || renderAsm)()
+      document.querySelectorAll('[data-view]').forEach(el => {
+        el.classList.toggle('active', el.dataset.view === state.view)
+      })
+    }
+
+    window.setPeriod = p => { state.period = p; render() }
+    window.selectStop = id => { state.selectedStop = id; render() }
+    window.checkIn = id => {
+      if (!state.checkedInStops.includes(id)) {
+        state.checkedInStops.push(id)
+        showToast('GPS Geofence Check-In verified!')
+      }
+      render()
+    }
+    window.reorderSku = sku => {
+      if (!state.reordered.includes(sku)) {
+        state.reordered.push(sku)
+        showToast('Replenishment request queued for ' + sku)
+      }
+      render()
+    }
+    window.chgQty = (idx, delta) => {
+      state.cart[idx].qty = Math.max(0, state.cart[idx].qty + delta)
+      render()
+    }
+    window.submitOrder = () => showToast('Synthetic Sales Order submitted & FOC applied!')
+    window.decide = (idx, status) => {
+      state.approvals[idx].status = status
+      showToast(state.approvals[idx].id + ' marked as ' + status)
+      render()
+    }
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => { state.view = btn.dataset.view; render() })
+    })
+
+    render()
+  </script>
+</body>
+</html>
