@@ -381,8 +381,9 @@
       repLang: 'EN',
       repPeriod: 'today',
       repOnShift: true,
-      repActiveStop: { code: 'ST-101', name: 'Sokha Mini Mart', khan: 'Sen Sok' },
-      repSubTab: 'overview',
+      repActiveStop: { id: 1, code: 'ST-101', name: 'Sokha Mini Mart', khan: 'Sen Sok' },
+      repCompletedStopIds: [],
+      repSubTab: 'map',
       repCartQty: { 'PRD-001': 10, 'PRD-002': 4, 'PRD-003': 2 },
     }
 
@@ -773,7 +774,7 @@
                     </div>
                     <div style="display:flex;gap:5px;">
                       <button class="btn btn-sm btn-primary" onclick="state.repSubTab='order';render()">Order</button>
-                      <button class="btn btn-sm btn-outline" onclick="state.repActiveStop=null;toast('Store Visit Checked Out!');render()">Out</button>
+                      <button class="btn btn-sm btn-outline" onclick="repCheckOutStop()">Out</button>
                     </div>
                   </div>
                 ` : ''}
@@ -794,22 +795,45 @@
               </div>
 
               <!-- Mini Rep Action Switcher -->
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button class="btn btn-sm ${state.repSubTab==='overview'?'btn-primary':'btn-outline'}" style="justify-content:center;" onclick="state.repSubTab='overview';render()">📍 Call Plan</button>
-                <button class="btn btn-sm ${state.repSubTab==='order'?'btn-primary':'btn-outline'}" style="justify-content:center;" onclick="state.repSubTab='order';render()">🛒 Quick Order</button>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+                <button class="btn btn-sm ${state.repSubTab==='map'?'btn-primary':'btn-outline'}" style="justify-content:center;padding:6px 4px;" onclick="state.repSubTab='map';render()">🗺️ Route Map</button>
+                <button class="btn btn-sm ${state.repSubTab==='overview'?'btn-primary':'btn-outline'}" style="justify-content:center;padding:6px 4px;" onclick="state.repSubTab='overview';render()">📍 Call Plan</button>
+                <button class="btn btn-sm ${state.repSubTab==='order'?'btn-primary':'btn-outline'}" style="justify-content:center;padding:6px 4px;" onclick="state.repSubTab='order';render()">🛒 Order</button>
               </div>
 
-              ${state.repSubTab === 'overview' ? `
+              ${state.repSubTab === 'map' ? `
+                <div class="card" style="padding:8px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:10.5px;margin-bottom:6px;padding:0 2px;">
+                    <strong style="color:var(--ink);">Today's GPS Route</strong>
+                    <span style="color:var(--muted);">Click pin to Check In / Out</span>
+                  </div>
+                  <div id="leaflet-rep-map" style="height:230px;width:100%;border-radius:10px;overflow:hidden;border:1px solid #CBD5E1;z-index:1;"></div>
+                  <div style="display:flex;gap:10px;justify-content:center;font-size:10px;color:var(--muted);margin-top:6px;">
+                    <span><span style="color:#005DA8;">●</span> Checked In</span>
+                    <span><span style="color:#10B981;">●</span> Checked Out</span>
+                    <span><span style="color:#D44A1C;">●</span> Pending</span>
+                  </div>
+                </div>
+              ` : state.repSubTab === 'overview' ? `
                 <div class="card" style="padding:10px;display:grid;gap:7px;">
-                  ${state.stores.slice(0, 4).map(s => `
-                    <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0;">
-                      <div>
-                        <div style="font-size:12px;font-weight:700;">${s.name}</div>
-                        <div style="font-size:10px;color:var(--muted);">${s.code} · ${s.district}</div>
+                  ${state.stores.slice(0, 5).map(s => {
+                    const isActive = state.repActiveStop && state.repActiveStop.id === s.id
+                    const isDone = state.repCompletedStopIds.includes(s.id)
+                    return `
+                      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:${isActive ? '#ECFDF5' : '#F8FAFC'};border:1px solid ${isActive ? '#6EE7B7' : '#E2E8F0'};">
+                        <div>
+                          <div style="font-size:12px;font-weight:700;">${s.name}</div>
+                          <div style="font-size:10px;color:var(--muted);">${s.code} · ${s.district}</div>
+                        </div>
+                        ${isActive
+                          ? `<button class="btn btn-sm btn-accent" onclick="repCheckOutStop()">Check Out</button>`
+                          : isDone
+                            ? `<span class="badge b-green">✓ Done</span>`
+                            : `<button class="btn btn-sm btn-primary" onclick="repCheckInStop(${s.id})">Check In</button>`
+                        }
                       </div>
-                      <button class="btn btn-sm btn-primary" onclick="state.repActiveStop={code:'${s.code}',name:'${s.name}',khan:'${s.district}'};toast('Checked in at ${s.name}');render()">Check In</button>
-                    </div>
-                  `).join('')}
+                    `
+                  }).join('')}
                 </div>
               ` : `
                 <div class="card" style="padding:10px;display:grid;gap:7px;">
@@ -1043,9 +1067,89 @@
       render()
     }
 
+    window.repCheckInStop = id => {
+      const s = state.stores.find(x => x.id === id)
+      if (!s) return
+      state.repActiveStop = { id: s.id, code: s.code, name: s.name, khan: s.district }
+      state.repCompletedStopIds = state.repCompletedStopIds.filter(x => x !== id)
+      toast(`GPS Checked In at ${s.name} (${s.code})!`)
+      render()
+    }
+
+    window.repCheckOutStop = () => {
+      if (!state.repActiveStop) return
+      const done = state.repActiveStop
+      if (!state.repCompletedStopIds.includes(done.id)) {
+        state.repCompletedStopIds.push(done.id)
+      }
+      state.repActiveStop = null
+      toast(`Checked Out from ${done.name} (${done.code})!`)
+      render()
+    }
+
     window.go = v => { state.view = v; render() }
 
     let leafletMap = null
+    let repLeafletMap = null
+
+    function initRepLeafletMap() {
+      const container = document.getElementById('leaflet-rep-map')
+      if (!container || typeof L === 'undefined') return
+      if (repLeafletMap) {
+        repLeafletMap.remove()
+        repLeafletMap = null
+      }
+
+      const repStops = state.stores.slice(0, 5)
+      repLeafletMap = L.map(container, { zoomControl: true }).setView([11.568, 104.908], 12)
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OSM &copy; CARTO',
+        maxZoom: 19,
+      }).addTo(repLeafletMap)
+
+      const coords = repStops.map(s => [s.lat, s.lng])
+      L.polyline(coords, {
+        color: '#005DA8',
+        weight: 3,
+        dashArray: '6, 6',
+        opacity: 0.85,
+      }).addTo(repLeafletMap)
+
+      repStops.forEach((s, idx) => {
+        const isActive = state.repActiveStop && state.repActiveStop.id === s.id
+        const isDone = state.repCompletedStopIds.includes(s.id)
+        const fill = isActive ? '#005DA8' : isDone ? '#10B981' : '#D44A1C'
+
+        const marker = L.circleMarker([s.lat, s.lng], {
+          radius: isActive ? 11 : 8.5,
+          fillColor: fill,
+          color: '#FFFFFF',
+          weight: 2.5,
+          fillOpacity: 0.96,
+        }).addTo(repLeafletMap)
+
+        marker.bindTooltip(`#${idx + 1} ${s.name}`, { direction: 'top', offset: [0, -8] })
+        marker.bindPopup(`
+          <div style="font-family:Inter,sans-serif;min-width:165px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:${fill};">STOP #${idx + 1} · ${s.code}</div>
+            <div style="font-size:13px;font-weight:800;margin:2px 0;">${s.name}</div>
+            <div style="font-size:11px;color:#64748B;margin-bottom:8px;">📍 ${s.district} · ${isActive ? 'On-Site Now' : isDone ? 'Visit Completed' : 'Pending Visit'}</div>
+            ${isActive ? `
+              <div style="display:flex;gap:5px;">
+                <button onclick="state.repSubTab='order';render()" style="flex:1;border:none;padding:6px 8px;border-radius:7px;background:#005DA8;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">Order</button>
+                <button onclick="repCheckOutStop()" style="flex:1;border:none;padding:6px 8px;border-radius:7px;background:#EF4444;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">Check Out</button>
+              </div>
+            ` : `
+              <button onclick="repCheckInStop(${s.id})" style="width:100%;border:none;padding:6px 10px;border-radius:7px;background:#005DA8;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">
+                ${isDone ? '↻ Re-Check In' : '📍 GPS Check In Here'}
+              </button>
+            `}
+          </div>
+        `)
+      })
+
+      repLeafletMap.fitBounds(coords, { padding: [26, 26], maxZoom: 13 })
+    }
 
     function initRouteLeafletMap() {
       const container = document.getElementById('leaflet-route-map')
@@ -1125,6 +1229,8 @@
       })
       if (state.view === 'route-plan') {
         setTimeout(initRouteLeafletMap, 20)
+      } else if (state.view === 'rep' && state.repSubTab === 'map') {
+        setTimeout(initRepLeafletMap, 20)
       }
     }
 
