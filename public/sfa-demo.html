@@ -1102,10 +1102,15 @@
 
       const repStops = state.stores.slice(0, 5)
       repLeafletMap = L.map(container, { zoomControl: true }).setView([11.568, 104.908], 12)
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OSM &copy; CARTO',
+      const repOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap',
         maxZoom: 19,
       }).addTo(repLeafletMap)
+      const repSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '&copy; Esri',
+        maxZoom: 19,
+      })
+      L.control.layers({ 'Street': repOsm, 'Satellite': repSat }).addTo(repLeafletMap)
 
       const coords = repStops.map(s => [s.lat, s.lng])
       L.polyline(coords, {
@@ -1165,10 +1170,15 @@
       )
 
       leafletMap = L.map(container, { zoomControl: true }).setView([11.5564, 104.915], 12)
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
+      const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19,
       }).addTo(leafletMap)
+      const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '&copy; Esri',
+        maxZoom: 19,
+      })
+      L.control.layers({ 'Street Map': osmLayer, 'Satellite': satLayer }).addTo(leafletMap)
 
       const bounds = []
       const selectedCoords = []
