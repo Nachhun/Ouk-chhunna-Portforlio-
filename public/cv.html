@@ -876,6 +876,390 @@
     }
 
     /* ============================================================
+       TEMPLATE 4: EXECUTIVE NOIR (DARK LUXURY BANNER)
+    ============================================================ */
+    .t4-hero {
+      background: linear-gradient(135deg, #0B0D12 0%, #171B24 65%, #231C16 100%);
+      color: #FFFFFF;
+      padding: 10mm 14mm 9mm;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      border-bottom: 3px solid #D4A359;
+    }
+
+    .t4-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.4pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #E5B973;
+      margin-bottom: 4px;
+    }
+
+    .t4-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 24pt;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #FFFFFF;
+      line-height: 1.05;
+    }
+
+    .t4-headline {
+      font-size: 9.2pt;
+      font-weight: 600;
+      color: #D4D4D8;
+      margin-top: 4px;
+    }
+
+    .t4-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-top: 8px;
+      font-size: 7.8pt;
+      color: #E4E4E7;
+    }
+
+    .t4-contacts strong {
+      color: #E5B973;
+      font-weight: 600;
+    }
+
+    .t4-avatar {
+      width: 24mm;
+      height: 30mm;
+      border-radius: 10px;
+      padding: 2px;
+      background: linear-gradient(145deg, #E5B973 0%, #8F6832 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .t4-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .t4-body {
+      padding: 9.5mm 14mm 10mm;
+      background: #FCFBF9;
+      height: calc(297mm - 48mm);
+    }
+
+    .t4-body-full {
+      padding: 11mm 14mm 10mm;
+      background: #FCFBF9;
+      height: 297mm;
+      border-top: 4px solid #0B0D12;
+    }
+
+    .t4-sec-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 8.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #0B0D12;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #E5DEC9;
+    }
+
+    .t4-sec-title span {
+      color: #B48236;
+    }
+
+    .t4-gold-pill {
+      display: inline-block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 6.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 1.5px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      background: #0B0D12;
+      color: #E5B973;
+    }
+
+    .t4-bullets {
+      list-style: none;
+      display: grid;
+      gap: 2.2px;
+    }
+
+    .t4-bullets li {
+      position: relative;
+      padding-left: 11px;
+      font-size: 8pt;
+      color: #3F3F46;
+      line-height: 1.35;
+    }
+
+    .t4-bullets li::before {
+      content: '◆';
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 6pt;
+      color: #B48236;
+    }
+
+    .t4-bullets li strong {
+      color: #0B0D12;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       TEMPLATE 5: NAVY CORPORATE / CONSULTING
+    ============================================================ */
+    .t5-inner {
+      padding: 11mm 14mm 10mm;
+      color: #1E293B;
+    }
+
+    .t5-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 9px;
+      border-bottom: 2.5px solid #1B365D;
+      margin-bottom: 10px;
+    }
+
+    .t5-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 24pt;
+      font-weight: 800;
+      color: #1B365D;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .t5-role {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: #3B6699;
+      margin-top: 3px;
+    }
+
+    .t5-contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-top: 7px;
+      font-size: 8.1pt;
+      color: #334155;
+    }
+
+    .t5-avatar {
+      width: 24mm;
+      height: 30mm;
+      border-radius: 6px;
+      border: 2px solid #1B365D;
+      overflow: hidden;
+    }
+
+    .t5-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .t5-band {
+      background: #1B365D;
+      color: #FFFFFF;
+      font-family: 'Manrope', sans-serif;
+      font-size: 8.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 3.5px 9px;
+      border-radius: 3px;
+      margin-bottom: 7px;
+    }
+
+    .t5-summary {
+      font-size: 8.6pt;
+      color: #334155;
+      line-height: 1.46;
+      background: #F1F5F9;
+      border-left: 3px solid #1B365D;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+    }
+
+    .t5-row {
+      display: grid;
+      grid-template-columns: 33mm 1fr;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .t5-date-col {
+      font-family: 'Manrope', sans-serif;
+      font-size: 7.8pt;
+      font-weight: 800;
+      color: #1B365D;
+      padding-top: 2px;
+      line-height: 1.35;
+    }
+
+    .t5-date-sub {
+      font-size: 7.4pt;
+      font-weight: 600;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    .t5-bullets {
+      list-style: none;
+      display: grid;
+      gap: 2.2px;
+    }
+
+    .t5-bullets li {
+      position: relative;
+      padding-left: 10px;
+      font-size: 8pt;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .t5-bullets li::before {
+      content: '▪';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #1B365D;
+      font-size: 8pt;
+    }
+
+    .t5-bullets li strong {
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       TEMPLATE 6: CREATIVE BENTO GRID
+    ============================================================ */
+    .t6-canvas {
+      background: #F3F2EE;
+      padding: 9.5mm 11mm;
+      height: 297mm;
+      display: flex;
+      flex-direction: column;
+      gap: 7.5px;
+    }
+
+    .t6-bento-top {
+      display: grid;
+      grid-template-columns: 1fr 48mm;
+      gap: 7.5px;
+    }
+
+    .t6-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E3DC;
+      border-radius: 12px;
+      padding: 8.5px 11px;
+    }
+
+    .t6-card-dark {
+      background: #0F1115;
+      color: #FFFFFF;
+      border: 1px solid #0F1115;
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .t6-profile-flex {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .t6-avatar {
+      width: 22mm;
+      height: 27mm;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--accent);
+    }
+
+    .t6-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .t6-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 6.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: #FFF1EC;
+      color: var(--accent);
+      border: 1px solid #FCD8CA;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .t6-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .t6-role {
+      font-size: 8.4pt;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .t6-card-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .t6-bento-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7.5px;
+    }
+
+    /* ============================================================
        PRINT RULES
     ============================================================ */
     @page {
@@ -906,17 +1290,26 @@
   </style>
 </head>
 <body>
-  <!-- Interactive 3-Template Toolbar (hidden on print/PDF) -->
+  <!-- Interactive 6-Template Toolbar (hidden on print/PDF) -->
   <div class="cv-toolbar">
-    <div class="template-switcher" role="tablist" aria-label="CV Templates">
+    <div class="template-switcher" role="tablist" aria-label="CV Templates" style="flex-wrap: wrap;">
       <button type="button" class="tpl-btn active" data-tpl="editorial">
-        <span class="tpl-num">01</span> Editorial Executive
+        <span class="tpl-num">01</span> Editorial
       </button>
       <button type="button" class="tpl-btn" data-tpl="sidebar">
-        <span class="tpl-num">02</span> Modern Sidebar
+        <span class="tpl-num">02</span> Sidebar
       </button>
       <button type="button" class="tpl-btn" data-tpl="minimal">
-        <span class="tpl-num">03</span> Minimalist ATS
+        <span class="tpl-num">03</span> Minimal ATS
+      </button>
+      <button type="button" class="tpl-btn" data-tpl="noir">
+        <span class="tpl-num">04</span> Executive Noir
+      </button>
+      <button type="button" class="tpl-btn" data-tpl="corporate">
+        <span class="tpl-num">05</span> Navy Corporate
+      </button>
+      <button type="button" class="tpl-btn" data-tpl="bento">
+        <span class="tpl-num">06</span> Creative Bento
       </button>
     </div>
 
@@ -1020,6 +1413,9 @@
       editorial: { href: '/Ouk-Chhunna-CV.pdf', file: 'Ouk-Chhunna-CV-Editorial.pdf' },
       sidebar: { href: '/Ouk-Chhunna-CV-Sidebar.pdf', file: 'Ouk-Chhunna-CV-Sidebar.pdf' },
       minimal: { href: '/Ouk-Chhunna-CV-Minimal.pdf', file: 'Ouk-Chhunna-CV-Minimal.pdf' },
+      noir: { href: '/Ouk-Chhunna-CV-Noir.pdf', file: 'Ouk-Chhunna-CV-Executive-Noir.pdf' },
+      corporate: { href: '/Ouk-Chhunna-CV-Corporate.pdf', file: 'Ouk-Chhunna-CV-Navy-Corporate.pdf' },
+      bento: { href: '/Ouk-Chhunna-CV-Bento.pdf', file: 'Ouk-Chhunna-CV-Creative-Bento.pdf' },
     }
 
     function renderBullets(bullets, cls = 'bullet-list') {
@@ -1357,10 +1753,337 @@
       `
     }
 
+    /* ============================================================
+       TEMPLATE 4 RENDERER: EXECUTIVE NOIR (DARK LUXURY BANNER)
+    ============================================================ */
+    function renderNoir() {
+      return `
+        <div class="page">
+          <header class="t4-hero">
+            <div>
+              <div class="t4-kicker">Executive Curriculum Vitae · ${CV.location}</div>
+              <h1 class="t4-name">${CV.name}</h1>
+              <div class="t4-headline">${CV.headline}</div>
+              <div class="t4-contacts">
+                <span><strong>Tel:</strong> ${CV.phone}</span>
+                <span><strong>Email:</strong> ${CV.email}</span>
+                <span><strong>Web:</strong> ${CV.portfolio}</span>
+                <span><strong>GitHub:</strong> ${CV.github}</span>
+              </div>
+            </div>
+            <div class="t4-avatar"><img src="${CV.avatar}" alt="${CV.name}" /></div>
+          </header>
+
+          <div class="t4-body">
+            <section class="t1-section">
+              <h2 class="t4-sec-title"><span>I.</span> Executive Summary</h2>
+              <p class="t1-summary" style="background: #FFFFFF; border-left-color: #B48236; font-size: 8.4pt; padding: 6.5px 10px;">${CV.summary}</p>
+            </section>
+
+            <section class="t1-section" style="margin-bottom: 0;">
+              <h2 class="t4-sec-title"><span>II.</span> Leadership &amp; Career Trajectory</h2>
+
+              <div class="role-block">
+                <div class="role-header">
+                  <div class="role-title" style="font-size: 10.2pt;">${CV.leader.title} <span class="t4-gold-pill">${CV.leader.badge}</span></div>
+                  <div class="role-period" style="color: #B48236;">${CV.leader.period}</div>
+                </div>
+                <div class="role-company">${CV.leader.company}</div>
+                <p class="role-intro" style="font-size: 8.2pt;">${CV.leader.intro}</p>
+                ${renderBullets(CV.leader.bullets, 't4-bullets')}
+                <div class="tag-row" style="margin-top: 5px;">
+                  ${CV.leader.coreFocus.map(t => `<span class="tag" style="background: #FFFFFF; border-color: #E5DEC9;">${t}</span>`).join('')}
+                </div>
+              </div>
+
+              <div class="role-block" style="margin-top: 8px; padding-top: 7px; border-top: 1px solid #E5DEC9;">
+                <div class="role-header">
+                  <div class="role-title" style="font-size: 10.2pt;">${CV.executive.title}</div>
+                  <div class="role-period" style="color: #B48236;">${CV.executive.period}</div>
+                </div>
+                <div class="role-company">${CV.executive.company}</div>
+                ${renderBullets(CV.executive.bullets, 't4-bullets')}
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="page">
+          <div class="t4-body-full">
+            <section class="t1-section">
+              <h2 class="t4-sec-title"><span>II.</span> Career Trajectory (Continued)</h2>
+              <div class="role-block">
+                <div class="role-header">
+                  <div class="role-title" style="font-size: 10.2pt;">${CV.intern.title}</div>
+                  <div class="role-period" style="color: #B48236;">${CV.intern.period}</div>
+                </div>
+                <div class="role-company">${CV.intern.company}</div>
+                ${renderBullets(CV.intern.bullets, 't4-bullets')}
+              </div>
+            </section>
+
+            <section class="t1-section">
+              <h2 class="t4-sec-title"><span>III.</span> Enterprise Systems Portfolio</h2>
+              <div class="systems-grid">
+                ${CV.systems.map(([n, d]) => `<div class="sys-card" style="background: #FFFFFF; border-color: #E5DEC9;"><div class="sys-name">${n}</div><div class="sys-desc">${d}</div></div>`).join('')}
+              </div>
+              <div class="metrics-bar">
+                <div class="metric-box" style="background: #0B0D12; border-color: #0B0D12;"><div class="metric-val" style="color: #E5B973;">7+ Platforms</div><div class="metric-lbl" style="color: #D4D4D8;">Enterprise Web &amp; PWA systems live</div></div>
+                <div class="metric-box" style="background: #0B0D12; border-color: #0B0D12;"><div class="metric-val" style="color: #E5B973;">3,900+ Commits</div><div class="metric-lbl" style="color: #D4D4D8;">Verified production Git history</div></div>
+                <div class="metric-box" style="background: #0B0D12; border-color: #0B0D12;"><div class="metric-val" style="color: #E5B973;">C&amp;G Leader</div><div class="metric-lbl" style="color: #D4D4D8;">Brand, Digital Marketing &amp; Design</div></div>
+              </div>
+            </section>
+
+            <section class="t1-section">
+              <h2 class="t4-sec-title"><span>IV.</span> Core Competencies</h2>
+              <div class="grid-2">
+                <div>${CV.skills.slice(0, 4).map(([c, i]) => `<div class="skill-group"><div class="skill-cat" style="color: #0B0D12;">${c}</div><div class="skill-items">${i}</div></div>`).join('')}</div>
+                <div>${CV.skills.slice(4).map(([c, i]) => `<div class="skill-group"><div class="skill-cat" style="color: #0B0D12;">${c}</div><div class="skill-items">${i}</div></div>`).join('')}</div>
+              </div>
+            </section>
+
+            <section class="t1-section" style="margin-bottom: 0;">
+              <h2 class="t4-sec-title"><span>V.</span> Education &amp; Recognition</h2>
+              <div class="edu-box" style="background: #FFFFFF; border-color: #E5DEC9;">
+                <div class="role-header" style="margin-bottom: 1px;">
+                  <div class="edu-degree">${CV.education.degree}</div>
+                  <div class="role-period" style="color: #B48236;">${CV.education.period}</div>
+                </div>
+                <div class="edu-school">${CV.education.school}</div>
+                <p style="font-size: 8.1pt; color: var(--ink-secondary); margin-top: 3px;">${CV.education.desc}</p>
+                <div class="edu-award" style="border-top-color: #E5DEC9;"><strong style="color: #B48236;">Leadership Award:</strong> ${CV.education.award}</div>
+              </div>
+            </section>
+          </div>
+        </div>
+      `
+    }
+
+    /* ============================================================
+       TEMPLATE 5 RENDERER: NAVY CORPORATE / CONSULTING
+    ============================================================ */
+    function renderCorporate() {
+      return `
+        <div class="page">
+          <div class="t5-inner">
+            <header class="t5-header">
+              <div>
+                <h1 class="t5-name">${CV.name}</h1>
+                <div class="t5-role">${CV.headline}</div>
+                <div class="t5-contact-bar">
+                  <span><strong>Phone:</strong> ${CV.phone}</span>
+                  <span><strong>Email:</strong> ${CV.email}</span>
+                  <span><strong>Web:</strong> ${CV.portfolio}</span>
+                  <span><strong>GitHub:</strong> ${CV.github}</span>
+                </div>
+              </div>
+              <div class="t5-avatar"><img src="${CV.avatar}" alt="${CV.name}" /></div>
+            </header>
+
+            <div class="t5-band">Executive Summary</div>
+            <p class="t5-summary">${CV.summary}</p>
+
+            <div class="t5-band">Professional Experience</div>
+
+            <div class="t5-row">
+              <div class="t5-date-col">
+                Nov 2026 – Present
+                <div class="t5-date-sub">Aprati Foods Cambodia<br/>(Promoted)</div>
+              </div>
+              <div>
+                <div class="role-title" style="color: #1B365D; font-size: 10.4pt;">${CV.leader.title}</div>
+                <p class="role-intro" style="font-size: 8.1pt; margin-top: 2px;">${CV.leader.intro}</p>
+                ${renderBullets(CV.leader.bullets, 't5-bullets')}
+                <div class="tag-row" style="margin-top: 5px;">
+                  ${CV.leader.coreFocus.map(t => `<span class="tag" style="background: #EFF6FF; border-color: #BFDBFE; color: #1E3A8A;">${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="t5-row" style="padding-top: 8px; border-top: 1px solid #CBD5E1; margin-bottom: 0;">
+              <div class="t5-date-col">
+                Jan 2026 – Oct 2026
+                <div class="t5-date-sub">Aprati Foods Cambodia</div>
+              </div>
+              <div>
+                <div class="role-title" style="color: #1B365D; font-size: 10.4pt;">${CV.executive.title}</div>
+                <p class="role-intro" style="font-size: 8.1pt; margin-top: 2px;">${CV.executive.intro}</p>
+                ${renderBullets(CV.executive.bullets, 't5-bullets')}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page">
+          <div class="t5-inner">
+            <div class="t5-band">Professional Experience (Continued)</div>
+            <div class="t5-row">
+              <div class="t5-date-col">
+                Jul 2025 – Nov 2025
+                <div class="t5-date-sub">Aprati Foods Cambodia</div>
+              </div>
+              <div>
+                <div class="role-title" style="color: #1B365D; font-size: 10.4pt;">${CV.intern.title}</div>
+                ${renderBullets(CV.intern.bullets, 't5-bullets')}
+              </div>
+            </div>
+
+            <div class="t5-band" style="margin-top: 8px;">Enterprise Systems Delivered (7+ Platforms · 3,900+ Git Commits)</div>
+            <div class="systems-grid" style="margin-bottom: 11px;">
+              ${CV.systems.map(([n, d]) => `<div class="sys-card" style="background: #F8FAFC; border-color: #CBD5E1;"><div class="sys-name" style="color: #1B365D;">${n}</div><div class="sys-desc">${d}</div></div>`).join('')}
+            </div>
+
+            <div class="t5-band">Core Competencies &amp; Technical Capabilities</div>
+            <div class="grid-2" style="margin-bottom: 11px;">
+              <div>${CV.skills.slice(0, 4).map(([c, i]) => `<div class="skill-group"><div class="skill-cat" style="color: #1B365D;">${c}</div><div class="skill-items">${i}</div></div>`).join('')}</div>
+              <div>${CV.skills.slice(4).map(([c, i]) => `<div class="skill-group"><div class="skill-cat" style="color: #1B365D;">${c}</div><div class="skill-items">${i}</div></div>`).join('')}</div>
+            </div>
+
+            <div class="t5-band">Education &amp; Leadership Recognition</div>
+            <div class="t5-row" style="margin-bottom: 0;">
+              <div class="t5-date-col">
+                ${CV.education.period}
+                <div class="t5-date-sub">Phnom Penh, Cambodia</div>
+              </div>
+              <div>
+                <div class="edu-degree" style="color: #1B365D;">${CV.education.degree}</div>
+                <div class="edu-school">${CV.education.school}</div>
+                <p style="font-size: 8.1pt; color: #334155; margin-top: 3px;">${CV.education.desc}</p>
+                <p style="font-size: 8.1pt; color: #334155; margin-top: 5px;"><strong style="color: #1B365D;">Certification / Award:</strong> ${CV.education.award}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+    }
+
+    /* ============================================================
+       TEMPLATE 6 RENDERER: CREATIVE BENTO GRID
+    ============================================================ */
+    function renderBento() {
+      return `
+        <div class="page">
+          <div class="t6-canvas">
+            <div class="t6-bento-top">
+              <div class="t6-card">
+                <div class="t6-profile-flex">
+                  <div class="t6-avatar"><img src="${CV.avatar}" alt="${CV.name}" /></div>
+                  <div>
+                    <div class="t6-pill">● Promoted · Nov 1, 2026</div>
+                    <h1 class="t6-name">${CV.name}</h1>
+                    <div class="t6-role">${CV.headline}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="t6-card-dark" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="t6-card-label" style="color: #FDBA74;">Direct Contact</div>
+                <div style="font-size: 7.5pt; color: #E4E4E7; display: grid; gap: 3px;">
+                  <div><strong>Tel:</strong> ${CV.phone}</div>
+                  <div><strong>Mail:</strong> ${CV.email}</div>
+                  <div><strong>Web:</strong> ${CV.portfolio}</div>
+                  <div><strong>Git:</strong> ${CV.github}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="t6-card">
+              <div class="t6-card-label">01 / Profile Overview</div>
+              <p style="font-size: 8.3pt; color: var(--ink-secondary); line-height: 1.44;">${CV.summary}</p>
+            </div>
+
+            <div class="t6-card">
+              <div class="role-header">
+                <div>
+                  <div class="t6-card-label" style="margin-bottom: 2px;">02 / Current Leadership Role · ${CV.leader.company}</div>
+                  <div class="role-title" style="font-size: 10.6pt;">${CV.leader.title} <span class="role-badge">${CV.leader.badge}</span></div>
+                </div>
+                <div class="role-period">${CV.leader.period}</div>
+              </div>
+              <p class="role-intro" style="font-size: 8.1pt; margin-top: 3px;">${CV.leader.intro}</p>
+              ${renderBullets(CV.leader.bullets)}
+              <div class="tag-row" style="margin-top: 5px;">
+                ${CV.leader.coreFocus.map(t => `<span class="tag" style="border-radius: 999px; background: #FAF8F5;">${t}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="t6-card" style="flex: 1;">
+              <div class="role-header">
+                <div>
+                  <div class="t6-card-label" style="margin-bottom: 2px;">Previous Role · ${CV.executive.company}</div>
+                  <div class="role-title" style="font-size: 10pt;">${CV.executive.title}</div>
+                </div>
+                <div class="role-period">${CV.executive.period}</div>
+              </div>
+              ${renderBullets(CV.executive.bullets)}
+            </div>
+          </div>
+        </div>
+
+        <div class="page">
+          <div class="t6-canvas">
+            <div class="t6-bento-top" style="grid-template-columns: 1.25fr 0.75fr;">
+              <div class="t6-card">
+                <div class="role-header">
+                  <div>
+                    <div class="t6-card-label" style="margin-bottom: 2px;">Foundation · ${CV.intern.company}</div>
+                    <div class="role-title" style="font-size: 9.8pt;">${CV.intern.title}</div>
+                  </div>
+                  <div class="role-period">${CV.intern.period}</div>
+                </div>
+                ${renderBullets(CV.intern.bullets)}
+              </div>
+
+              <div class="t6-card-dark" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="t6-card-label" style="color: #FDBA74;">Impact Highlights</div>
+                <div style="display: grid; gap: 6px;">
+                  <div><div style="font-family: Manrope; font-size: 14pt; font-weight: 800; color: #FFFFFF;">7+ Platforms</div><div style="font-size: 7.2pt; color: #A1A1AA;">Enterprise Web &amp; PWA systems in production</div></div>
+                  <div><div style="font-family: Manrope; font-size: 14pt; font-weight: 800; color: #FDBA74;">3,900+ Commits</div><div style="font-size: 7.2pt; color: #A1A1AA;">Tracked full-stack engineering history</div></div>
+                  <div><div style="font-family: Manrope; font-size: 11pt; font-weight: 800; color: #FFFFFF;">End-to-End Lead</div><div style="font-size: 7.2pt; color: #A1A1AA;">Brand, Marketing, Design &amp; Systems</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="t6-card">
+              <div class="t6-card-label">03 / Selected Production Systems Deployed</div>
+              <div class="systems-grid">
+                ${CV.systems.map(([n, d]) => `<div class="sys-card" style="border-radius: 8px;"><div class="sys-name">${n}</div><div class="sys-desc">${d}</div></div>`).join('')}
+              </div>
+            </div>
+
+            <div class="t6-bento-2" style="flex: 1;">
+              <div class="t6-card">
+                <div class="t6-card-label">04 / Leadership, Marketing &amp; Creative</div>
+                ${CV.skills.slice(0, 4).map(([c, i]) => `<div class="skill-group"><div class="skill-cat">${c}</div><div class="skill-items">${i}</div></div>`).join('')}
+              </div>
+              <div class="t6-card">
+                <div class="t6-card-label">05 / Engineering, GIS &amp; Enterprise</div>
+                ${CV.skills.slice(4).map(([c, i]) => `<div class="skill-group"><div class="skill-cat">${c}</div><div class="skill-items">${i}</div></div>`).join('')}
+              </div>
+            </div>
+
+            <div class="t6-card">
+              <div class="role-header" style="margin-bottom: 2px;">
+                <div>
+                  <div class="t6-card-label" style="margin-bottom: 1px;">06 / Education &amp; Recognition</div>
+                  <div class="edu-degree">${CV.education.degree} — <span style="font-weight: 600; color: var(--ink-secondary);">${CV.education.school}</span></div>
+                </div>
+                <div class="role-period">${CV.education.period}</div>
+              </div>
+              <p style="font-size: 7.9pt; color: var(--ink-secondary);">${CV.education.desc} · <strong style="color: var(--accent);">Award:</strong> ${CV.education.award}</p>
+            </div>
+          </div>
+        </div>
+      `
+    }
+
     const RENDERERS = {
       editorial: renderEditorial,
       sidebar: renderSidebar,
       minimal: renderMinimal,
+      noir: renderNoir,
+      corporate: renderCorporate,
+      bento: renderBento,
     }
 
     function setTemplate(tpl) {
