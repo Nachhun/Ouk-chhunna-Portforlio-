@@ -21,6 +21,10 @@
               <div class="mt-8 pt-6 border-t border-border space-y-3.5">
                 <div class="flex items-center gap-3">
                   <span class="w-2 h-2 rounded-full bg-ink shrink-0" />
+                  <span class="font-display font-700 text-xs sm:text-[13px] text-ink uppercase tracking-wider">Communication & Brand Leadership</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-2 h-2 rounded-full bg-ink shrink-0" />
                   <span class="font-display font-700 text-xs sm:text-[13px] text-ink uppercase tracking-wider">Full-Stack Lifecycle Ownership</span>
                 </div>
                 <div class="flex items-center gap-3">
@@ -49,7 +53,7 @@
           <FadeUp :delay="2">
             <div class="mb-6">
               <p class="font-display font-700 text-xs tracking-[0.15em] uppercase text-ink-muted">
-                Core Technical Skills (10 Specializations)
+                Core Technical & Leadership Skills (12 Specializations)
               </p>
             </div>
 
@@ -160,6 +164,14 @@ const skillCategories = [
   {
     title: 'AI Creative',
     items: ['AI-Generated Videos', 'AI Product Visuals', 'AI Posters', 'AI Social Media Content', 'AI Creative Concepts', 'AI-Assisted Marketing Content', 'AI + Photography', 'AI + Video Editing', 'AI + Graphic Design', 'AI + Motion Graphics'],
+  },
+  {
+    title: 'Communication & Brand Leadership',
+    items: ['Communication Strategy', 'Brand Management', 'Social Media Strategy', 'Graphic Design Management', 'Team Coordination', 'Visual Communication Standards'],
+  },
+  {
+    title: 'Marketing, Launch & KOL Strategy',
+    items: ['Digital Marketing', 'Product Launch Strategy', 'Marketing Budget Planning', 'POSM Management', 'KOL & Influencer Planning', 'Sales Support'],
   },
 ]
 

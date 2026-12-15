@@ -118,9 +118,9 @@
                 <div class="mt-6 pt-5 border-t border-border space-y-1.5 max-w-[280px] sm:max-w-[320px] mx-auto lg:mx-0 text-center lg:text-left">
                   <p class="font-mono text-xs text-ink-muted uppercase tracking-wider">Current Position</p>
                   <p class="font-display font-700 text-sm text-ink leading-snug">
-                    Digital Content & Web (Business Systems) Executive
+                    Communication & Graphic Design Leader
                   </p>
-                  <p class="font-body text-xs text-ink-secondary">Aprati Foods Cambodia</p>
+                  <p class="font-body text-xs text-ink-secondary">Aprati Foods Cambodia · Nov 2026 – Present</p>
                 </div>
               </div>
             </FadeUp>
@@ -138,7 +138,7 @@
                 Full-Stack Software Developer,<br />AI & Business Systems.
               </h2>
               <p class="font-body text-xs sm:text-sm font-600 text-ink-secondary tracking-wide pb-6 border-b border-border">
-                Full-Stack Software Developer · AI & Data Analytics · Digital Content & AI Creative
+                Communication & Graphic Design Leader · Full-Stack Developer · AI & Business Systems
               </p>
             </div>
           </FadeUp>
@@ -162,7 +162,7 @@
                 Extensively use <strong class="text-ink font-bold">AI across software development, data analysis, business operations, and creative production</strong> to accelerate work, automate repetitive tasks, reduce manual workload and resource requirements, and improve overall productivity.
               </p>
               <p>
-                Also experienced in <strong class="text-ink font-bold">digital content strategy, content creator management, photography, video production, graphic design, motion graphics, social-media content, promotional materials, and AI-generated marketing content</strong>.
+                Currently leading <strong class="text-ink font-bold">communication strategy, digital marketing, brand management, graphic design management, product launch campaigns, marketing budget planning, POSM, KOL & influencer collaborations, and cross-functional team coordination</strong> alongside photography, video production, motion graphics, and AI-generated marketing content.
               </p>
             </div>
           </FadeUp>
@@ -266,8 +266,8 @@ const coreAreas = [
   },
   {
     number: '03',
-    title: 'Digital Content, Media & AI Content Creation',
-    summary: 'Content strategy, creator coordination, photography, video production, motion graphics, and AI-generated marketing assets.',
+    title: 'Communication, Brand & Graphic Design Leadership',
+    summary: 'Communication strategy, digital marketing, social media, graphic design management, product launches, budget planning, POSM, KOL collaborations, and AI creative.',
   },
 ]
 

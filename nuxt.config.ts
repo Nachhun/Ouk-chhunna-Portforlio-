@@ -19,20 +19,20 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Ouk Chhunna — Full-Stack Developer · AI · Business Systems · Digital Creative',
+      title: 'Ouk Chhunna — Communication & Graphic Design Leader · Full-Stack Developer · AI',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
           content:
-            'Ouk Chhunna is a Full-Stack Software Developer specializing in Business Systems, AI & Data Analytics, and Digital Content Creation. Based in Cambodia.',
+            'Ouk Chhunna is a Communication & Graphic Design Leader and Full-Stack Software Developer specializing in Brand & Digital Marketing, Business Systems, AI & Data Analytics, and Creative Production. Based in Cambodia.',
         },
         { name: 'author', content: 'Ouk Chhunna' },
         { property: 'og:title', content: 'Ouk Chhunna — Portfolio' },
         {
           property: 'og:description',
-          content: 'Full-Stack Developer · AI · Business Systems · Digital Creative',
+          content: 'Communication & Graphic Design Leader · Full-Stack Developer · AI · Business Systems',
         },
         { property: 'og:type', content: 'website' },
         { name: 'twitter:card', content: 'summary_large_image' },

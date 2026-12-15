@@ -85,7 +85,7 @@
 
       <!-- Domain Specializations Subtitle -->
       <p class="font-body text-xs sm:text-sm font-semibold text-ink-secondary tracking-wide mt-1.5 sm:mt-2">
-        Business Systems · AI & Data Analytics · Digital Content & AI Creative
+        Communication & Graphic Design Leadership · Business Systems · AI & Data Analytics
       </p>
 
       <!-- Interactive Micro-Pills / Specialization Badges -->
@@ -94,6 +94,15 @@
           class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-ink text-white shadow-xs hover:scale-102 transition-transform cursor-default"
         >
           <svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Communication & Brand Lead
+        </span>
+        <span
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-border text-ink hover:border-ink/40 transition-colors shadow-xs cursor-default"
+        >
+          <svg class="w-3.5 h-3.5 text-ink-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="16 18 22 12 16 6"></polyline>
             <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
@@ -230,6 +239,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 const mounted = ref(false)
 
 const roles = [
+  'Communication & Graphic Design Leader',
   'Full-Stack Software Developer',
   'Enterprise Systems Architect',
   'Dynamic GIS & PWA Engineer',

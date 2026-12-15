@@ -13,7 +13,7 @@
             Ouk Chhunna
           </p>
           <p class="font-body text-sm text-ink-secondary leading-relaxed max-w-sm">
-            Full-Stack Software Developer · AI · Business Systems · Digital Creative
+            Communication & Graphic Design Leader · Full-Stack Developer · AI · Business Systems
           </p>
         </div>
 

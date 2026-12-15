@@ -13,7 +13,7 @@
                 Career<br />Timeline
               </h2>
               <p class="font-body text-sm text-ink-secondary mt-5 leading-relaxed">
-                Detailed professional history combining enterprise software engineering, AI data workflows, digital media production, and academic foundations.
+                Detailed professional history combining communication & graphic design leadership, enterprise software engineering, AI data workflows, digital media production, and academic foundations.
               </p>
             </FadeUp>
           </div>
@@ -26,20 +26,89 @@
             <div class="absolute left-0 top-2 bottom-0 w-px bg-border" />
 
             <div class="space-y-0">
-              <!-- Item 1: Executive Role -->
+              <!-- Item 1: Promoted Leadership Role -->
               <div class="relative pl-8 sm:pl-10 pb-16">
                 <!-- Dot -->
                 <div class="absolute left-0 top-2 w-2.5 h-2.5 rounded-full bg-ink border-2 border-cream -translate-x-1/2 ring-4 ring-black/5" />
 
                 <FadeUp :delay="1">
                   <!-- Period -->
-                  <div class="flex items-center gap-3 mb-2">
+                  <div class="flex flex-wrap items-center gap-2.5 mb-2">
                     <p class="font-body text-xs tracking-[0.12em] uppercase text-ink-muted">
-                      January 1, 2026 – Present
+                      November 1, 2026 – Present
                     </p>
                     <span class="inline-flex items-center gap-1 font-body text-[10px] tracking-[0.1em] uppercase font-600 text-green-700 border border-green-200 bg-green-50 px-2 py-0.5">
                       Current Role
                     </span>
+                    <span class="inline-flex items-center gap-1 font-body text-[10px] tracking-[0.1em] uppercase font-600 text-amber-800 border border-amber-200 bg-amber-50 px-2 py-0.5">
+                      Promoted
+                    </span>
+                  </div>
+
+                  <!-- Role & Company -->
+                  <h3 class="font-display font-700 text-2xl text-ink leading-snug">
+                    Communication & Graphic Design Leader
+                  </h3>
+                  <p class="font-body text-sm font-600 text-ink-secondary mt-0.5 mb-3">
+                    Aprati Foods Cambodia
+                  </p>
+
+                  <!-- Overview -->
+                  <p class="font-body text-sm text-ink-secondary leading-relaxed mb-6 bg-black/[0.02] border-l-2 border-ink p-4">
+                    Leading and coordinating communication, digital marketing, and graphic design activities to strengthen brand awareness, improve market engagement, and support business growth and sales performance.
+                  </p>
+
+                  <!-- Sub-section: Key Responsibilities -->
+                  <div class="mb-6 bg-white/60 border border-border p-5">
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="w-2 h-2 rounded-full bg-ink" />
+                      <h4 class="font-display font-700 text-sm uppercase tracking-wider text-ink">
+                        Key Responsibilities
+                      </h4>
+                    </div>
+                    <ul class="space-y-2.5">
+                      <li
+                        v-for="(item, rIdx) in leaderResponsibilities"
+                        :key="rIdx"
+                        class="flex items-start gap-2.5 font-body text-xs text-ink-secondary leading-relaxed"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-border-strong shrink-0 mt-1.5" />
+                        <span>
+                          <strong class="text-ink font-600">{{ item.title }}:</strong> {{ item.description }}
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Core Focus Tags -->
+                  <div class="mb-2">
+                    <p class="font-display font-700 text-[11px] uppercase tracking-wider text-ink-muted mb-2">
+                      Core Focus
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                      <span
+                        v-for="tag in leaderCoreFocusTags"
+                        :key="tag"
+                        class="font-body text-xs text-ink-secondary border border-border px-2.5 py-1 bg-white/40"
+                      >
+                        {{ tag }}
+                      </span>
+                    </div>
+                  </div>
+                </FadeUp>
+              </div>
+
+              <!-- Item 2: Executive Role -->
+              <div class="relative pl-8 sm:pl-10 pb-16">
+                <!-- Dot -->
+                <div class="absolute left-0 top-2 w-2.5 h-2.5 rounded-full border border-ink-secondary bg-cream -translate-x-1/2" />
+
+                <FadeUp :delay="2">
+                  <!-- Period -->
+                  <div class="flex items-center gap-3 mb-2">
+                    <p class="font-body text-xs tracking-[0.12em] uppercase text-ink-muted">
+                      January 1, 2026 – October 2026
+                    </p>
                   </div>
 
                   <!-- Role & Company -->
@@ -306,6 +375,58 @@
 </template>
 
 <script setup lang="ts">
+const leaderResponsibilities = [
+  {
+    title: 'Communication Strategy',
+    description: 'Develop and implement communication strategies aligned with company objectives and brand positioning.',
+  },
+  {
+    title: 'Social Media Management',
+    description: 'Lead social media communication, content planning, campaign development, and platform management.',
+  },
+  {
+    title: 'Digital Marketing',
+    description: 'Manage and lead digital marketing activities to increase brand visibility, audience engagement, and marketing effectiveness.',
+  },
+  {
+    title: 'Graphic Design Management',
+    description: 'Lead and coordinate graphic design activities, ensuring creative quality, brand consistency, and visual communication standards.',
+  },
+  {
+    title: 'Marketing & Budget Planning',
+    description: 'Develop marketing plans, allocate budgets, and coordinate resources to achieve campaign objectives.',
+  },
+  {
+    title: 'Product Launch Strategy',
+    description: 'Plan and coordinate product launch campaigns to ensure successful market promotion, generate customer interest, and support sales growth and revenue generation.',
+  },
+  {
+    title: 'POSM Management',
+    description: 'Plan and coordinate Point-of-Sale Materials (POSM) to strengthen product visibility and support promotional activities.',
+  },
+  {
+    title: 'KOL & Influencer Planning',
+    description: 'Develop KOL strategies and coordinate influencer collaborations to increase brand awareness, product engagement, and market reach.',
+  },
+  {
+    title: 'Team Coordination',
+    description: 'Coordinate team activities, assign responsibilities, monitor progress, and ensure marketing and creative projects are delivered on schedule.',
+  },
+]
+
+const leaderCoreFocusTags = [
+  'Communication Strategy',
+  'Digital Marketing',
+  'Brand Management',
+  'Social Media Strategy',
+  'Graphic Design Management',
+  'Product Launch',
+  'Marketing Budget Planning',
+  'POSM',
+  'KOL Marketing',
+  'Sales Support',
+]
+
 // Exact bullets from Portfolio.txt lines 343-349
 const executiveSoftwareBullets = [
   'Develop and maintain enterprise Web Applications and Progressive Web Apps (PWA) for sales, field operations, retail census, logistics, POSM, and B2B E-Commerce.',
