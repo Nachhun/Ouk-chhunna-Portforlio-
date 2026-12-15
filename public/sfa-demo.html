@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: #F4F6F9;
@@ -200,9 +202,19 @@
     @media (max-width: 980px) { .route-split { grid-template-columns: 1fr; } }
 
     .map-stage {
-      background: #0B1528; border-radius: 12px; overflow: hidden; border: 1px solid #1E293B;
-      position: relative; min-height: 360px;
+      background: #E2E8F0; border-radius: 12px; overflow: hidden; border: 1px solid #CBD5E1;
+      position: relative; height: 380px; width: 100%; z-index: 1;
     }
+    .store-list-mini {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 8px; margin-top: 10px;
+    }
+    .store-chip {
+      border: 1px solid var(--border); background: #F8FAFC; border-radius: 10px;
+      padding: 8px 10px; cursor: pointer; transition: all 0.15s ease; text-align: left;
+    }
+    .store-chip:hover { border-color: var(--primary); background: #fff; }
+    .store-chip.selected { border-color: var(--primary); background: #EFF6FF; box-shadow: 0 0 0 1px var(--primary); }
 
     /* User Accordion */
     .accordion { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; margin-bottom: 10px; }
@@ -321,12 +333,15 @@
       routeName: 'PP-SenSok-R01',
       selectedStoreIds: [1, 2, 4],
       stores: [
-        { id: 1, code: 'ST-101', name: 'Sokha Mini Mart', province: 'Phnom Penh', district: 'Sen Sok', type: 'GT Modern', x: 95, y: 120 },
-        { id: 2, code: 'ST-102', name: 'Toul Kork Mart', province: 'Phnom Penh', district: 'Toul Kork', type: 'GT Modern', x: 185, y: 95 },
-        { id: 3, code: 'ST-103', name: 'Chbar Ampov Depot', province: 'Phnom Penh', district: 'Chbar Ampov', type: 'Wholesale', x: 350, y: 245 },
-        { id: 4, code: 'ST-104', name: 'Meanchey Grocery', province: 'Phnom Penh', district: 'Meanchey', type: 'GT Traditional', x: 255, y: 205 },
-        { id: 5, code: 'ST-105', name: 'Russey Keo Shop', province: 'Phnom Penh', district: 'Sen Sok', type: 'GT Traditional', x: 140, y: 65 },
-        { id: 6, code: 'ST-201', name: 'Takhmao Wholesale', province: 'Kandal', district: 'Takhmao', type: 'Wholesale', x: 310, y: 295 },
+        { id: 1, code: 'ST-101', name: 'Sokha Mini Mart', province: 'Phnom Penh', district: 'Sen Sok', type: 'GT Modern', lat: 11.5865, lng: 104.8812 },
+        { id: 2, code: 'ST-102', name: 'Toul Kork Mart', province: 'Phnom Penh', district: 'Toul Kork', type: 'GT Modern', lat: 11.5762, lng: 104.8994 },
+        { id: 3, code: 'ST-103', name: 'Chbar Ampov Depot', province: 'Phnom Penh', district: 'Chbar Ampov', type: 'Wholesale', lat: 11.5295, lng: 104.9562 },
+        { id: 4, code: 'ST-104', name: 'Meanchey Grocery', province: 'Phnom Penh', district: 'Meanchey', type: 'GT Traditional', lat: 11.5358, lng: 104.9085 },
+        { id: 5, code: 'ST-105', name: 'Russey Keo Shop', province: 'Phnom Penh', district: 'Sen Sok', type: 'GT Traditional', lat: 11.6084, lng: 104.9102 },
+        { id: 6, code: 'ST-106', name: 'Olympic Wholesale', province: 'Phnom Penh', district: 'Toul Kork', type: 'Wholesale', lat: 11.5564, lng: 104.9128 },
+        { id: 7, code: 'ST-107', name: 'Borey Peng Huoth Store', province: 'Phnom Penh', district: 'Chbar Ampov', type: 'GT Modern', lat: 11.5198, lng: 104.9715 },
+        { id: 8, code: 'ST-201', name: 'Takhmao Wholesale', province: 'Kandal', district: 'Takhmao', type: 'Wholesale', lat: 11.4832, lng: 104.9435 },
+        { id: 9, code: 'ST-202', name: 'Kandal Central Mart', province: 'Kandal', district: 'Takhmao', type: 'GT Modern', lat: 11.4715, lng: 104.9580 },
       ],
       routes: [
         { id: 'RT-01', name: 'PP-North-Mon', rep: 'Vanna P. (REP-01)', day: 'Monday', zone: 'Phnom Penh', count: 14, status: 'Active' },
@@ -474,35 +489,24 @@
           <div style="display:flex;flex-direction:column;gap:14px;">
             <div class="card" style="padding:12px;">
               <div class="card-title" style="margin-bottom:8px;">
-                <span>Interactive GIS Store Selection Map</span>
-                <span style="font-size:11px;color:var(--muted);font-weight:500;">Click store pins to add/remove from route</span>
+                <span>Interactive Phnom Penh &amp; Kandal GIS Store Map</span>
+                <span style="font-size:11px;color:var(--muted);font-weight:500;">Click any store marker or card to add/remove from route</span>
               </div>
-              <div class="map-stage">
-                <svg width="100%" height="300" viewBox="0 0 460 330" fill="none">
-                  <defs><pattern id="rgrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs>
-                  <rect width="460" height="330" fill="url(#rgrid)" />
-                  <path d="M 30 220 Q 170 150 430 95" stroke="rgba(255,255,255,0.1)" stroke-width="3" />
-                  <path d="M 110 20 Q 210 150 360 310" stroke="rgba(255,255,255,0.08)" stroke-width="2.5" />
-
-                  <!-- Connect selected stores -->
-                  ${(() => {
-                    const sel = filtered.filter(s => state.selectedStoreIds.includes(s.id))
-                    if (sel.length < 2) return ''
-                    const d = sel.map((s, i) => `${i===0?'M':'L'} ${s.x} ${s.y}`).join(' ')
-                    return `<path d="${d}" stroke="#38BDF8" stroke-width="2.8" stroke-dasharray="6 4" fill="none" />`
-                  })()}
-
-                  ${filtered.map(s => {
-                    const active = state.selectedStoreIds.includes(s.id)
-                    return `
-                      <g style="cursor:pointer;" onclick="toggleStore(${s.id})">
-                        <circle cx="${s.x}" cy="${s.y}" r="${active ? 18 : 11}" fill="${active ? 'rgba(56,189,248,0.22)' : 'rgba(255,255,255,0.08)'}" stroke="${active ? '#38BDF8' : '#64748B'}" stroke-dasharray="3 2" />
-                        <circle cx="${s.x}" cy="${s.y}" r="6.5" fill="${active ? '#005DA8' : '#475569'}" stroke="#fff" stroke-width="2" />
-                        <text x="${s.x}" y="${s.y - 14}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${s.code} · ${s.name.split(' ')[0]}</text>
-                      </g>
-                    `
-                  }).join('')}
-                </svg>
+              <div id="leaflet-route-map" class="map-stage"></div>
+              <div class="store-list-mini">
+                ${filtered.map(s => {
+                  const sel = state.selectedStoreIds.includes(s.id)
+                  return `
+                    <button type="button" class="store-chip ${sel ? 'selected' : ''}" onclick="toggleStore(${s.id})">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <span style="font-family:'JetBrains Mono';font-size:10px;font-weight:700;color:${sel ? 'var(--primary)' : 'var(--muted)'};">${s.code}</span>
+                        <span class="badge ${sel ? 'b-blue' : 'b-slate'}" style="font-size:9.5px;padding:1.5px 6px;">${sel ? '✓ In Route' : s.type}</span>
+                      </div>
+                      <div style="font-size:12px;font-weight:700;color:var(--ink);margin-top:3px;">${s.name}</div>
+                      <div style="font-size:10.5px;color:var(--muted);">📍 ${s.district}, ${s.province}</div>
+                    </button>
+                  `
+                }).join('')}
               </div>
             </div>
 
@@ -1041,6 +1045,71 @@
 
     window.go = v => { state.view = v; render() }
 
+    let leafletMap = null
+
+    function initRouteLeafletMap() {
+      const container = document.getElementById('leaflet-route-map')
+      if (!container || typeof L === 'undefined') return
+      if (leafletMap) {
+        leafletMap.remove()
+        leafletMap = null
+      }
+
+      const filtered = state.stores.filter(s =>
+        (!state.routeProvince || s.province === state.routeProvince) &&
+        (!state.routeDistrict || s.district === state.routeDistrict)
+      )
+
+      leafletMap = L.map(container, { zoomControl: true }).setView([11.5564, 104.915], 12)
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        maxZoom: 19,
+      }).addTo(leafletMap)
+
+      const bounds = []
+      const selectedCoords = []
+
+      filtered.forEach(s => {
+        const isSelected = state.selectedStoreIds.includes(s.id)
+        bounds.push([s.lat, s.lng])
+        if (isSelected) selectedCoords.push([s.lat, s.lng])
+
+        const marker = L.circleMarker([s.lat, s.lng], {
+          radius: isSelected ? 10 : 8,
+          fillColor: isSelected ? '#005DA8' : '#D44A1C',
+          color: '#FFFFFF',
+          weight: 2.5,
+          opacity: 1,
+          fillOpacity: 0.95,
+        }).addTo(leafletMap)
+
+        marker.bindTooltip(`${s.code}: ${s.name}`, { direction: 'top', offset: [0, -8] })
+        marker.bindPopup(`
+          <div style="font-family:Inter,sans-serif;min-width:170px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#005DA8;">${s.code} · ${s.type}</div>
+            <div style="font-size:13px;font-weight:800;margin:2px 0;">${s.name}</div>
+            <div style="font-size:11px;color:#64748B;margin-bottom:8px;">📍 ${s.district}, ${s.province}</div>
+            <button onclick="toggleStore(${s.id})" style="width:100%;border:none;padding:6px 10px;border-radius:7px;background:${isSelected ? '#EF4444' : '#005DA8'};color:#fff;font-size:11px;font-weight:700;cursor:pointer;">
+              ${isSelected ? 'Remove from Route' : '+ Add to Route Plan'}
+            </button>
+          </div>
+        `)
+      })
+
+      if (selectedCoords.length >= 2) {
+        L.polyline(selectedCoords, {
+          color: '#005DA8',
+          weight: 3.5,
+          dashArray: '8, 6',
+          opacity: 0.9,
+        }).addTo(leafletMap)
+      }
+
+      if (bounds.length > 0) {
+        leafletMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 })
+      }
+    }
+
     function render() {
       const views = {
         'route-plan': renderRoutePlan,
@@ -1054,6 +1123,9 @@
       document.querySelectorAll('[data-view]').forEach(el => {
         el.classList.toggle('active', el.dataset.view === state.view)
       })
+      if (state.view === 'route-plan') {
+        setTimeout(initRouteLeafletMap, 20)
+      }
     }
 
     document.querySelectorAll('[data-view]').forEach(btn => {
