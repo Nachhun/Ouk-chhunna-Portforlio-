@@ -97,7 +97,7 @@
             <path d="M12 20h9"></path>
             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
           </svg>
-          Communication & Brand Lead
+          Communication & Graphic Design Leader
         </span>
         <span
           class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-border text-ink hover:border-ink/40 transition-colors shadow-xs cursor-default"
