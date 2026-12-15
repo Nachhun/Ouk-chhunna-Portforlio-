@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ouk Chhunna — Curriculum Vitae</title>
+  <title>Ouk Chhunna — Curriculum Vitae (3 Templates)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -29,116 +29,152 @@
     }
 
     html, body {
-      background: #E9E6DF;
+      background: #E6E3DC;
       color: var(--ink);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 10.5pt;
-      line-height: 1.48;
+      font-size: 10pt;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
     }
 
-    /* Floating action bar (hidden when printing) */
+    /* ============================================================
+       FLOATING TEMPLATE SWITCHER TOOLBAR (hidden on print)
+    ============================================================ */
     .cv-toolbar {
       position: sticky;
-      top: 16px;
-      z-index: 50;
+      top: 14px;
+      z-index: 100;
       max-width: 210mm;
-      margin: 16px auto 12px;
-      padding: 10px 16px;
-      background: rgba(10, 10, 10, 0.92);
-      backdrop-filter: blur(12px);
+      margin: 14px auto 16px;
+      padding: 8px 12px;
+      background: rgba(12, 12, 14, 0.94);
+      backdrop-filter: blur(14px);
       color: #FFFFFF;
-      border-radius: 999px;
+      border-radius: 16px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      gap: 10px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .cv-toolbar-left {
+    .template-switcher {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-family: 'Manrope', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 4px;
+      border-radius: 12px;
     }
 
-    .cv-toolbar-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
+    .tpl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: 'Manrope', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tpl-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tpl-btn.active {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .tpl-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      opacity: 0.65;
+    }
+
+    .tpl-btn.active .tpl-num {
+      color: var(--accent);
+      opacity: 1;
     }
 
     .cv-toolbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
+      padding: 7px 13px;
+      border-radius: 10px;
       font-family: 'Manrope', sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .btn-primary {
       background: var(--accent);
       color: #FFFFFF;
     }
-
     .btn-primary:hover {
       background: #BD3E14;
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.11);
       color: #FFFFFF;
     }
-
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.2);
     }
 
-    /* A4 Sheet */
+    /* ============================================================
+       SHARED A4 PAGE CONTAINER
+    ============================================================ */
     .page {
       width: 210mm;
-      min-height: 297mm;
-      margin: 0 auto 24px;
+      height: 297mm;
+      margin: 0 auto 22px;
       background: var(--white);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
       position: relative;
       overflow: hidden;
     }
 
-    /* Top Accent Stripe */
-    .top-bar {
+    /* ============================================================
+       TEMPLATE 1: EDITORIAL EXECUTIVE
+    ============================================================ */
+    .t1-top-bar {
       height: 5px;
       background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 68%, var(--accent) 68%, var(--accent) 100%);
     }
 
-    .page-inner {
+    .t1-inner {
       padding: 10.5mm 14mm 10.5mm;
     }
 
-    /* Header */
-    .header {
+    .t1-header {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 16px;
@@ -148,88 +184,80 @@
       margin-bottom: 10px;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .t1-eyebrow {
       font-family: 'Manrope', sans-serif;
       font-size: 8pt;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .name {
+    .t1-name {
       font-family: 'Manrope', sans-serif;
-      font-size: 26pt;
+      font-size: 25pt;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.02;
       color: var(--ink);
     }
 
-    .headline {
+    .t1-headline {
       font-family: 'Manrope', sans-serif;
-      font-size: 10.5pt;
+      font-size: 10pt;
       font-weight: 700;
       color: var(--ink-secondary);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
-    .contact-row {
+    .t1-contacts {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 14px;
-      margin-top: 9px;
-      font-size: 8.6pt;
+      gap: 4px 14px;
+      margin-top: 8px;
+      font-size: 8.4pt;
       color: var(--ink-secondary);
     }
 
-    .contact-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .t1-contacts a {
       text-decoration: none;
       color: var(--ink-secondary);
     }
 
-    .contact-item strong {
+    .t1-contacts strong {
       color: var(--ink);
       font-weight: 600;
     }
 
-    .avatar-wrap {
-      width: 26mm;
-      height: 32mm;
+    .t1-avatar {
+      width: 25mm;
+      height: 31mm;
       border-radius: 10px;
       padding: 2.5px;
       background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 100%);
       flex-shrink: 0;
     }
 
-    .avatar-wrap img {
+    .t1-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top;
       border-radius: 8px;
       display: block;
-      background: var(--cream);
     }
 
-    /* Section Headings */
-    .section {
+    .t1-section {
       margin-bottom: 10px;
     }
 
-    .section-title {
+    .t1-section-title {
       display: flex;
       align-items: center;
       gap: 8px;
       font-family: 'Manrope', sans-serif;
-      font-size: 9pt;
+      font-size: 8.8pt;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.12em;
@@ -239,33 +267,22 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .section-num {
+    .t1-section-num {
       color: var(--accent);
-      font-size: 8.5pt;
     }
 
-    /* Profile Summary */
-    .summary {
-      font-size: 9.2pt;
+    .t1-summary {
+      font-size: 8.9pt;
       color: var(--ink-secondary);
-      line-height: 1.52;
+      line-height: 1.48;
       background: var(--cream);
       border-left: 3px solid var(--ink);
-      padding: 8px 11px;
+      padding: 7px 11px;
     }
 
-    .summary strong {
+    .t1-summary strong {
       color: var(--ink);
       font-weight: 600;
-    }
-
-    /* Experience Items */
-    .role-block {
-      margin-bottom: 11px;
-    }
-
-    .role-block:last-child {
-      margin-bottom: 0;
     }
 
     .role-header {
@@ -278,7 +295,7 @@
 
     .role-title {
       font-family: 'Manrope', sans-serif;
-      font-size: 11pt;
+      font-size: 10.6pt;
       font-weight: 800;
       color: var(--ink);
     }
@@ -286,7 +303,7 @@
     .role-badge {
       display: inline-block;
       font-family: 'Manrope', sans-serif;
-      font-size: 7pt;
+      font-size: 6.8pt;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -301,24 +318,24 @@
 
     .role-period {
       font-family: 'Manrope', sans-serif;
-      font-size: 8.2pt;
+      font-size: 8pt;
       font-weight: 700;
       color: var(--accent);
       white-space: nowrap;
     }
 
     .role-company {
-      font-size: 9pt;
+      font-size: 8.7pt;
       font-weight: 600;
       color: var(--ink-muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .role-intro {
-      font-size: 8.8pt;
+      font-size: 8.5pt;
       color: var(--ink-secondary);
-      margin-bottom: 6px;
-      line-height: 1.45;
+      margin-bottom: 5px;
+      line-height: 1.42;
     }
 
     .bullet-list {
@@ -327,15 +344,10 @@
       gap: 2.5px;
     }
 
-    .bullet-list.two-col {
-      grid-template-columns: 1fr 1fr;
-      gap: 4px 14px;
-    }
-
     .bullet-list li {
       position: relative;
       padding-left: 11px;
-      font-size: 8.2pt;
+      font-size: 8.15pt;
       color: var(--ink-secondary);
       line-height: 1.36;
     }
@@ -344,7 +356,7 @@
       content: '';
       position: absolute;
       left: 0;
-      top: 6px;
+      top: 5.5px;
       width: 4px;
       height: 4px;
       border-radius: 50%;
@@ -356,17 +368,6 @@
       font-weight: 600;
     }
 
-    .sub-heading {
-      font-family: 'Manrope', sans-serif;
-      font-size: 8pt;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-      margin: 6px 0 3px;
-    }
-
-    /* Core Focus Tags */
     .tag-row {
       display: flex;
       flex-wrap: wrap;
@@ -375,48 +376,15 @@
     }
 
     .tag {
-      font-size: 7.5pt;
+      font-size: 7.3pt;
       font-weight: 600;
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 2px 7px;
+      padding: 2px 6.5px;
       border-radius: 3px;
     }
 
-    /* Two-column lower grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 16px;
-    }
-
-    /* Skills Grid */
-    .skill-group {
-      margin-bottom: 7px;
-    }
-
-    .skill-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .skill-cat {
-      font-family: 'Manrope', sans-serif;
-      font-size: 8pt;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-
-    .skill-items {
-      font-size: 8.3pt;
-      color: var(--ink-secondary);
-      line-height: 1.42;
-    }
-
-    /* Systems Cards */
     .systems-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -432,54 +400,19 @@
 
     .sys-name {
       font-family: 'Manrope', sans-serif;
-      font-size: 8.3pt;
+      font-size: 8.2pt;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.25;
     }
 
     .sys-desc {
-      font-size: 7.7pt;
+      font-size: 7.6pt;
       color: var(--ink-muted);
       margin-top: 2px;
       line-height: 1.32;
     }
 
-    /* Education & Award box */
-    .edu-box {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 9px 11px;
-    }
-
-    .edu-degree {
-      font-family: 'Manrope', sans-serif;
-      font-size: 9.5pt;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .edu-school {
-      font-size: 8.5pt;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      margin-top: 1px;
-    }
-
-    .edu-award {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-      font-size: 8.2pt;
-      color: var(--ink-secondary);
-    }
-
-    .edu-award strong {
-      color: var(--accent);
-    }
-
-    /* Achievement strip */
     .metrics-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -496,24 +429,455 @@
 
     .metric-val {
       font-family: 'Manrope', sans-serif;
-      font-size: 11.5pt;
+      font-size: 11pt;
       font-weight: 800;
       color: var(--ink);
-      line-height: 1.1;
     }
 
     .metric-lbl {
-      font-size: 7.4pt;
+      font-size: 7.3pt;
       color: var(--ink-muted);
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
-    .page-break {
-      page-break-before: always;
-      break-before: page;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
     }
 
-    /* Print Rules */
+    .skill-group {
+      margin-bottom: 7px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-cat {
+      font-family: 'Manrope', sans-serif;
+      font-size: 7.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .skill-items {
+      font-size: 8.1pt;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .edu-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+    }
+
+    .edu-degree {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9.4pt;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 8.4pt;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+    }
+
+    .edu-award {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 8pt;
+      color: var(--ink-secondary);
+    }
+
+    .edu-award strong {
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       TEMPLATE 2: MODERN DARK SIDEBAR SPLIT
+    ============================================================ */
+    .t2-grid {
+      display: grid;
+      grid-template-columns: 66mm 1fr;
+      height: 297mm;
+    }
+
+    .t2-sidebar {
+      background: #111318;
+      color: #F4F4F5;
+      padding: 12mm 8mm 10mm;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: relative;
+    }
+
+    .t2-sidebar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .t2-avatar-box {
+      width: 34mm;
+      height: 42mm;
+      margin: 0 auto 4px;
+      border-radius: 14px;
+      padding: 2.5px;
+      background: linear-gradient(145deg, var(--accent) 0%, rgba(255, 255, 255, 0.35) 100%);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .t2-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .t2-side-name {
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-size: 14pt;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .t2-side-role {
+      text-align: center;
+      font-size: 7.7pt;
+      font-weight: 600;
+      color: #FDBA74;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .t2-side-heading {
+      font-family: 'Manrope', sans-serif;
+      font-size: 7.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #A1A1AA;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .t2-contact-list {
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      font-size: 7.8pt;
+      color: #E4E4E7;
+    }
+
+    .t2-contact-list span {
+      display: block;
+      font-size: 6.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #A1A1AA;
+    }
+
+    .t2-side-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .t2-side-tag {
+      font-size: 7pt;
+      font-weight: 600;
+      color: #F4F4F5;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2.5px 6px;
+      border-radius: 4px;
+    }
+
+    .t2-side-skill {
+      margin-bottom: 6px;
+    }
+
+    .t2-side-skill-cat {
+      font-family: 'Manrope', sans-serif;
+      font-size: 7.4pt;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 1.5px;
+    }
+
+    .t2-side-skill-text {
+      font-size: 7.3pt;
+      color: #D4D4D8;
+      line-height: 1.38;
+    }
+
+    .t2-main {
+      padding: 11mm 11mm 10mm;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .t2-main-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 8.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .t2-main-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .t2-main-title span {
+      color: var(--accent);
+    }
+
+    .t2-timeline-item {
+      position: relative;
+      padding-left: 12px;
+      border-left: 1.5px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .t2-timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .t2-timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -4.5px;
+      top: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .t2-metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .t2-metric {
+      background: #181B22;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      padding: 6px 5px;
+      text-align: center;
+    }
+
+    .t2-metric-val {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .t2-metric-lbl {
+      font-size: 6.4pt;
+      color: #A1A1AA;
+      margin-top: 1px;
+    }
+
+    /* ============================================================
+       TEMPLATE 3: MINIMALIST SWISS / ATS MONO
+    ============================================================ */
+    .t3-inner {
+      padding: 12mm 15mm 11mm;
+      color: #0F172A;
+    }
+
+    .t3-header {
+      border-bottom: 2px solid #0F172A;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+    }
+
+    .t3-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 23pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      line-height: 1.05;
+    }
+
+    .t3-role {
+      font-size: 9.6pt;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 3px;
+    }
+
+    .t3-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.7pt;
+      color: #475569;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .t3-section {
+      margin-bottom: 11px;
+    }
+
+    .t3-heading {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.2pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #0F172A;
+      border-bottom: 1px solid #CBD5E1;
+      padding-bottom: 3px;
+      margin-bottom: 6px;
+    }
+
+    .t3-summary {
+      font-size: 8.7pt;
+      color: #334155;
+      line-height: 1.48;
+    }
+
+    .t3-role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .t3-role-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10.2pt;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .t3-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.7pt;
+      color: #475569;
+      background: #F1F5F9;
+      padding: 1.5px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .t3-company {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .t3-bullets {
+      list-style: none;
+      display: grid;
+      gap: 2.5px;
+    }
+
+    .t3-bullets li {
+      position: relative;
+      padding-left: 11px;
+      font-size: 8.2pt;
+      color: #334155;
+      line-height: 1.38;
+    }
+
+    .t3-bullets li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .t3-bullets li strong {
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    .t3-focus-line {
+      margin-top: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.3pt;
+      color: #334155;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+
+    .t3-skill-table {
+      display: grid;
+      gap: 4px;
+    }
+
+    .t3-skill-row {
+      display: grid;
+      grid-template-columns: 46mm 1fr;
+      gap: 10px;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      padding-bottom: 3px;
+      border-bottom: 1px dotted #E2E8F0;
+    }
+
+    .t3-skill-row:last-child {
+      border-bottom: none;
+    }
+
+    .t3-skill-k {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .t3-skill-v {
+      color: #334155;
+    }
+
+    /* ============================================================
+       PRINT RULES
+    ============================================================ */
     @page {
       size: A4 portrait;
       margin: 0;
@@ -529,7 +893,6 @@
       .page {
         width: 210mm;
         height: 297mm;
-        min-height: 297mm;
         margin: 0;
         box-shadow: none;
         page-break-after: always;
@@ -543,246 +906,486 @@
   </style>
 </head>
 <body>
-  <!-- Interactive Toolbar (hidden on print/PDF) -->
+  <!-- Interactive 3-Template Toolbar (hidden on print/PDF) -->
   <div class="cv-toolbar">
-    <div class="cv-toolbar-left">
-      <span class="cv-toolbar-dot"></span>
-      <span>OUK CHHUNNA — CURRICULUM VITAE</span>
+    <div class="template-switcher" role="tablist" aria-label="CV Templates">
+      <button type="button" class="tpl-btn active" data-tpl="editorial">
+        <span class="tpl-num">01</span> Editorial Executive
+      </button>
+      <button type="button" class="tpl-btn" data-tpl="sidebar">
+        <span class="tpl-num">02</span> Modern Sidebar
+      </button>
+      <button type="button" class="tpl-btn" data-tpl="minimal">
+        <span class="tpl-num">03</span> Minimalist ATS
+      </button>
     </div>
+
     <div class="cv-toolbar-actions">
       <a href="/" class="btn btn-ghost">← Portfolio</a>
-      <a href="/Ouk-Chhunna-CV.pdf" download="Ouk-Chhunna-CV.pdf" class="btn btn-ghost">Download PDF</a>
+      <a id="download-pdf-link" href="/Ouk-Chhunna-CV.pdf" download="Ouk-Chhunna-CV.pdf" class="btn btn-ghost">Download PDF</a>
       <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
     </div>
   </div>
 
-  <!-- PAGE 1 -->
-  <div class="page">
-    <div class="top-bar"></div>
-    <div class="page-inner">
-      <!-- Header -->
-      <header class="header">
-        <div>
-          <div class="eyebrow">Curriculum Vitae · Cambodia</div>
-          <h1 class="name">OUK CHHUNNA</h1>
-          <p class="headline">Communication &amp; Graphic Design Leader · Full-Stack Developer · AI &amp; Business Systems</p>
-          <div class="contact-row">
-            <a class="contact-item" href="tel:0965900986"><strong>Phone:</strong> 096 590 0986</a>
-            <a class="contact-item" href="mailto:chhunnaouk168@gmail.com"><strong>Email:</strong> chhunnaouk168@gmail.com</a>
-            <a class="contact-item" href="https://ouk-chhunna-portforlio.vercel.app/" target="_blank"><strong>Portfolio:</strong> ouk-chhunna-portforlio.vercel.app</a>
-            <a class="contact-item" href="https://github.com/oukchhunna" target="_blank"><strong>GitHub:</strong> github.com/oukchhunna</a>
+  <!-- Rendered CV Pages Container -->
+  <main id="cv-root"></main>
+
+  <script>
+    const CV = {
+      name: 'OUK CHHUNNA',
+      headline: 'Communication & Graphic Design Leader · Full-Stack Developer · AI & Business Systems',
+      location: 'Cambodia',
+      phone: '096 590 0986',
+      email: 'chhunnaouk168@gmail.com',
+      portfolio: 'ouk-chhunna-portforlio.vercel.app',
+      github: 'github.com/oukchhunna',
+      avatar: 'images/profile.jpg',
+      summary:
+        'Multidisciplinary leader and technologist combining <strong>Communication &amp; Graphic Design Leadership</strong> with <strong>Full-Stack Software Engineering, Enterprise Business Systems, and AI-Assisted Analytics</strong>. Currently leading communication strategy, digital marketing, brand management, graphic design, product launches, POSM, and KOL collaborations at <strong>Aprati Foods Cambodia</strong> — backed by hands-on ownership of <strong>7+ production enterprise platforms</strong> (3,900+ Git commits) across SFA, RTM, General Trade, Direct Sales GIS Routing, Retail Census, POSM Tracking, and B2B E-Commerce.',
+      leader: {
+        title: 'Communication & Graphic Design Leader',
+        badge: 'Promoted · Current',
+        period: 'Nov 1, 2026 – Present',
+        company: 'Aprati Foods Cambodia',
+        intro:
+          'Leading and coordinating communication, digital marketing, and graphic design activities to strengthen brand awareness, improve market engagement, and support business growth and sales performance.',
+        bullets: [
+          ['Communication Strategy', 'Develop and implement communication strategies aligned with company objectives and brand positioning.'],
+          ['Social Media Management', 'Lead social media communication, content planning, campaign development, and platform management.'],
+          ['Digital Marketing', 'Manage and lead digital marketing activities to increase brand visibility, audience engagement, and marketing effectiveness.'],
+          ['Graphic Design Management', 'Lead and coordinate graphic design activities, ensuring creative quality, brand consistency, and visual communication standards.'],
+          ['Marketing & Budget Planning', 'Develop marketing plans, allocate budgets, and coordinate resources to achieve campaign objectives.'],
+          ['Product Launch Strategy', 'Plan and coordinate product launch campaigns to ensure successful market promotion, generate customer interest, and support sales growth and revenue generation.'],
+          ['POSM Management', 'Plan and coordinate Point-of-Sale Materials (POSM) to strengthen product visibility and support promotional activities.'],
+          ['KOL & Influencer Planning', 'Develop KOL strategies and coordinate influencer collaborations to increase brand awareness, product engagement, and market reach.'],
+          ['Team Coordination', 'Coordinate team activities, assign responsibilities, monitor progress, and ensure marketing and creative projects are delivered on schedule.'],
+        ],
+        coreFocus: [
+          'Communication Strategy', 'Digital Marketing', 'Brand Management', 'Social Media Strategy',
+          'Graphic Design Management', 'Product Launch', 'Marketing Budget Planning', 'POSM',
+          'KOL Marketing', 'Sales Support',
+        ],
+      },
+      executive: {
+        title: 'Digital Content & Web (Business Systems) Executive',
+        period: 'Jan 1, 2026 – Oct 2026',
+        company: 'Aprati Foods Cambodia',
+        intro:
+          'Owned end-to-end development and maintenance of enterprise web/PWA business systems while driving AI-assisted data analytics and digital content production.',
+        bullets: [
+          ['Full-Stack Business Systems', 'Architected, developed, deployed, and maintained 7+ production Web Applications & PWAs using Nuxt 3/4, Vue.js, TypeScript, Laravel, PHP, MySQL, REST APIs, and GIS/GPS geolocation.'],
+          ['GIS & Field Operations', 'Built interactive store mapping, OSRM dynamic delivery routing, geofencing, store visit tracking, retail census audits, POSM verification, and B2B wholesale ordering workflows.'],
+          ['AI & Data Analytics', 'Leveraged AI with Python, SQL, and Excel/CSV pipelines to analyze sales KPIs, territory performance, hit rates, drop size, and inventory trends for executive reporting.'],
+          ['Digital & AI Creative Production', 'Managed photography, video editing, graphic design, motion graphics, and AI-generated product visuals and promotional campaigns with strict brand consistency.'],
+        ],
+      },
+      intern: {
+        title: 'Digital Content & AI Content Creation Intern',
+        period: 'Jul 2025 – Nov 2025',
+        company: 'Aprati Foods Cambodia',
+        bullets: [
+          ['AI Content Creation & Digital Media', 'Produced AI-generated product promotion videos, visuals, posters, storyboards, and social media campaigns combining AI assets with photography, video editing, and motion graphics.'],
+          ['B2B E-Commerce Platform', 'Contributed to building a web-based B2B ordering platform supporting business customer access, pricing, product catalogs, and online transactions.'],
+          ['POSM Hanger Visibility & Tracking System', 'Developed a Web/PWA tracking system with photo-based verification and structured POSM asset placement monitoring.'],
+        ],
+      },
+      systems: [
+        ['Direct Sales & Dynamic Delivery Routing (Web/PWA)', 'GIS route planning, OSRM optimization, real-time GPS delivery tracking, and order management.'],
+        ['GT Field Sales & Inventory Platform (Web/PWA)', 'General Trade SFA for field visits, stock monitoring, sales orders, and territory KPIs.'],
+        ['D-Day Field Sales & Executive Analytics (Web/PWA)', 'Real-time executive dashboards tracking productive calls, hit rates, drop size, and revenue.'],
+        ['Retail Store Census & FMCG Audit System (Web/PWA)', 'Geolocation store mapping, field survey capture, bulk CSV/Excel analytics, and store auditing.'],
+        ['POSM & Merchandising Hanger Tracking (Web/PWA)', 'Photo-verified POSM asset tracking, placement compliance, and merchandising visibility.'],
+        ['Corporate Brand Portal & B2B Wholesale E-Order', 'Aprati Foods corporate web presence and self-service B2B wholesale ordering platform.'],
+      ],
+      skills: [
+        ['Communication & Brand Leadership', 'Communication Strategy, Brand Management, Social Media Strategy, Graphic Design Management, Visual Communication Standards, Team Coordination'],
+        ['Marketing, Launch & KOL Strategy', 'Digital Marketing, Product Launch Campaigns, Marketing Budget Planning, POSM Management, KOL & Influencer Planning, Sales Support'],
+        ['Digital Media & AI Creative', 'Content Strategy, Photography, Videography, Video Editing, Motion Graphics, AI Product Videos & Visuals, Promotional Posters, Brand Assets'],
+        ['AI & Data Analytics', 'Python Data Analytics, AI-Assisted Development & Analysis, SQL, Sales & KPI Analysis, Territory & Inventory Reporting, Excel/CSV Automation'],
+        ['Frontend & Progressive Web Apps', 'Nuxt 3/4, Vue.js, TypeScript, Vite, Tailwind CSS, Composition API, Responsive Mobile Web, Offline-Capable PWAs'],
+        ['Backend & Database Engineering', 'Laravel, PHP, RESTful APIs, Sanctum Auth, Eloquent ORM, MySQL, Relational & Spatial Queries, IndexedDB / LocalStorage'],
+        ['GIS & Location Technology', 'Leaflet, Mapbox, OSRM Routing, GPS, Geolocation, Geofencing, Interactive Store Mapping, Live Field Tracking'],
+        ['DevOps & Enterprise Domains', 'Git, CI/CD, cPanel, Apache, PHP-FPM · SFA, Route-to-Market (RTM), General Trade (GT), Direct Sales, Logistics, B2B E-Commerce'],
+      ],
+      education: {
+        degree: 'Bachelor of Information Technology & Engineering',
+        period: '2023 – 2026',
+        school: 'Royal University of Phnom Penh (RUPP)',
+        desc: 'Coursework in computer science, software engineering, systems architecture, algorithms, and relational database management.',
+        award: 'Team Leader of SDA Program in <strong>Checkin Me</strong> — led product content and graphic design team deliverables.',
+      },
+    }
+
+    const PDF_MAP = {
+      editorial: { href: '/Ouk-Chhunna-CV.pdf', file: 'Ouk-Chhunna-CV-Editorial.pdf' },
+      sidebar: { href: '/Ouk-Chhunna-CV-Sidebar.pdf', file: 'Ouk-Chhunna-CV-Sidebar.pdf' },
+      minimal: { href: '/Ouk-Chhunna-CV-Minimal.pdf', file: 'Ouk-Chhunna-CV-Minimal.pdf' },
+    }
+
+    function renderBullets(bullets, cls = 'bullet-list') {
+      return `<ul class="${cls}">${bullets.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul>`
+    }
+
+    /* ============================================================
+       TEMPLATE 1 RENDERER: EDITORIAL EXECUTIVE
+    ============================================================ */
+    function renderEditorial() {
+      return `
+        <div class="page">
+          <div class="t1-top-bar"></div>
+          <div class="t1-inner">
+            <header class="t1-header">
+              <div>
+                <div class="t1-eyebrow">Curriculum Vitae · ${CV.location}</div>
+                <h1 class="t1-name">${CV.name}</h1>
+                <p class="t1-headline">${CV.headline}</p>
+                <div class="t1-contacts">
+                  <a href="tel:0965900986"><strong>Phone:</strong> ${CV.phone}</a>
+                  <a href="mailto:${CV.email}"><strong>Email:</strong> ${CV.email}</a>
+                  <a href="https://${CV.portfolio}" target="_blank"><strong>Portfolio:</strong> ${CV.portfolio}</a>
+                  <a href="https://${CV.github}" target="_blank"><strong>GitHub:</strong> ${CV.github}</a>
+                </div>
+              </div>
+              <div class="t1-avatar"><img src="${CV.avatar}" alt="${CV.name}" /></div>
+            </header>
+
+            <section class="t1-section">
+              <h2 class="t1-section-title"><span class="t1-section-num">01</span> Professional Profile</h2>
+              <p class="t1-summary">${CV.summary}</p>
+            </section>
+
+            <section class="t1-section">
+              <h2 class="t1-section-title"><span class="t1-section-num">02</span> Professional Experience</h2>
+
+              <div class="role-block">
+                <div class="role-header">
+                  <div class="role-title">${CV.leader.title} <span class="role-badge">${CV.leader.badge}</span></div>
+                  <div class="role-period">${CV.leader.period}</div>
+                </div>
+                <div class="role-company">${CV.leader.company}</div>
+                <p class="role-intro">${CV.leader.intro}</p>
+                ${renderBullets(CV.leader.bullets)}
+                <div class="tag-row">${CV.leader.coreFocus.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+              </div>
+
+              <div class="role-block" style="margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border);">
+                <div class="role-header">
+                  <div class="role-title">${CV.executive.title}</div>
+                  <div class="role-period">${CV.executive.period}</div>
+                </div>
+                <div class="role-company">${CV.executive.company}</div>
+                <p class="role-intro">${CV.executive.intro}</p>
+                ${renderBullets(CV.executive.bullets)}
+              </div>
+            </section>
           </div>
         </div>
-        <div class="avatar-wrap">
-          <img src="images/profile.jpg" alt="Ouk Chhunna" />
-        </div>
-      </header>
 
-      <!-- 01. Professional Profile -->
-      <section class="section">
-        <h2 class="section-title"><span class="section-num">01</span> Professional Profile</h2>
-        <p class="summary">
-          Multidisciplinary leader and technologist combining <strong>Communication &amp; Graphic Design Leadership</strong> with
-          <strong>Full-Stack Software Engineering, Enterprise Business Systems, and AI-Assisted Analytics</strong>.
-          Currently leading communication strategy, digital marketing, brand management, graphic design, product launches, POSM, and KOL collaborations at
-          <strong>Aprati Foods Cambodia</strong> — backed by hands-on ownership of <strong>7+ production enterprise platforms</strong> (3,900+ Git commits)
-          across SFA, RTM, General Trade, Direct Sales GIS Routing, Retail Census, POSM Tracking, and B2B E-Commerce.
-        </p>
-      </section>
+        <div class="page">
+          <div class="t1-top-bar"></div>
+          <div class="t1-inner">
+            <section class="t1-section">
+              <h2 class="t1-section-title"><span class="t1-section-num">02</span> Professional Experience (Continued)</h2>
+              <div class="role-block">
+                <div class="role-header">
+                  <div class="role-title">${CV.intern.title}</div>
+                  <div class="role-period">${CV.intern.period}</div>
+                </div>
+                <div class="role-company">${CV.intern.company}</div>
+                ${renderBullets(CV.intern.bullets)}
+              </div>
+            </section>
 
-      <!-- 02. Professional Experience -->
-      <section class="section">
-        <h2 class="section-title"><span class="section-num">02</span> Professional Experience</h2>
+            <section class="t1-section">
+              <h2 class="t1-section-title"><span class="t1-section-num">03</span> Selected Production Systems Deployed</h2>
+              <div class="systems-grid">
+                ${CV.systems.map(([n, d]) => `<div class="sys-card"><div class="sys-name">${n}</div><div class="sys-desc">${d}</div></div>`).join('')}
+              </div>
+              <div class="metrics-bar">
+                <div class="metric-box"><div class="metric-val">7+ Platforms</div><div class="metric-lbl">Enterprise Web &amp; PWA systems in production</div></div>
+                <div class="metric-box"><div class="metric-val">3,900+ Commits</div><div class="metric-lbl">Tracked production Git engineering history</div></div>
+                <div class="metric-box"><div class="metric-val">End-to-End</div><div class="metric-lbl">Strategy, Brand, Full-Stack &amp; AI Ownership</div></div>
+              </div>
+            </section>
 
-        <!-- Role 1: Promoted Leader -->
-        <div class="role-block">
-          <div class="role-header">
-            <div class="role-title">
-              Communication &amp; Graphic Design Leader
-              <span class="role-badge">Promoted · Current</span>
-            </div>
-            <div class="role-period">Nov 1, 2026 – Present</div>
-          </div>
-          <div class="role-company">Aprati Foods Cambodia</div>
-          <p class="role-intro">
-            Leading and coordinating communication, digital marketing, and graphic design activities to strengthen brand awareness, improve market engagement, and support business growth and sales performance.
-          </p>
-          <ul class="bullet-list">
-            <li><strong>Communication Strategy:</strong> Develop and implement communication strategies aligned with company objectives and brand positioning.</li>
-            <li><strong>Social Media Management:</strong> Lead social media communication, content planning, campaign development, and platform management.</li>
-            <li><strong>Digital Marketing:</strong> Manage and lead digital marketing activities to increase brand visibility, audience engagement, and marketing effectiveness.</li>
-            <li><strong>Graphic Design Management:</strong> Lead and coordinate graphic design activities, ensuring creative quality, brand consistency, and visual communication standards.</li>
-            <li><strong>Marketing &amp; Budget Planning:</strong> Develop marketing plans, allocate budgets, and coordinate resources to achieve campaign objectives.</li>
-            <li><strong>Product Launch Strategy:</strong> Plan and coordinate product launch campaigns to ensure successful market promotion, generate customer interest, and support sales growth and revenue generation.</li>
-            <li><strong>POSM Management:</strong> Plan and coordinate Point-of-Sale Materials (POSM) to strengthen product visibility and support promotional activities.</li>
-            <li><strong>KOL &amp; Influencer Planning:</strong> Develop KOL strategies and coordinate influencer collaborations to increase brand awareness, product engagement, and market reach.</li>
-            <li><strong>Team Coordination:</strong> Coordinate team activities, assign responsibilities, monitor progress, and ensure marketing and creative projects are delivered on schedule.</li>
-          </ul>
-          <div class="tag-row">
-            <span class="tag">Communication Strategy</span>
-            <span class="tag">Digital Marketing</span>
-            <span class="tag">Brand Management</span>
-            <span class="tag">Social Media Strategy</span>
-            <span class="tag">Graphic Design Management</span>
-            <span class="tag">Product Launch</span>
-            <span class="tag">Marketing Budget Planning</span>
-            <span class="tag">POSM</span>
-            <span class="tag">KOL Marketing</span>
-            <span class="tag">Sales Support</span>
+            <section class="t1-section">
+              <h2 class="t1-section-title"><span class="t1-section-num">04</span> Core Competencies &amp; Technical Skills</h2>
+              <div class="grid-2">
+                <div>${CV.skills.slice(0, 4).map(([c, i]) => `<div class="skill-group"><div class="skill-cat">${c}</div><div class="skill-items">${i}</div></div>`).join('')}</div>
+                <div>${CV.skills.slice(4).map(([c, i]) => `<div class="skill-group"><div class="skill-cat">${c}</div><div class="skill-items">${i}</div></div>`).join('')}</div>
+              </div>
+            </section>
+
+            <section class="t1-section" style="margin-bottom: 0;">
+              <h2 class="t1-section-title"><span class="t1-section-num">05</span> Education &amp; Recognition</h2>
+              <div class="edu-box">
+                <div class="role-header" style="margin-bottom: 1px;">
+                  <div class="edu-degree">${CV.education.degree}</div>
+                  <div class="role-period">${CV.education.period}</div>
+                </div>
+                <div class="edu-school">${CV.education.school}</div>
+                <p style="font-size: 8.2pt; color: var(--ink-secondary); margin-top: 4px;">${CV.education.desc}</p>
+                <div class="edu-award"><strong>Certification / Leadership Award:</strong> ${CV.education.award}</div>
+              </div>
+            </section>
           </div>
         </div>
+      `
+    }
 
-        <!-- Role 2: Executive -->
-        <div class="role-block" style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);">
-          <div class="role-header">
-            <div class="role-title">Digital Content &amp; Web (Business Systems) Executive</div>
-            <div class="role-period">Jan 1, 2026 – Oct 2026</div>
-          </div>
-          <div class="role-company">Aprati Foods Cambodia</div>
-          <p class="role-intro">
-            Owned end-to-end development and maintenance of enterprise web/PWA business systems while driving AI-assisted data analytics and digital content production.
-          </p>
-          <ul class="bullet-list">
-            <li><strong>Full-Stack Business Systems:</strong> Architected, developed, deployed, and maintained 7+ production Web Applications &amp; PWAs using Nuxt 3/4, Vue.js, TypeScript, Laravel, PHP, MySQL, REST APIs, and GIS/GPS geolocation.</li>
-            <li><strong>GIS &amp; Field Operations:</strong> Built interactive store mapping, OSRM dynamic delivery routing, geofencing, store visit tracking, retail census audits, POSM verification, and B2B wholesale ordering workflows.</li>
-            <li><strong>AI &amp; Data Analytics:</strong> Leveraged AI with Python, SQL, and Excel/CSV pipelines to analyze sales KPIs, territory performance, hit rates, drop size, and inventory trends for executive reporting.</li>
-            <li><strong>Digital &amp; AI Creative Production:</strong> Managed photography, video editing, graphic design, motion graphics, and AI-generated product visuals and promotional campaigns with strict brand consistency.</li>
-          </ul>
-        </div>
-      </section>
-    </div>
-  </div>
+    /* ============================================================
+       TEMPLATE 2 RENDERER: MODERN DARK SIDEBAR SPLIT
+    ============================================================ */
+    function renderSidebar() {
+      return `
+        <div class="page">
+          <div class="t2-grid">
+            <aside class="t2-sidebar">
+              <div>
+                <div class="t2-avatar-box"><img src="${CV.avatar}" alt="${CV.name}" /></div>
+                <div class="t2-side-name">${CV.name}</div>
+                <div class="t2-side-role">Communication &amp; Graphic Design Leader<br/>Full-Stack Developer · AI Systems</div>
+              </div>
 
-  <!-- PAGE 2 -->
-  <div class="page">
-    <div class="top-bar"></div>
-    <div class="page-inner">
-      <!-- Continued Experience -->
-      <section class="section">
-        <h2 class="section-title"><span class="section-num">02</span> Professional Experience (Continued)</h2>
+              <div class="t2-metric-strip">
+                <div class="t2-metric"><div class="t2-metric-val">7+</div><div class="t2-metric-lbl">Platforms</div></div>
+                <div class="t2-metric"><div class="t2-metric-val">3.9k+</div><div class="t2-metric-lbl">Commits</div></div>
+                <div class="t2-metric"><div class="t2-metric-val">C&amp;G</div><div class="t2-metric-lbl">Lead</div></div>
+              </div>
 
-        <!-- Role 3: Intern -->
-        <div class="role-block">
-          <div class="role-header">
-            <div class="role-title">Digital Content &amp; AI Content Creation Intern</div>
-            <div class="role-period">Jul 2025 – Nov 2025</div>
-          </div>
-          <div class="role-company">Aprati Foods Cambodia</div>
-          <ul class="bullet-list">
-            <li><strong>AI Content Creation &amp; Digital Media:</strong> Produced AI-generated product promotion videos, visuals, posters, storyboards, and social media campaigns combining AI assets with photography, video editing, and motion graphics.</li>
-            <li><strong>B2B E-Commerce Platform:</strong> Contributed to building a web-based B2B ordering platform supporting business customer access, pricing, product catalogs, and online transactions.</li>
-            <li><strong>POSM Hanger Visibility &amp; Tracking System:</strong> Developed a Web/PWA tracking system with photo-based verification and structured POSM asset placement monitoring.</li>
-          </ul>
-        </div>
-      </section>
+              <div>
+                <div class="t2-side-heading">Contact</div>
+                <ul class="t2-contact-list">
+                  <li><span>Phone</span>${CV.phone}</li>
+                  <li><span>Email</span>${CV.email}</li>
+                  <li><span>Portfolio</span>${CV.portfolio}</li>
+                  <li><span>GitHub</span>${CV.github}</li>
+                  <li><span>Location</span>Phnom Penh, Cambodia</li>
+                </ul>
+              </div>
 
-      <!-- 03. Selected Production Systems -->
-      <section class="section">
-        <h2 class="section-title"><span class="section-num">03</span> Selected Production Systems Deployed</h2>
-        <div class="systems-grid">
-          <div class="sys-card">
-            <div class="sys-name">Direct Sales &amp; Dynamic Delivery Routing (Web/PWA)</div>
-            <div class="sys-desc">GIS route planning, OSRM optimization, real-time GPS delivery tracking, and order management.</div>
-          </div>
-          <div class="sys-card">
-            <div class="sys-name">GT Field Sales &amp; Inventory Platform (Web/PWA)</div>
-            <div class="sys-desc">General Trade SFA for field visits, stock monitoring, sales orders, and territory KPIs.</div>
-          </div>
-          <div class="sys-card">
-            <div class="sys-name">D-Day Field Sales &amp; Executive Analytics (Web/PWA)</div>
-            <div class="sys-desc">Real-time executive dashboards tracking productive calls, hit rates, drop size, and revenue.</div>
-          </div>
-          <div class="sys-card">
-            <div class="sys-name">Retail Store Census &amp; FMCG Audit System (Web/PWA)</div>
-            <div class="sys-desc">Geolocation store mapping, field survey capture, bulk CSV/Excel analytics, and store auditing.</div>
-          </div>
-          <div class="sys-card">
-            <div class="sys-name">POSM &amp; Merchandising Hanger Tracking (Web/PWA)</div>
-            <div class="sys-desc">Photo-verified POSM asset tracking, placement compliance, and merchandising visibility.</div>
-          </div>
-          <div class="sys-card">
-            <div class="sys-name">Corporate Brand Portal &amp; B2B Wholesale E-Order</div>
-            <div class="sys-desc">Aprati Foods corporate web presence and self-service B2B wholesale ordering platform.</div>
-          </div>
-        </div>
+              <div>
+                <div class="t2-side-heading">Core Leadership Focus</div>
+                <div class="t2-side-tags">
+                  ${CV.leader.coreFocus.map(t => `<span class="t2-side-tag">${t}</span>`).join('')}
+                </div>
+              </div>
 
-        <div class="metrics-bar">
-          <div class="metric-box">
-            <div class="metric-val">7+ Platforms</div>
-            <div class="metric-lbl">Enterprise Web &amp; PWA systems in production</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">3,900+ Commits</div>
-            <div class="metric-lbl">Tracked production Git engineering history</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">End-to-End</div>
-            <div class="metric-lbl">Strategy, Brand, Full-Stack &amp; AI Ownership</div>
+              <div>
+                <div class="t2-side-heading">Education</div>
+                <div class="t2-side-skill-cat">${CV.education.degree}</div>
+                <div class="t2-side-skill-text">${CV.education.school} · ${CV.education.period}</div>
+                <div class="t2-side-skill-text" style="margin-top: 5px; color: #FDBA74;">
+                  ★ SDA Program Team Leader — Checkin Me (Product Content &amp; Graphic Design)
+                </div>
+              </div>
+            </aside>
+
+            <section class="t2-main">
+              <div>
+                <div class="t2-main-title"><span>01</span> Profile</div>
+                <p class="t1-summary" style="font-size: 8.5pt; padding: 7px 10px;">${CV.summary}</p>
+              </div>
+
+              <div>
+                <div class="t2-main-title"><span>02</span> Career Experience</div>
+
+                <div class="t2-timeline-item">
+                  <div class="role-header">
+                    <div class="role-title" style="font-size: 10pt;">${CV.leader.title} <span class="role-badge">Promoted</span></div>
+                    <div class="role-period" style="font-size: 7.5pt;">${CV.leader.period}</div>
+                  </div>
+                  <div class="role-company" style="font-size: 8.2pt;">${CV.leader.company}</div>
+                  <p class="role-intro" style="font-size: 8.1pt;">${CV.leader.intro}</p>
+                  ${renderBullets(CV.leader.bullets)}
+                </div>
+
+                <div class="t2-timeline-item">
+                  <div class="role-header">
+                    <div class="role-title" style="font-size: 10pt;">${CV.executive.title}</div>
+                    <div class="role-period" style="font-size: 7.5pt;">${CV.executive.period}</div>
+                  </div>
+                  <div class="role-company" style="font-size: 8.2pt;">${CV.executive.company}</div>
+                  ${renderBullets(CV.executive.bullets)}
+                </div>
+              </div>
+            </section>
           </div>
         </div>
-      </section>
 
-      <!-- 04. Core Competencies & Technical Skills -->
-      <section class="section">
-        <h2 class="section-title"><span class="section-num">04</span> Core Competencies &amp; Technical Skills</h2>
-        <div class="grid-2">
-          <div>
-            <div class="skill-group">
-              <div class="skill-cat">Communication &amp; Brand Leadership</div>
-              <div class="skill-items">Communication Strategy, Brand Management, Social Media Strategy, Graphic Design Management, Visual Communication Standards, Team Coordination</div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-cat">Marketing, Launch &amp; KOL Strategy</div>
-              <div class="skill-items">Digital Marketing, Product Launch Campaigns, Marketing Budget Planning, POSM Management, KOL &amp; Influencer Planning, Sales Support</div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-cat">Digital Media &amp; AI Creative</div>
-              <div class="skill-items">Content Strategy, Photography, Videography, Video Editing, Motion Graphics, AI Product Videos &amp; Visuals, Promotional Posters, Brand Assets</div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-cat">AI &amp; Data Analytics</div>
-              <div class="skill-items">Python Data Analytics, AI-Assisted Development &amp; Analysis, SQL, Sales &amp; KPI Analysis, Territory &amp; Inventory Reporting, Excel/CSV Automation</div>
-            </div>
-          </div>
-          <div>
-            <div class="skill-group">
-              <div class="skill-cat">Frontend &amp; Progressive Web Apps</div>
-              <div class="skill-items">Nuxt 3/4, Vue.js, TypeScript, Vite, Tailwind CSS, Composition API, Responsive Mobile Web, Offline-Capable PWAs</div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-cat">Backend &amp; Database Engineering</div>
-              <div class="skill-items">Laravel, PHP, RESTful APIs, Sanctum Auth, Eloquent ORM, MySQL, Relational &amp; Spatial Queries, IndexedDB / LocalStorage</div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-cat">GIS &amp; Location Technology</div>
-              <div class="skill-items">Leaflet, Mapbox, OSRM Routing, GPS, Geolocation, Geofencing, Interactive Store Mapping, Live Field Tracking</div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-cat">DevOps &amp; Enterprise Domains</div>
-              <div class="skill-items">Git, CI/CD, cPanel, Apache, PHP-FPM · SFA, Route-to-Market (RTM), General Trade (GT), Direct Sales, Logistics, B2B E-Commerce</div>
-            </div>
+        <div class="page">
+          <div class="t2-grid">
+            <aside class="t2-sidebar">
+              <div>
+                <div class="t2-side-heading">Technical &amp; Creative Stack</div>
+                ${CV.skills.map(([c, i]) => `<div class="t2-side-skill"><div class="t2-side-skill-cat">${c}</div><div class="t2-side-skill-text">${i}</div></div>`).join('')}
+              </div>
+            </aside>
+
+            <section class="t2-main">
+              <div>
+                <div class="t2-main-title"><span>02</span> Experience (Continued)</div>
+                <div class="t2-timeline-item">
+                  <div class="role-header">
+                    <div class="role-title" style="font-size: 10pt;">${CV.intern.title}</div>
+                    <div class="role-period" style="font-size: 7.5pt;">${CV.intern.period}</div>
+                  </div>
+                  <div class="role-company" style="font-size: 8.2pt;">${CV.intern.company}</div>
+                  ${renderBullets(CV.intern.bullets)}
+                </div>
+              </div>
+
+              <div>
+                <div class="t2-main-title"><span>03</span> Selected Production Systems</div>
+                <div class="systems-grid">
+                  ${CV.systems.map(([n, d]) => `<div class="sys-card"><div class="sys-name">${n}</div><div class="sys-desc">${d}</div></div>`).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="t2-main-title"><span>04</span> Key Production Impact</div>
+                <div class="edu-box" style="display: grid; gap: 5px; font-size: 8.2pt; color: var(--ink-secondary);">
+                  <div><strong style="color: var(--ink);">• Full Lifecycle Ownership:</strong> Requirements → Architecture → Full-Stack Build → Deployment → Maintenance.</div>
+                  <div><strong style="color: var(--ink);">• PWA &amp; GIS Specialization:</strong> Field-ready mobile web applications with Leaflet, Mapbox, OSRM routing, and GPS verification.</div>
+                  <div><strong style="color: var(--ink);">• AI Productivity Multiplier:</strong> Accelerated software engineering, Python/SQL analytics, and AI-assisted marketing visuals &amp; video campaigns.</div>
+                  <div><strong style="color: var(--ink);">• Cross-Functional Leadership:</strong> Bridging executive business goals, sales support, brand communication, POSM, and KOL growth.</div>
+                </div>
+              </div>
+            </section>
           </div>
         </div>
-      </section>
+      `
+    }
 
-      <!-- 05. Education & Leadership Award -->
-      <section class="section" style="margin-bottom: 0;">
-        <h2 class="section-title"><span class="section-num">05</span> Education &amp; Recognition</h2>
-        <div class="edu-box">
-          <div class="role-header" style="margin-bottom: 1px;">
-            <div class="edu-degree">Bachelor of Information Technology &amp; Engineering</div>
-            <div class="role-period">2023 – 2026</div>
-          </div>
-          <div class="edu-school">Royal University of Phnom Penh (RUPP)</div>
-          <p style="font-size: 8.3pt; color: var(--ink-secondary); margin-top: 4px;">
-            Coursework in computer science, software engineering, systems architecture, algorithms, and relational database management.
-          </p>
-          <div class="edu-award">
-            <strong>Certification / Leadership Award:</strong> Team Leader of SDA Program in <strong>Checkin Me</strong> — led product content and graphic design team deliverables.
+    /* ============================================================
+       TEMPLATE 3 RENDERER: MINIMALIST SWISS / ATS MONO
+    ============================================================ */
+    function renderMinimal() {
+      return `
+        <div class="page">
+          <div class="t3-inner">
+            <header class="t3-header">
+              <h1 class="t3-name">${CV.name}</h1>
+              <div class="t3-role">${CV.headline}</div>
+              <div class="t3-meta">
+                <span>${CV.phone}</span>
+                <span>|</span>
+                <span>${CV.email}</span>
+                <span>|</span>
+                <span>${CV.portfolio}</span>
+                <span>|</span>
+                <span>${CV.github}</span>
+                <span>|</span>
+                <span>${CV.location}</span>
+              </div>
+            </header>
+
+            <section class="t3-section">
+              <h2 class="t3-heading">Summary</h2>
+              <p class="t3-summary">${CV.summary}</p>
+            </section>
+
+            <section class="t3-section">
+              <h2 class="t3-heading">Professional Experience</h2>
+
+              <div style="margin-bottom: 10px;">
+                <div class="t3-role-head">
+                  <div class="t3-role-title">${CV.leader.title} (Promoted)</div>
+                  <div class="t3-date">${CV.leader.period}</div>
+                </div>
+                <div class="t3-company">${CV.leader.company}</div>
+                <p class="role-intro" style="font-size: 8.3pt; color: #334155;">${CV.leader.intro}</p>
+                ${renderBullets(CV.leader.bullets, 't3-bullets')}
+                <div class="t3-focus-line"><strong>CORE FOCUS:</strong> ${CV.leader.coreFocus.join(' · ')}</div>
+              </div>
+
+              <div style="padding-top: 9px; border-top: 1px solid #E2E8F0;">
+                <div class="t3-role-head">
+                  <div class="t3-role-title">${CV.executive.title}</div>
+                  <div class="t3-date">${CV.executive.period}</div>
+                </div>
+                <div class="t3-company">${CV.executive.company}</div>
+                <p class="role-intro" style="font-size: 8.3pt; color: #334155;">${CV.executive.intro}</p>
+                ${renderBullets(CV.executive.bullets, 't3-bullets')}
+              </div>
+            </section>
           </div>
         </div>
-      </section>
-    </div>
-  </div>
+
+        <div class="page">
+          <div class="t3-inner">
+            <section class="t3-section">
+              <h2 class="t3-heading">Professional Experience (Continued)</h2>
+              <div>
+                <div class="t3-role-head">
+                  <div class="t3-role-title">${CV.intern.title}</div>
+                  <div class="t3-date">${CV.intern.period}</div>
+                </div>
+                <div class="t3-company">${CV.intern.company}</div>
+                ${renderBullets(CV.intern.bullets, 't3-bullets')}
+              </div>
+            </section>
+
+            <section class="t3-section">
+              <h2 class="t3-heading">Selected Production Systems (7+ Deployed · 3,900+ Git Commits)</h2>
+              <ul class="t3-bullets">
+                ${CV.systems.map(([n, d]) => `<li><strong>${n}:</strong> ${d}</li>`).join('')}
+              </ul>
+            </section>
+
+            <section class="t3-section">
+              <h2 class="t3-heading">Core Competencies &amp; Technical Skills</h2>
+              <div class="t3-skill-table">
+                ${CV.skills.map(([k, v]) => `<div class="t3-skill-row"><div class="t3-skill-k">${k}</div><div class="t3-skill-v">${v}</div></div>`).join('')}
+              </div>
+            </section>
+
+            <section class="t3-section" style="margin-bottom: 0;">
+              <h2 class="t3-heading">Education &amp; Recognition</h2>
+              <div class="t3-role-head">
+                <div class="t3-role-title">${CV.education.degree}</div>
+                <div class="t3-date">${CV.education.period}</div>
+              </div>
+              <div class="t3-company">${CV.education.school}</div>
+              <p class="t3-summary" style="font-size: 8.2pt;">${CV.education.desc}</p>
+              <p class="t3-summary" style="font-size: 8.2pt; margin-top: 5px;">
+                <strong>Certification / Leadership Award:</strong> ${CV.education.award}
+              </p>
+            </section>
+          </div>
+        </div>
+      `
+    }
+
+    const RENDERERS = {
+      editorial: renderEditorial,
+      sidebar: renderSidebar,
+      minimal: renderMinimal,
+    }
+
+    function setTemplate(tpl) {
+      const key = RENDERERS[tpl] ? tpl : 'editorial'
+      document.getElementById('cv-root').innerHTML = RENDERERS[key]()
+      document.querySelectorAll('.tpl-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tpl === key)
+      })
+      const pdf = PDF_MAP[key]
+      const dl = document.getElementById('download-pdf-link')
+      if (dl && pdf) {
+        dl.href = pdf.href
+        dl.download = pdf.file
+      }
+      const url = new URL(window.location.href)
+      url.searchParams.set('template', key)
+      window.history.replaceState({}, '', url.toString())
+    }
+
+    document.querySelectorAll('.tpl-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTemplate(btn.dataset.tpl))
+    })
+
+    const initialTpl = new URLSearchParams(window.location.search).get('template') || 'editorial'
+    setTemplate(initialTpl)
+  </script>
 </body>
 </html>
