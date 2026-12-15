@@ -10,112 +10,86 @@
             </FadeUp>
 
             <FadeUp :delay="1">
-              <!-- Profile photo with refined animated spinning arrow frame -->
-              <div class="relative w-full max-w-[280px] sm:max-w-[320px] mx-auto lg:mx-0 mt-6 group select-none">
-                <!-- Subtle ambient depth -->
-                <div class="absolute -inset-0.5 bg-ink/5 rounded-[28px] blur-sm transition-opacity duration-500 -z-10" />
+              <!-- 3D Perspective Animated Portrait Frame -->
+              <div class="relative w-full max-w-[280px] sm:max-w-[320px] mx-auto lg:mx-0 mt-6 select-none">
+                <div
+                  ref="cardStageRef"
+                  class="portrait-3d-stage relative"
+                  @mousemove="handleCardMouseMove"
+                  @mouseenter="isCardHovered = true"
+                  @mouseleave="handleCardMouseLeave"
+                >
+                  <!-- Ambient warm terracotta & ink atmospheric glow behind 3D card -->
+                  <div
+                    class="absolute -inset-4 rounded-[36px] pointer-events-none transition-opacity duration-500 blur-2xl"
+                    :class="isCardHovered ? 'opacity-90' : 'opacity-60'"
+                    style="background: radial-gradient(circle at 30% 25%, rgba(212, 74, 28, 0.18), transparent 58%), radial-gradient(circle at 75% 80%, rgba(10, 10, 10, 0.14), transparent 60%);"
+                  />
 
-                <!-- Main Card Frame with Clean Rounded Geometry -->
-                <div class="relative rounded-[26px] p-2.5 bg-white/90 border border-ink/10 shadow-lg shadow-ink/5 transition-all duration-500 group-hover:border-ink/20">
-                  
-                  <!-- SVG Traveling Arrow Orbit & Refined Kinetic Border Track -->
-                  <div class="absolute inset-0 pointer-events-none overflow-visible">
-                    <svg
-                      class="w-full h-full overflow-visible"
-                      viewBox="0 0 300 400"
-                      preserveAspectRatio="none"
-                      fill="none"
-                    >
-                      <defs>
-                        <!-- Subtle refined gradient for the border beam -->
-                        <linearGradient id="beam-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="#0A0A0A" stop-opacity="0.75" />
-                          <stop offset="40%" stop-color="#D44A1C" stop-opacity="0.5" />
-                          <stop offset="80%" stop-color="#0A0A0A" stop-opacity="0.15" />
-                          <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0" />
-                        </linearGradient>
-                      </defs>
-
-                      <!-- Base subtle track with fine dashed pattern -->
-                      <path
-                        d="M 28,8 H 272 A 20,20 0 0,1 292,28 V 372 A 20,20 0 0,1 272,392 H 28 A 20,20 0 0,1 8,372 V 28 A 20,20 0 0,1 28,8 Z"
-                        stroke="#0A0A0A"
-                        stroke-opacity="0.1"
-                        stroke-width="1.5"
-                        stroke-dasharray="4 6"
-                        vector-effect="non-scaling-stroke"
-                      />
-
-                      <!-- Animated glowing border beam flowing clockwise -->
-                      <path
-                        d="M 28,8 H 272 A 20,20 0 0,1 292,28 V 372 A 20,20 0 0,1 272,392 H 28 A 20,20 0 0,1 8,372 V 28 A 20,20 0 0,1 28,8 Z"
-                        pathLength="100"
-                        stroke="url(#beam-gradient)"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-dasharray="20 80"
-                        vector-effect="non-scaling-stroke"
-                        class="anim-beam-flow"
-                      />
-
-                      <!-- Synchronized Orbiting Arrow (traveling clockwise along perimeter) -->
-                      <g>
-                        <animateMotion
-                          path="M 28,8 H 272 A 20,20 0 0,1 292,28 V 372 A 20,20 0 0,1 272,392 H 28 A 20,20 0 0,1 8,372 V 28 A 20,20 0 0,1 28,8 Z"
-                          dur="8s"
-                          repeatCount="indefinite"
-                          rotate="auto"
-                        />
-                        <circle r="7" fill="#0A0A0A" fill-opacity="0.1" />
-                        <circle r="4.5" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="1" />
-                        <!-- Directional arrow head pointing in flight direction -->
-                        <path d="M -1.8,-2 L 2,0 L -1.8,2 L -0.7,0 Z" fill="#FFFFFF" />
-                      </g>
-                    </svg>
-                  </div>
-
-                  <!-- 4 Subtle Directional Arrow Markers (North, East, South, West) -->
-                  <!-- Top (→) -->
-                  <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 px-2 py-0.5 rounded-full bg-cream border border-ink/20 shadow-xs flex items-center justify-center">
-                    <svg class="w-3 h-3 text-ink/70 anim-arrow-flow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                    </svg>
-                  </div>
-
-                  <!-- Right (↓) -->
-                  <div class="absolute -right-2.5 top-1/2 -translate-y-1/2 z-20 py-2 px-0.5 rounded-full bg-cream border border-ink/20 shadow-xs flex items-center justify-center">
-                    <svg class="w-3 h-3 text-ink/70 anim-arrow-flow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
-                    </svg>
-                  </div>
-
-                  <!-- Bottom (←) -->
-                  <div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 z-20 px-2 py-0.5 rounded-full bg-cream border border-ink/20 shadow-xs flex items-center justify-center">
-                    <svg class="w-3 h-3 text-ink/70 anim-arrow-flow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-                    </svg>
-                  </div>
-
-                  <!-- Left (↑) -->
-                  <div class="absolute -left-2.5 top-1/2 -translate-y-1/2 z-20 py-2 px-0.5 rounded-full bg-cream border border-ink/20 shadow-xs flex items-center justify-center">
-                    <svg class="w-3 h-3 text-ink/70 anim-arrow-flow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18" />
-                    </svg>
-                  </div>
-
-                  <!-- Clean, natural portrait photo with rounded corners -->
-                  <div class="relative aspect-[3/4] overflow-hidden rounded-[18px] bg-ink/5">
-                    <img
-                      src="/images/profile.jpg"
-                      alt="Ouk Chhunna — Full-Stack Software Developer"
-                      class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-103"
-                      loading="lazy"
+                  <!-- Interactive / Ambient 3D Card Body -->
+                  <div
+                    class="portrait-3d-card relative"
+                    :class="{ 'is-idle': !isCardHovered }"
+                    :style="cardTransformStyle"
+                  >
+                    <!-- Layer 0: Deep Floating Ground Shadow (Z: -38px) -->
+                    <div
+                      class="portrait-layer-shadow absolute inset-3 rounded-[26px] pointer-events-none"
+                      :style="shadowTransformStyle"
                     />
+
+                    <!-- Layer 1: Extruded 3D Backplate Slab (Z: -16px) -->
+                    <div
+                      class="portrait-layer-backplate absolute inset-0 rounded-[28px] pointer-events-none"
+                    />
+
+                    <!-- Layer 2: Rotating 3D Conic Light Rim Bezel (Z: 0px) -->
+                    <div class="portrait-3d-bezel relative rounded-[28px] p-[3px] overflow-hidden shadow-2xl shadow-ink/15">
+                      <!-- Spinning 360° metallic & terracotta light sweep -->
+                      <div class="portrait-conic-spinner" />
+                      <!-- Counter-rotating subtle secondary shimmer -->
+                      <div class="portrait-conic-spinner-reverse" />
+
+                      <!-- Inner Sculpted 3D Glass Mat -->
+                      <div class="relative rounded-[25px] p-2.5 bg-gradient-to-br from-white via-[#FAF8F5] to-[#EFECE6] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-2px_6px_rgba(10,10,10,0.08)]">
+                        <!-- Layer 3: Portrait Image Viewport with Specular Glare -->
+                        <div class="portrait-layer-image relative aspect-[3/4] overflow-hidden rounded-[18px] bg-ink/5 ring-1 ring-ink/10">
+                          <img
+                            src="/images/profile.jpg"
+                            alt="Ouk Chhunna — Communication & Graphic Design Leader"
+                            class="w-full h-full object-cover object-top transition-transform duration-700 ease-out"
+                            :class="isCardHovered ? 'scale-[1.04]' : 'scale-100'"
+                            loading="lazy"
+                          />
+
+                          <!-- Dynamic 3D Specular Glass Sheen following cursor -->
+                          <div
+                            class="absolute inset-0 pointer-events-none transition-opacity duration-300"
+                            :style="glareStyle"
+                          />
+
+                          <!-- Subtle 3D inner edge bevel -->
+                          <div class="absolute inset-0 rounded-[18px] pointer-events-none ring-1 ring-inset ring-white/40" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Layer 4: Elevated Floating 3D Corner Brackets (Z: +26px) -->
+                    <div class="portrait-layer-brackets absolute -inset-2 pointer-events-none">
+                      <!-- Top-Left 3D Bracket -->
+                      <span class="bracket-3d top-0 left-0 border-t-[2.5px] border-l-[2.5px] rounded-tl-[16px]" />
+                      <!-- Top-Right 3D Bracket -->
+                      <span class="bracket-3d top-0 right-0 border-t-[2.5px] border-r-[2.5px] rounded-tr-[16px] bracket-accent" />
+                      <!-- Bottom-Left 3D Bracket -->
+                      <span class="bracket-3d bottom-0 left-0 border-b-[2.5px] border-l-[2.5px] rounded-bl-[16px] bracket-accent" />
+                      <!-- Bottom-Right 3D Bracket -->
+                      <span class="bracket-3d bottom-0 right-0 border-b-[2.5px] border-r-[2.5px] rounded-br-[16px]" />
+                    </div>
                   </div>
                 </div>
 
                 <!-- Clean, modest Current Position summary -->
-                <div class="mt-6 pt-5 border-t border-border space-y-1.5 max-w-[280px] sm:max-w-[320px] mx-auto lg:mx-0 text-center lg:text-left">
+                <div class="mt-7 pt-5 border-t border-border space-y-1.5 max-w-[280px] sm:max-w-[320px] mx-auto lg:mx-0 text-center lg:text-left">
                   <p class="font-mono text-xs text-ink-muted uppercase tracking-wider">Current Position</p>
                   <p class="font-display font-700 text-sm text-ink leading-snug">
                     Communication & Graphic Design Leader
@@ -247,6 +221,54 @@
 </template>
 
 <script setup lang="ts">
+import { ref, computed } from 'vue'
+
+const cardStageRef = ref<HTMLElement | null>(null)
+const isCardHovered = ref(false)
+const tiltX = ref(0)
+const tiltY = ref(0)
+const glareX = ref(50)
+const glareY = ref(35)
+
+const handleCardMouseMove = (event: MouseEvent) => {
+  const el = cardStageRef.value
+  if (!el) return
+  const rect = el.getBoundingClientRect()
+  const px = (event.clientX - rect.left) / rect.width
+  const py = (event.clientY - rect.top) / rect.height
+  tiltY.value = (px - 0.5) * 18
+  tiltX.value = (0.5 - py) * 16
+  glareX.value = px * 100
+  glareY.value = py * 100
+}
+
+const handleCardMouseLeave = () => {
+  isCardHovered.value = false
+  tiltX.value = 0
+  tiltY.value = 0
+  glareX.value = 50
+  glareY.value = 35
+}
+
+const cardTransformStyle = computed(() => {
+  if (!isCardHovered.value) return {}
+  return {
+    transform: `rotateX(${tiltX.value.toFixed(2)}deg) rotateY(${tiltY.value.toFixed(2)}deg) translateZ(6px)`,
+  }
+})
+
+const shadowTransformStyle = computed(() => {
+  if (!isCardHovered.value) return {}
+  return {
+    transform: `translate3d(${(-tiltY.value * 1.1).toFixed(1)}px, ${(tiltX.value * 1.1 + 18).toFixed(1)}px, -38px) scale(0.95)`,
+  }
+})
+
+const glareStyle = computed(() => ({
+  opacity: isCardHovered.value ? 0.55 : 0.18,
+  background: `radial-gradient(circle at ${glareX.value}% ${glareY.value}%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.16) 28%, transparent 62%)`,
+}))
+
 const traits = [
   { value: '7+', label: 'Enterprise Platforms', note: 'Developed & deployed in production' },
   { value: '3,900+', label: 'Git Commits', note: 'Tracked across production codebases' },
@@ -294,66 +316,145 @@ const domains = [
 </script>
 
 <style scoped>
-/* Kinetic continuous border beam */
-.anim-beam-flow {
-  animation: beam-flow 7s linear infinite;
-}
-@keyframes beam-flow {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -100;
-  }
+/* 3D Perspective Stage */
+.portrait-3d-stage {
+  perspective: 1100px;
 }
 
-/* Orbiting arrow pulse scale */
-.anim-pulse-scale {
-  animation: pulse-scale 2s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
+.portrait-3d-card {
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
-@keyframes pulse-scale {
+
+/* Continuous gentle 3D ambient floating orbit when idle */
+.portrait-3d-card.is-idle {
+  animation: portrait-3d-float 9s ease-in-out infinite;
+}
+
+@keyframes portrait-3d-float {
   0%, 100% {
-    transform: scale(0.9);
-    opacity: 0.25;
+    transform: rotateX(4deg) rotateY(-6deg) translateY(0px);
+  }
+  25% {
+    transform: rotateX(6deg) rotateY(5deg) translateY(-5px);
   }
   50% {
-    transform: scale(1.6);
-    opacity: 0.75;
+    transform: rotateX(-3deg) rotateY(7deg) translateY(-2px);
+  }
+  75% {
+    transform: rotateX(-5deg) rotateY(-4deg) translateY(-6px);
   }
 }
 
-/* 4 Cardinal HUD Arrow Pulses */
-.anim-arrow-flow-right {
-  animation: arrow-flow-right 1.2s ease-in-out infinite alternate;
-}
-@keyframes arrow-flow-right {
-  0% { transform: translateX(-2px); opacity: 0.7; }
-  100% { transform: translateX(2px); opacity: 1; }
-}
-
-.anim-arrow-flow-down {
-  animation: arrow-flow-down 1.2s ease-in-out infinite alternate;
-}
-@keyframes arrow-flow-down {
-  0% { transform: translateY(-2px); opacity: 0.7; }
-  100% { transform: translateY(2px); opacity: 1; }
+/* Layer 0: Deep grounded 3D shadow */
+.portrait-layer-shadow {
+  transform: translate3d(0, 20px, -38px) scale(0.94);
+  background: radial-gradient(ellipse at center, rgba(10, 10, 10, 0.28) 0%, rgba(10, 10, 10, 0.08) 55%, transparent 78%);
+  filter: blur(18px);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.anim-arrow-flow-left {
-  animation: arrow-flow-left 1.2s ease-in-out infinite alternate;
-}
-@keyframes arrow-flow-left {
-  0% { transform: translateX(2px); opacity: 0.7; }
-  100% { transform: translateX(-2px); opacity: 1; }
+/* Layer 1: Physical 3D extruded backplate slab */
+.portrait-layer-backplate {
+  transform: translate3d(6px, 8px, -16px);
+  background: linear-gradient(135deg, rgba(10, 10, 10, 0.85) 0%, rgba(45, 45, 45, 0.72) 55%, rgba(212, 74, 28, 0.55) 100%);
+  box-shadow: 0 18px 34px -12px rgba(10, 10, 10, 0.32);
 }
 
-.anim-arrow-flow-up {
-  animation: arrow-flow-up 1.2s ease-in-out infinite alternate;
+/* Layer 2: 3D Rotating Conic Light Rim Bezel */
+.portrait-3d-bezel {
+  transform: translateZ(0px);
+  background: #141414;
 }
-@keyframes arrow-flow-up {
-  0% { transform: translateY(2px); opacity: 0.7; }
-  100% { transform: translateY(-2px); opacity: 1; }
+
+.portrait-conic-spinner {
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.95) 28deg,
+    #D44A1C 62deg,
+    rgba(212, 74, 28, 0.15) 110deg,
+    transparent 170deg,
+    rgba(10, 10, 10, 0.9) 210deg,
+    rgba(255, 255, 255, 0.85) 248deg,
+    #D44A1C 282deg,
+    transparent 330deg
+  );
+  animation: border-3d-spin 5.5s linear infinite;
+}
+
+.portrait-conic-spinner-reverse {
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(
+    from 180deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.45) 40deg,
+    transparent 95deg,
+    rgba(212, 74, 28, 0.35) 210deg,
+    transparent 270deg
+  );
+  animation: border-3d-spin-reverse 9s linear infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes border-3d-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes border-3d-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Layer 3: Subtle elevated image depth */
+.portrait-layer-image {
+  transform: translateZ(10px);
+}
+
+/* Layer 4: Elevated Floating 3D Architectural Corner Brackets */
+.portrait-layer-brackets {
+  transform: translateZ(26px);
+  transform-style: preserve-3d;
+}
+
+.bracket-3d {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(10, 10, 10, 0.72);
+  filter: drop-shadow(0 6px 8px rgba(10, 10, 10, 0.18));
+  animation: bracket-3d-pulse 4s ease-in-out infinite;
+}
+
+.bracket-3d.bracket-accent {
+  border-color: rgba(212, 74, 28, 0.85);
+  animation-delay: 2s;
+}
+
+@keyframes bracket-3d-pulse {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-3d-card.is-idle,
+  .portrait-conic-spinner,
+  .portrait-conic-spinner-reverse,
+  .bracket-3d {
+    animation: none;
+  }
 }
 </style>
