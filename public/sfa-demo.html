@@ -6,20 +6,21 @@
   <title>Sales Force Automation Management System — Interactive Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F4F6FA;
+      --bg: #F4F6F9;
       --surface: #FFFFFF;
       --ink: #0F172A;
       --muted: #64748B;
       --border: #E2E8F0;
-      --brand: #D44A1C;
-      --blue: #2563EB;
+      --primary: #005DA8;
+      --primary-dark: #00447E;
+      --accent: #D44A1C;
       --green: #10B981;
       --amber: #F59E0B;
       --red: #EF4444;
-      --sidebar: #0F172A;
+      --sidebar: #0B162C;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,7 +35,7 @@
 
     /* Top Demo Banner */
     .demo-banner {
-      background: #0B1120;
+      background: #071021;
       color: #E2E8F0;
       padding: 8px 18px;
       display: flex;
@@ -45,16 +46,15 @@
       font-size: 12px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .demo-banner-left { display: flex; align-items: center; gap: 10px; }
+    .demo-banner-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .live-pill {
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(16,185,129,0.16); color: #34D399;
       border: 1px solid rgba(16,185,129,0.35);
-      padding: 2px 9px; border-radius: 999px; font-weight: 600; font-size: 11px;
+      padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11px;
     }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; animation: pulse 1.6s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-
     .back-link {
       color: #93C5FD; text-decoration: none; font-weight: 600;
       padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.08);
@@ -62,13 +62,8 @@
     .back-link:hover { background: rgba(255,255,255,0.16); color: #fff; }
 
     /* App Shell */
-    .shell {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      flex: 1;
-    }
-
-    @media (max-width: 860px) {
+    .shell { display: grid; grid-template-columns: 245px 1fr; flex: 1; }
+    @media (max-width: 900px) {
       .shell { grid-template-columns: 1fr; }
       .sidebar { display: none; }
     }
@@ -80,17 +75,17 @@
       padding: 18px 14px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
     .brand-box {
       display: flex; align-items: center; gap: 10px;
       padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #D44A1C, #F59E0B);
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #005DA8, #0284C7);
       display: flex; align-items: center; justify-content: center;
-      color: #fff; font-family: 'Manrope'; font-weight: 800; font-size: 14px;
+      color: #fff; font-family: 'Manrope'; font-weight: 800; font-size: 13px;
     }
     .brand-title { font-family: 'Manrope'; font-weight: 800; font-size: 13.5px; color: #fff; line-height: 1.2; }
     .brand-sub { font-size: 10.5px; color: #94A3B8; }
@@ -103,146 +98,159 @@
     .nav-list { list-style: none; display: grid; gap: 4px; }
     .nav-btn {
       width: 100%; text-align: left; border: none; background: transparent;
-      color: #CBD5E1; font-family: inherit; font-size: 13px; font-weight: 500;
-      padding: 9px 11px; border-radius: 9px; cursor: pointer;
+      color: #CBD5E1; font-family: inherit; font-size: 12.8px; font-weight: 600;
+      padding: 9px 11px; border-radius: 10px; cursor: pointer;
       display: flex; align-items: center; justify-content: space-between;
       transition: all 0.15s ease;
     }
-    .nav-btn:hover { background: rgba(255,255,255,0.06); color: #fff; }
-    .nav-btn.active { background: var(--brand); color: #fff; font-weight: 600; }
+    .nav-btn:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(0,93,168,0.35); }
+    .nav-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.12);
+    }
 
     /* Main Content */
-    .main {
-      padding: 20px 24px 32px;
-      max-width: 1220px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    /* Mobile Tab Bar */
-    .mobile-tabs {
-      display: none;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 860px) {
+    .main { padding: 18px 22px 36px; max-width: 1280px; width: 100%; margin: 0 auto; }
+    .mobile-tabs { display: none; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; }
+    @media (max-width: 900px) {
       .mobile-tabs { display: flex; }
       .main { padding: 14px 14px 28px; }
     }
     .m-tab {
       border: 1px solid var(--border); background: #fff; color: var(--ink);
-      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
       white-space: nowrap; cursor: pointer;
     }
-    .m-tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .m-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Page Header */
+    /* Shared UI */
     .page-head {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 16px;
+      gap: 12px; margin-bottom: 14px;
     }
-    .page-head h1 { font-family: 'Manrope'; font-size: 22px; font-weight: 800; color: var(--ink); }
-    .page-head p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .page-head h1 { font-family: 'Manrope'; font-size: 20px; font-weight: 800; color: var(--ink); }
+    .page-head p { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .filter-pills { display: flex; gap: 6px; }
-    .pill-btn {
-      border: 1px solid var(--border); background: #fff; color: var(--muted);
-      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: none; padding: 8px 14px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
     }
-    .pill-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;
-    }
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-family: 'Manrope'; font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--ink); }
-    .kpi-sub { font-size: 11.5px; margin-top: 3px; font-weight: 600; }
-
-    /* Layout Rows */
-    .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; margin-bottom: 14px; }
-    .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-    @media (max-width: 860px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #F8FAFC; }
+    .btn-green { background: #10B981; color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 8px; }
 
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);
     }
-    .card-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 12px; font-family: 'Manrope'; font-weight: 800; font-size: 14px;
+    .card-title {
+      font-family: 'Manrope'; font-size: 13.5px; font-weight: 800; color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
     }
-    .card-head span { font-family: 'Inter'; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .subtabs {
+      display: flex; gap: 6px; background: #fff; padding: 5px; border-radius: 12px;
+      border: 1px solid var(--border); width: fit-content; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .subtab {
+      border: none; background: transparent; color: var(--muted);
+      padding: 7px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .subtab.active { background: var(--primary); color: #fff; }
 
-    /* Bar chart */
-    .bars { display: flex; align-items: flex-end; gap: 10px; height: 155px; padding-top: 16px; }
-    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-    .bar-track { width: 100%; max-width: 34px; height: 118px; background: #F1F5F9; border-radius: 6px; display: flex; align-items: flex-end; overflow: hidden; }
-    .bar-fill { width: 100%; background: linear-gradient(180deg, #2563EB, #1D4ED8); border-radius: 6px 6px 0 0; transition: height 0.35s ease; }
-    .bar-day { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .form-grid, .form-grid-3 { grid-template-columns: 1fr; } }
 
-    /* Rep Rows */
-    .rep-row {
-      display: flex; align-items: center; gap: 10px; padding: 9px 0;
-      border-bottom: 1px solid #F1F5F9;
+    label.lbl { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    input.inp, select.inp {
+      width: 100%; padding: 8px 10px; border-radius: 9px;
+      border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 12.5px; color: var(--ink);
+      outline: none; font-family: inherit;
     }
-    .rep-row:last-child { border-bottom: none; }
-    .avatar {
-      width: 32px; height: 32px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 11.5px; flex-shrink: 0;
-    }
-    .rep-meta { flex: 1; min-width: 0; }
-    .rep-name { font-size: 13px; font-weight: 600; }
-    .rep-zone { font-size: 11px; color: var(--muted); }
-    .prog-wrap { width: 110px; }
-    .prog-bg { height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
-    .prog-fill { height: 100%; border-radius: 999px; }
+    input.inp:focus, select.inp:focus { border-color: var(--primary); background: #fff; }
 
-    .badge {
-      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
-    }
-    .b-green { background: #DCFCE7; color: #15803D; }
-    .b-amber { background: #FEF3C7; color: #B45309; }
-    .b-red { background: #FEE2E2; color: #B91C1C; }
-    .b-blue { background: #DBEAFE; color: #1D4ED8; }
-
-    /* Tables */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th {
-      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+      text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em;
       color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--border); background: #F8FAFC;
     }
-    td { padding: 10px; border-bottom: 1px solid #F1F5F9; }
+    td { padding: 10px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
     tr:last-child td { border-bottom: none; }
 
-    .action-btn {
-      border: none; padding: 6px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 600;
-      cursor: pointer; transition: all 0.15s ease;
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px; white-space: nowrap;
     }
-    .btn-dark { background: var(--ink); color: #fff; }
-    .btn-dark:hover { background: #1E293B; }
-    .btn-brand { background: var(--brand); color: #fff; }
-    .btn-brand:hover { background: #B83E15; }
-    .btn-ok { background: #DCFCE7; color: #15803D; }
+    .b-blue { background: #E0F2FE; color: #0369A1; }
+    .b-green { background: #DCFCE7; color: #15803D; }
+    .b-amber { background: #FEF3C7; color: #B45309; }
+    .b-red { background: #FEE2E2; color: #B91C1C; }
+    .b-purple { background: #F3E8FF; color: #7E22CE; }
+    .b-slate { background: #F1F5F9; color: #475569; }
 
-    /* Map box */
-    .map-canvas {
-      background: #0B1528; border-radius: 10px; overflow: hidden; border: 1px solid #1E293B;
-      position: relative; min-height: 280px;
+    /* Route Planner Split */
+    .route-split { display: grid; grid-template-columns: 360px 1fr; gap: 14px; }
+    @media (max-width: 980px) { .route-split { grid-template-columns: 1fr; } }
+
+    .map-stage {
+      background: #0B1528; border-radius: 12px; overflow: hidden; border: 1px solid #1E293B;
+      position: relative; min-height: 360px;
     }
+
+    /* User Accordion */
+    .accordion { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; margin-bottom: 10px; }
+    .acc-head {
+      width: 100%; border: none; background: #fff; padding: 13px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; border-bottom: 1px solid #F1F5F9; font-family: inherit;
+    }
+    .acc-head:hover { background: #F8FAFC; }
+
+    /* Mobile Rep Phone Frame */
+    .rep-phone-wrap { display: grid; grid-template-columns: 400px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 960px) { .rep-phone-wrap { grid-template-columns: 1fr; } }
+    .rep-phone {
+      background: #F4F6F9; border: 6px solid #0F172A; border-radius: 30px;
+      overflow: hidden; box-shadow: 0 22px 48px rgba(15,23,42,0.18); max-width: 400px; width: 100%; margin: 0 auto;
+    }
+    .rep-header {
+      background: linear-gradient(135deg, #002D54 0%, #004B87 55%, #006BB8 100%);
+      color: #fff; padding: 14px 14px 12px; border-radius: 0 0 20px 20px;
+    }
+    .rep-hero {
+      background: linear-gradient(135deg, #07132B 0%, #0B2149 55%, #0D2D66 100%);
+      color: #fff; border-radius: 18px; padding: 14px; position: relative; overflow: hidden;
+    }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .kpi-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-family: 'Manrope'; font-size: 22px; font-weight: 800; margin-top: 3px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 16px; max-width: 520px; width: 100%;
+      padding: 20px; box-shadow: 0 24px 50px rgba(0,0,0,0.28);
+    }
+
     .toast {
-      position: fixed; bottom: 20px; right: 20px; z-index: 99;
-      background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 10px;
-      font-size: 12.5px; font-weight: 600; box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      position: fixed; bottom: 20px; right: 20px; z-index: 300;
+      background: #0F172A; color: #fff; padding: 11px 16px; border-radius: 12px;
+      font-size: 12.5px; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,0.28);
       display: none;
     }
   </style>
@@ -250,8 +258,8 @@
 <body>
   <div class="demo-banner">
     <div class="demo-banner-left">
-      <span class="live-pill"><span class="live-dot"></span> Interactive Synthetic Demo</span>
-      <span><strong>Sales Force Automation Management System</strong> (Web/PWA · 1,088 Production Commits)</span>
+      <span class="live-pill"><span class="live-dot"></span> Interactive SFA Demo</span>
+      <span><strong>Sales Force Automation Management System</strong> — Route Plan · Product/Price/Promo · User Manage · Rep PWA</span>
     </div>
     <a href="/" class="back-link">← Back to Portfolio</a>
   </div>
@@ -262,391 +270,790 @@
         <div class="brand-icon">SFA</div>
         <div>
           <div class="brand-title">SFA Management</div>
-          <div class="brand-sub">Web/PWA · Synthetic Demo</div>
+          <div class="brand-sub">1,088 Commits · Web/PWA</div>
         </div>
       </div>
 
       <div>
-        <div class="nav-label">Modules</div>
+        <div class="nav-label">Core Demo Modules</div>
         <ul class="nav-list">
-          <li><button class="nav-btn active" data-view="asm">ASM Dashboard <span>Live</span></button></li>
-          <li><button class="nav-btn" data-view="gps">GPS Route &amp; Check-In <span>Map</span></button></li>
-          <li><button class="nav-btn" data-view="stock">Stock Count &amp; Expiry <span>SKU</span></button></li>
-          <li><button class="nav-btn" data-view="orders">Orders &amp; FOC Promos <span>Cart</span></button></li>
-          <li><button class="nav-btn" data-view="approvals">ASM Approvals <span>3</span></button></li>
+          <li><button class="nav-btn active" data-view="route-plan">Route Plan Create <span class="nav-pill">GIS</span></button></li>
+          <li><button class="nav-btn" data-view="catalog">Product · Price · Promo <span class="nav-pill">ERP</span></button></li>
+          <li><button class="nav-btn" data-view="users">User Management <span class="nav-pill" id="nav-user-cnt">7</span></button></li>
+          <li><button class="nav-btn" data-view="rep">Rep Mobile Page <span class="nav-pill">PWA</span></button></li>
+          <li><button class="nav-btn" data-view="asm">ASM Overview <span class="nav-pill">KPI</span></button></li>
         </ul>
       </div>
 
       <div style="margin-top: auto; padding: 11px; border-radius: 10px; background: rgba(255,255,255,0.05); font-size: 11px; line-height: 1.5; color: #94A3B8;">
-        <strong style="color: #fff; display: block; margin-bottom: 2px;">Zero Confidential Data</strong>
-        All stores, reps, SKUs, and figures in this demo are 100% synthetic.
+        <strong style="color: #fff; display: block; margin-bottom: 2px;">100% Synthetic Sandbox</strong>
+        Try creating routes, adding products, editing prices, building FOC promos, onboarding users, and checking in as a Rep!
       </div>
     </aside>
 
     <main class="main">
       <div class="mobile-tabs">
-        <button class="m-tab active" data-view="asm">ASM Dashboard</button>
-        <button class="m-tab" data-view="gps">GPS Check-In</button>
-        <button class="m-tab" data-view="stock">Stock &amp; Expiry</button>
-        <button class="m-tab" data-view="orders">Orders &amp; FOC</button>
-        <button class="m-tab" data-view="approvals">Approvals (3)</button>
+        <button class="m-tab active" data-view="route-plan">Route Plan Create</button>
+        <button class="m-tab" data-view="catalog">Product · Price · Promo</button>
+        <button class="m-tab" data-view="users">User Manage</button>
+        <button class="m-tab" data-view="rep">Rep Page</button>
+        <button class="m-tab" data-view="asm">ASM KPI</button>
       </div>
-
-      <div id="view-root"></div>
+      <div id="app-root"></div>
     </main>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div id="modal-body" class="modal-box"></div>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
     const state = {
-      view: 'asm',
-      period: 'month',
-      selectedStop: 4,
-      checkedInStops: [1, 2, 3],
-      reordered: [],
-      approvals: [
-        { id: 'REQ-401', rep: 'Vanna P.', type: 'New Store Registration', detail: 'Sen Sok Mini Mart (GPS Verified)', status: 'Pending' },
-        { id: 'REQ-402', rep: 'Dara K.', type: 'Near-Expiry Return (6 cs)', detail: 'Mint Cool Candy Jar · Batch #2604', status: 'Pending' },
-        { id: 'REQ-403', rep: 'Sokha M.', type: 'Special FOC Tier Override', detail: 'Kandal Wholesale · Buy 20 Get 2 FOC', status: 'Pending' },
+      view: 'route-plan',
+      // 1. Route Plan Create state
+      routeProvince: 'Phnom Penh',
+      routeDistrict: '',
+      routeRep: 'Vanna P. (REP-01)',
+      routeDay: 'Monday',
+      routeName: 'PP-SenSok-R01',
+      selectedStoreIds: [1, 2, 4],
+      stores: [
+        { id: 1, code: 'ST-101', name: 'Sokha Mini Mart', province: 'Phnom Penh', district: 'Sen Sok', type: 'GT Modern', x: 95, y: 120 },
+        { id: 2, code: 'ST-102', name: 'Toul Kork Mart', province: 'Phnom Penh', district: 'Toul Kork', type: 'GT Modern', x: 185, y: 95 },
+        { id: 3, code: 'ST-103', name: 'Chbar Ampov Depot', province: 'Phnom Penh', district: 'Chbar Ampov', type: 'Wholesale', x: 350, y: 245 },
+        { id: 4, code: 'ST-104', name: 'Meanchey Grocery', province: 'Phnom Penh', district: 'Meanchey', type: 'GT Traditional', x: 255, y: 205 },
+        { id: 5, code: 'ST-105', name: 'Russey Keo Shop', province: 'Phnom Penh', district: 'Sen Sok', type: 'GT Traditional', x: 140, y: 65 },
+        { id: 6, code: 'ST-201', name: 'Takhmao Wholesale', province: 'Kandal', district: 'Takhmao', type: 'Wholesale', x: 310, y: 295 },
       ],
-      cart: [
-        { sku: 'SFA-001', name: 'Assorted Fruit Pack 24ct', price: 18.5, qty: 12 },
-        { sku: 'SFA-002', name: 'Mint Cool Jar 12ct', price: 14.0, qty: 8 },
-        { sku: 'SFA-003', name: 'Milk Chewy Box 36ct', price: 22.0, qty: 5 },
+      routes: [
+        { id: 'RT-01', name: 'PP-North-Mon', rep: 'Vanna P. (REP-01)', day: 'Monday', zone: 'Phnom Penh', count: 14, status: 'Active' },
+        { id: 'RT-02', name: 'PP-South-Tue', rep: 'Dara K. (REP-02)', day: 'Tuesday', zone: 'Phnom Penh', count: 18, status: 'Active' },
       ],
+
+      // 2. Product, Price & Promotion state
+      catalogTab: 'products',
+      productSearch: '',
+      products: [
+        { sku: 'PRD-001', nameEn: 'Fruit Chewy Assorted', nameKh: 'ស្ករគ្រាប់ផ្លែឈើ', category: 'Candy', hierarchy: '1 CTN = 12 BOX = 24 BAG', ctnPrice: 24.00, zonePrice: 23.20, vipPrice: 22.00, active: true },
+        { sku: 'PRD-002', nameEn: 'Mint Cool Crystal Jar', nameKh: 'ស្ករមីនត្រជាក់', category: 'Mint', hierarchy: '1 CTN = 12 JAR', ctnPrice: 18.50, zonePrice: 18.00, vipPrice: 17.25, active: true },
+        { sku: 'PRD-003', nameEn: 'Milk Cream Wafer Pack', nameKh: 'នំវ៉ាហ្វឺទឹកដោះគោ', category: 'Snacks', hierarchy: '1 CTN = 20 BOX', ctnPrice: 28.00, zonePrice: 27.00, vipPrice: 25.50, active: true },
+        { sku: 'PRD-004', nameEn: 'Fruity Jelly Cup 24s', nameKh: 'ចាហួយផ្លែឈើ', category: 'Jelly', hierarchy: '1 CTN = 24 CUP', ctnPrice: 15.00, zonePrice: 14.50, vipPrice: 13.80, active: true },
+      ],
+      priceSection: 'stock_points',
+      promotions: [
+        { id: 'PRO-2026-01', title: 'Q4 Wholesale Buy 10 Get 1 FOC', type: 'FOC', rule: 'Buy 10 CTN → Free 1 CTN', channel: 'Wholesale & GT Modern', period: 'Nov 1 – Dec 31, 2026', active: true },
+        { id: 'PRO-2026-02', title: 'New Launch 5% Trade Discount', type: 'Discount', rule: '5% Off on Min 5 CTN', channel: 'All GT Outlets', period: 'Nov 15 – Dec 31, 2026', active: true },
+      ],
+
+      // 3. User Management state
+      userSearch: '',
+      userRoleFilter: 'all',
+      userStatusFilter: 'all',
+      users: [
+        { id: 'USR-01', name: 'Vanna Pich', code: 'REP-01', role: 'sales_rep', zone: 'Phnom Penh — Sen Sok', phone: '012 800 101', active: true },
+        { id: 'USR-02', name: 'Dara Keo', code: 'REP-02', role: 'sales_rep', zone: 'Phnom Penh — Meanchey', phone: '012 800 102', active: true },
+        { id: 'USR-03', name: 'Sokha Meas', code: 'REP-03', role: 'sales_rep', zone: 'Kandal — Takhmao', phone: '012 800 103', active: true },
+        { id: 'USR-04', name: 'Rithy Seng', code: 'ASM-01', role: 'asm', zone: 'Phnom Penh Territory', phone: '016 900 201', active: true },
+        { id: 'USR-05', name: 'Sophea Kong', code: 'ASM-02', role: 'asm', zone: 'Provincial South', phone: '016 900 202', active: true },
+        { id: 'USR-06', name: 'Channary Lim', code: 'ADM-01', role: 'sales_admin', zone: 'HQ Commercial Ops', phone: '096 700 301', active: true },
+        { id: 'USR-07', name: 'Ouk Chhunna', code: 'SYS-01', role: 'sys_admin', zone: 'System Architect', phone: '096 590 0986', active: true },
+      ],
+
+      // 4. Rep Mobile Page state
+      repLang: 'EN',
+      repPeriod: 'today',
+      repOnShift: true,
+      repActiveStop: { code: 'ST-101', name: 'Sokha Mini Mart', khan: 'Sen Sok' },
+      repSubTab: 'overview',
+      repCartQty: { 'PRD-001': 10, 'PRD-002': 4, 'PRD-003': 2 },
     }
 
-    const PERIOD_DATA = {
-      month: {
-        sales: '$148,920', salesSub: '+14.2% vs target', visits: '3,420', visitsSub: '92.4% call plan',
-        hitRate: '86.4%', hitSub: '+3.8% vs last mo', dropSize: '$43.54', dropSub: '1,420 active outlets',
-        bars: [['Mon', 72], ['Tue', 85], ['Wed', 68], ['Thu', 94], ['Fri', 88], ['Sat', 96], ['Sun', 61]],
-      },
-      week: {
-        sales: '$38,450', salesSub: '+9.6% vs target', visits: '842', visitsSub: '94.1% call plan',
-        hitRate: '88.1%', hitSub: '+2.1% vs last wk', dropSize: '$45.66', dropSub: '412 outlets visited',
-        bars: [['Mon', 80], ['Tue', 76], ['Wed', 92], ['Thu', 84], ['Fri', 95], ['Sat', 89], ['Sun', 55]],
-      },
-      today: {
-        sales: '$6,840', salesSub: '91% of daily target', visits: '148', visitsSub: '148 / 160 planned',
-        hitRate: '87.8%', hitSub: '130 productive calls', dropSize: '$52.61', dropSub: '18 reps on-route',
-        bars: [['8am', 45], ['9am', 78], ['10am', 92], ['11am', 86], ['1pm', 70], ['2pm', 88], ['3pm', 64]],
-      },
+    const ROLE_META = {
+      sales_rep: { label: 'Sales Representatives', icon: '💼', badge: 'b-blue' },
+      asm: { label: 'Area Sales Managers (ASM)', icon: '👔', badge: 'b-purple' },
+      sales_admin: { label: 'Sales Admins', icon: '📊', badge: 'b-amber' },
+      channel_mgr: { label: 'Channel Managers', icon: '⚡', badge: 'b-green' },
+      sys_admin: { label: 'System Admins', icon: '🛡️', badge: 'b-slate' },
     }
 
-    const REPS = [
-      { init: 'VP', name: 'Vanna P.', zone: 'Sen Sok · Toul Kork', pct: 96, color: '#10B981' },
-      { init: 'DK', name: 'Dara K.', zone: 'Chbar Ampov · Meanchey', pct: 88, color: '#2563EB' },
-      { init: 'SM', name: 'Sokha M.', zone: 'Russey Keo · Chroy Changvar', pct: 82, color: '#D44A1C' },
-      { init: 'SR', name: 'Sophy R.', zone: 'Por Sen Chey · Kamboul', pct: 71, color: '#F59E0B' },
-      { init: 'CL', name: 'Chantha L.', zone: 'Kandal Provincial Route', pct: 62, color: '#EF4444' },
-    ]
-
-    const STOPS = [
-      { id: 1, code: 'ST-01', store: 'Sokha Mini Mart', khan: 'Sen Sok', rep: 'Vanna P.', time: '08:45 AM', order: '$420', x: 85, y: 195 },
-      { id: 2, code: 'ST-02', store: 'Kandal Wholesale', khan: 'Toul Kork', rep: 'Vanna P.', time: '09:30 AM', order: '$1,180', x: 185, y: 150 },
-      { id: 3, code: 'ST-03', store: 'Chbar Ampov Mart', khan: 'Chbar Ampov', rep: 'Dara K.', time: '10:15 AM', order: '$690', x: 295, y: 125 },
-      { id: 4, code: 'ST-04', store: 'Meanchey GT Depot', khan: 'Meanchey', rep: 'Sokha M.', time: '11:05 AM', order: '$940', x: 395, y: 80 },
-    ]
-
-    const STOCK = [
-      { sku: 'SFA-001', name: 'Assorted Fruit Pack 24ct', shelf: 42, aging: '180 days left', status: 'Fresh' },
-      { sku: 'SFA-002', name: 'Mint Cool Jar 12ct', shelf: 9, aging: '22 days left', status: 'Near Expiry' },
-      { sku: 'SFA-003', name: 'Milk Chewy Box 36ct', shelf: 28, aging: '140 days left', status: 'Fresh' },
-      { sku: 'SFA-004', name: 'Fruity Jelly Cup Box', shelf: 4, aging: 'Damaged Seal', status: 'Return/Damage' },
-    ]
-
-    function showToast(msg) {
-      const t = document.getElementById('toast')
-      t.textContent = msg
-      t.style.display = 'block'
-      clearTimeout(window._toastTimer)
-      window._toastTimer = setTimeout(() => { t.style.display = 'none' }, 2400)
+    function toast(msg) {
+      const el = document.getElementById('toast')
+      el.textContent = msg
+      el.style.display = 'block'
+      clearTimeout(window._tt)
+      window._tt = setTimeout(() => { el.style.display = 'none' }, 2500)
     }
 
-    function renderAsm() {
-      const d = PERIOD_DATA[state.period]
+    function openModal(html) {
+      document.getElementById('modal-body').innerHTML = html
+      document.getElementById('modal-backdrop').classList.add('open')
+    }
+    window.closeModal = () => document.getElementById('modal-backdrop').classList.remove('open')
+
+    /* ============================================================
+       VIEW 1: ROUTE PLAN CREATE (from asm/routes.vue)
+    ============================================================ */
+    function renderRoutePlan() {
+      const filtered = state.stores.filter(s =>
+        (!state.routeProvince || s.province === state.routeProvince) &&
+        (!state.routeDistrict || s.district === state.routeDistrict)
+      )
+      const districts = [...new Set(state.stores.filter(s => !state.routeProvince || s.province === state.routeProvince).map(s => s.district))]
+
       return `
         <div class="page-head">
           <div>
-            <h1>ASM Dashboard — Phnom Penh &amp; Kandal</h1>
-            <p>Real-time Sales Force Automation KPIs, channel mix, and field-rep execution</p>
+            <h1>Route Plan — Call Plan Creator</h1>
+            <p>Filter territory boundaries, click stores on the GIS map, assign a Sales Rep &amp; Call Day, then generate</p>
           </div>
-          <div class="filter-pills">
-            ${['month', 'week', 'today'].map(p => `<button class="pill-btn ${state.period === p ? 'active' : ''}" onclick="setPeriod('${p}')">${p === 'month' ? 'This Month' : p === 'week' ? 'This Week' : 'Today'}</button>`).join('')}
-          </div>
+          <span class="badge b-blue">${filtered.length} Stores Visible · ${state.selectedStoreIds.length} Selected</span>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">Total Sales</div><div class="kpi-val">${d.sales}</div><div class="kpi-sub" style="color:#10B981;">${d.salesSub}</div></div>
-          <div class="kpi-card"><div class="kpi-label">GPS Store Visits</div><div class="kpi-val">${d.visits}</div><div class="kpi-sub" style="color:#2563EB;">${d.visitsSub}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Productive Hit Rate</div><div class="kpi-val">${d.hitRate}</div><div class="kpi-sub" style="color:#10B981;">${d.hitSub}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Avg Drop Size</div><div class="kpi-val">${d.dropSize}</div><div class="kpi-sub" style="color:#64748B;">${d.dropSub}</div></div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-head">Daily Sales vs Target <span>% of daily quota</span></div>
-            <div class="bars">
-              ${d.bars.map(([day, pct]) => `
-                <div class="bar-col">
-                  <div style="font-size:10.5px;font-weight:700;color:#1E293B;">${pct}%</div>
-                  <div class="bar-track"><div class="bar-fill" style="height:${pct}%;"></div></div>
-                  <div class="bar-day">${day}</div>
-                </div>
-              `).join('')}
+        <div class="route-split">
+          <!-- Left Sidebar Builder -->
+          <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="background:#ECFEFF;border:1px solid #A5F3FC;border-radius:10px;padding:9px 11px;font-size:12px;color:#155E75;font-weight:600;">
+              🗺️ <strong>${filtered.length}</strong> stores loaded in ${state.routeDistrict || state.routeProvince || 'All Territories'}
             </div>
-          </div>
 
-          <div class="card">
-            <div class="card-head">Sales by Channel <span>GT + Wholesale Split</span></div>
-            <div style="display:grid;gap:12px;margin-top:8px;">
+            <div class="form-grid">
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;"><span>GT Modern Trade</span><span>42%</span></div>
-                <div class="prog-bg" style="height:10px;"><div class="prog-fill" style="width:42%;background:#2563EB;"></div></div>
+                <label class="lbl">Province</label>
+                <select class="inp" onchange="state.routeProvince=this.value;state.routeDistrict='';render()">
+                  <option value="">All Provinces</option>
+                  <option value="Phnom Penh" ${state.routeProvince==='Phnom Penh'?'selected':''}>Phnom Penh</option>
+                  <option value="Kandal" ${state.routeProvince==='Kandal'?'selected':''}>Kandal</option>
+                </select>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;"><span>GT Traditional Stores</span><span>33%</span></div>
-                <div class="prog-bg" style="height:10px;"><div class="prog-fill" style="width:33%;background:#10B981;"></div></div>
+                <label class="lbl">District / Khan</label>
+                <select class="inp" onchange="state.routeDistrict=this.value;render()">
+                  <option value="">All Districts</option>
+                  ${districts.map(d => `<option value="${d}" ${state.routeDistrict===d?'selected':''}>${d}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="lbl">Route Plan Name</label>
+              <input class="inp" value="${state.routeName}" oninput="state.routeName=this.value" placeholder="e.g. PP-SenSok-Mon" />
+            </div>
+
+            <div class="form-grid">
+              <div>
+                <label class="lbl">Assign Sales Rep</label>
+                <select class="inp" onchange="state.routeRep=this.value">
+                  ${state.users.filter(u=>u.role==='sales_rep').map(u => {
+                    const v = `${u.name} (${u.code})`
+                    return `<option value="${v}" ${state.routeRep===v?'selected':''}>${v}</option>`
+                  }).join('')}
+                </select>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;"><span>Wholesale Depots</span><span>25%</span></div>
-                <div class="prog-bg" style="height:10px;"><div class="prog-fill" style="width:25%;background:#F59E0B;"></div></div>
+                <label class="lbl">Call Day</label>
+                <select class="inp" onchange="state.routeDay=this.value">
+                  ${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map(d => `<option value="${d}" ${state.routeDay===d?'selected':''}>${d}</option>`).join('')}
+                </select>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div class="card">
-          <div class="card-head">Sales Rep Performance <span>% of Territory Target</span></div>
-          ${REPS.map(r => `
-            <div class="rep-row">
-              <div class="avatar" style="background:${r.color}20;color:${r.color};">${r.init}</div>
-              <div class="rep-meta"><div class="rep-name">${r.name}</div><div class="rep-zone">${r.zone}</div></div>
-              <div class="prog-wrap">
-                <div class="prog-bg"><div class="prog-fill" style="width:${r.pct}%;background:${r.color};"></div></div>
-                <div style="font-size:11px;font-weight:700;text-align:right;margin-top:2px;">${r.pct}%</div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center;" onclick="selectAllVisibleStores()">Select All (${filtered.length})</button>
+              <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center;" onclick="state.selectedStoreIds=[];render()">Clear</button>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px;" onclick="generateRoute()">
+              ⚡ Generate Route Plan (${state.selectedStoreIds.length} Stops)
+            </button>
+          </div>
+
+          <!-- Right Interactive Map + Generated Routes Table -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card" style="padding:12px;">
+              <div class="card-title" style="margin-bottom:8px;">
+                <span>Interactive GIS Store Selection Map</span>
+                <span style="font-size:11px;color:var(--muted);font-weight:500;">Click store pins to add/remove from route</span>
               </div>
-              <span class="badge ${r.pct >= 80 ? 'b-green' : r.pct >= 65 ? 'b-amber' : 'b-red'}">
-                ${r.pct >= 80 ? 'On Track' : r.pct >= 65 ? 'Behind' : 'At Risk'}
-              </span>
+              <div class="map-stage">
+                <svg width="100%" height="300" viewBox="0 0 460 330" fill="none">
+                  <defs><pattern id="rgrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs>
+                  <rect width="460" height="330" fill="url(#rgrid)" />
+                  <path d="M 30 220 Q 170 150 430 95" stroke="rgba(255,255,255,0.1)" stroke-width="3" />
+                  <path d="M 110 20 Q 210 150 360 310" stroke="rgba(255,255,255,0.08)" stroke-width="2.5" />
+
+                  <!-- Connect selected stores -->
+                  ${(() => {
+                    const sel = filtered.filter(s => state.selectedStoreIds.includes(s.id))
+                    if (sel.length < 2) return ''
+                    const d = sel.map((s, i) => `${i===0?'M':'L'} ${s.x} ${s.y}`).join(' ')
+                    return `<path d="${d}" stroke="#38BDF8" stroke-width="2.8" stroke-dasharray="6 4" fill="none" />`
+                  })()}
+
+                  ${filtered.map(s => {
+                    const active = state.selectedStoreIds.includes(s.id)
+                    return `
+                      <g style="cursor:pointer;" onclick="toggleStore(${s.id})">
+                        <circle cx="${s.x}" cy="${s.y}" r="${active ? 18 : 11}" fill="${active ? 'rgba(56,189,248,0.22)' : 'rgba(255,255,255,0.08)'}" stroke="${active ? '#38BDF8' : '#64748B'}" stroke-dasharray="3 2" />
+                        <circle cx="${s.x}" cy="${s.y}" r="6.5" fill="${active ? '#005DA8' : '#475569'}" stroke="#fff" stroke-width="2" />
+                        <text x="${s.x}" y="${s.y - 14}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${s.code} · ${s.name.split(' ')[0]}</text>
+                      </g>
+                    `
+                  }).join('')}
+                </svg>
+              </div>
             </div>
-          `).join('')}
-        </div>
-      `
-    }
 
-    function renderGps() {
-      const active = STOPS.find(s => s.id === state.selectedStop) || STOPS[0]
-      const isChecked = state.checkedInStops.includes(active.id)
-      return `
-        <div class="page-head">
-          <div>
-            <h1>Live GPS Route &amp; Store Check-In</h1>
-            <p>Geofence-verified store visits, arrival timestamps, and field call execution</p>
-          </div>
-          <button class="action-btn ${isChecked ? 'btn-ok' : 'btn-brand'}" onclick="checkIn(${active.id})">
-            ${isChecked ? '✓ GPS Checked In (' + active.code + ')' : 'Simulate GPS Check-In at ' + active.code}
-          </button>
-        </div>
-
-        <div class="grid-2">
-          <div class="card" style="padding:12px;">
-            <div class="map-canvas">
-              <svg width="100%" height="280" viewBox="0 0 480 260" fill="none">
-                <defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs>
-                <rect width="480" height="260" fill="url(#g)" />
-                <path d="M 85 195 L 185 150 L 295 125 L 395 80" stroke="#D44A1C" stroke-width="3" stroke-dasharray="6 4" />
-                ${STOPS.map(s => {
-                  const sel = s.id === state.selectedStop
-                  const done = state.checkedInStops.includes(s.id)
-                  return `
-                    <g style="cursor:pointer;" onclick="selectStop(${s.id})">
-                      <circle cx="${s.x}" cy="${s.y}" r="${sel ? 22 : 13}" fill="${sel ? 'rgba(212,74,28,0.25)' : 'rgba(16,185,129,0.14)'}" stroke="${done ? '#10B981' : '#D44A1C'}" stroke-dasharray="3 2" />
-                      <circle cx="${s.x}" cy="${s.y}" r="6" fill="${done ? '#10B981' : '#D44A1C'}" stroke="#fff" stroke-width="2" />
-                      <text x="${s.x}" y="${s.y - 16}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${s.code}</text>
-                    </g>
-                  `
-                }).join('')}
-              </svg>
+            <div class="card">
+              <div class="card-title">Active Route Plans <span>${state.routes.length} routes scheduled</span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ID</th><th>Route Name</th><th>Sales Rep</th><th>Call Day</th><th>Stops</th><th>Status</th></tr></thead>
+                  <tbody>
+                    ${state.routes.map(r => `
+                      <tr>
+                        <td style="font-family:'JetBrains Mono';font-weight:700;">${r.id}</td>
+                        <td style="font-weight:700;">${r.name}</td>
+                        <td>${r.rep}</td>
+                        <td><span class="badge b-blue">${r.day}</span></td>
+                        <td><strong>${r.count}</strong> stores</td>
+                        <td><span class="badge b-green">${r.status}</span></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
-
-          <div class="card">
-            <div class="card-head">Today's Call Plan <span>Click any store</span></div>
-            ${STOPS.map(s => {
-              const done = state.checkedInStops.includes(s.id)
-              return `
-                <div class="rep-row" style="cursor:pointer;padding:10px;border-radius:8px;${s.id === state.selectedStop ? 'background:#FFF7ED;' : ''}" onclick="selectStop(${s.id})">
-                  <div class="rep-meta">
-                    <div class="rep-name">${s.store} (${s.code})</div>
-                    <div class="rep-zone">${s.khan} · Rep: ${s.rep} · ${s.time} · Order ${s.order}</div>
-                  </div>
-                  <span class="badge ${done ? 'b-green' : 'b-amber'}">${done ? 'Verified' : 'On-Site'}</span>
-                </div>
-              `
-            }).join('')}
-          </div>
-        </div>
-      `
-    }
-
-    function renderStock() {
-      return `
-        <div class="page-head">
-          <div>
-            <h1>Stock Count, Aging &amp; Expiry Monitor</h1>
-            <p>Field shelf audits, near-expiry SKU alerts, damaged returns, and instant replenishment</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>SKU</th><th>Product Name</th><th>On-Shelf</th><th>Aging / Expiry</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody>
-                ${STOCK.map(i => {
-                  const done = state.reordered.includes(i.sku)
-                  return `
-                    <tr>
-                      <td style="font-family:'JetBrains Mono';font-weight:600;">${i.sku}</td>
-                      <td style="font-weight:600;">${i.name}</td>
-                      <td>${i.shelf} cases</td>
-                      <td>${i.aging}</td>
-                      <td><span class="badge ${i.status === 'Fresh' ? 'b-green' : i.status === 'Near Expiry' ? 'b-amber' : 'b-red'}">${i.status}</span></td>
-                      <td>
-                        <button class="action-btn ${done ? 'btn-ok' : 'btn-brand'}" onclick="reorderSku('${i.sku}')">
-                          ${done ? '✓ Reorder Sent' : 'Trigger Reorder'}
-                        </button>
-                      </td>
-                    </tr>
-                  `
-                }).join('')}
-              </tbody>
-            </table>
           </div>
         </div>
       `
     }
 
-    function renderOrders() {
-      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0)
-      const totalCases = state.cart.reduce((s, i) => s + i.qty, 0)
-      const focCases = Math.floor(totalCases / 10)
+    /* ============================================================
+       VIEW 2: PRODUCT CREATE, PRICE & PROMOTION (admin/products + prices + promotions)
+    ============================================================ */
+    function renderCatalog() {
+      const q = state.productSearch.toLowerCase()
+      const list = state.products.filter(p => !q || p.nameEn.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q))
+
       return `
         <div class="page-head">
           <div>
-            <h1>Field Order Capture &amp; Automatic FOC Promotions</h1>
-            <p>Buy 10 Cases → Auto-Unlock 1 FOC Case (Synthetic Promo Engine)</p>
+            <h1>Product Master · Price Tiers · Promotion Engine</h1>
+            <p>Manage dual-language SKUs (CTN → BOX → BAG), Stock Point / Zone / VIP prices, and FOC promotion schemes</p>
           </div>
-          <button class="action-btn btn-brand" onclick="submitOrder()">Submit Sales Order ($${subtotal.toFixed(2)})</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="openAddProductModal()">+ Add Product</button>
+            <button class="btn btn-accent" onclick="openAddPromoModal()">+ Create Promotion</button>
+          </div>
         </div>
 
-        <div class="grid-2">
+        <div class="subtabs">
+          <button class="subtab ${state.catalogTab==='products'?'active':''}" onclick="state.catalogTab='products';render()">📦 Product Master (${state.products.length})</button>
+          <button class="subtab ${state.catalogTab==='prices'?'active':''}" onclick="state.catalogTab='prices';render()">💲 Price Management</button>
+          <button class="subtab ${state.catalogTab==='promos'?'active':''}" onclick="state.catalogTab='promos';render()">🎁 Promotions &amp; FOC (${state.promotions.length})</button>
+        </div>
+
+        ${state.catalogTab === 'products' ? `
           <div class="card">
-            <div class="card-head">Order Line Items <span>Adjust quantities live</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+              <input class="inp" style="max-width:340px;" placeholder="Search SKU or product name..." value="${state.productSearch}" oninput="state.productSearch=this.value;render()" />
+              <span class="badge b-blue">${list.length} SKUs</span>
+            </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Product</th><th>Unit Price</th><th>Cases</th><th>Total</th></tr></thead>
+                <thead><tr><th>SKU</th><th>Product Name (EN / KH)</th><th>Category</th><th>Unit Hierarchy</th><th>Std CTN Price</th><th>Status</th></tr></thead>
                 <tbody>
-                  ${state.cart.map((item, idx) => `
+                  ${list.map(p => `
                     <tr>
-                      <td style="font-weight:600;">${item.name}</td>
-                      <td>$${item.price.toFixed(2)}</td>
-                      <td>
-                        <button class="pill-btn" style="padding:2px 8px;" onclick="chgQty(${idx}, -1)">-</button>
-                        <strong style="margin:0 8px;">${item.qty}</strong>
-                        <button class="pill-btn" style="padding:2px 8px;" onclick="chgQty(${idx}, 1)">+</button>
-                      </td>
-                      <td style="font-weight:700;">$${(item.price * item.qty).toFixed(2)}</td>
+                      <td style="font-family:'JetBrains Mono';font-weight:700;color:var(--primary);">${p.sku}</td>
+                      <td><strong>${p.nameEn}</strong><div style="font-size:11px;color:var(--muted);">${p.nameKh}</div></td>
+                      <td><span class="badge b-slate">${p.category}</span></td>
+                      <td style="font-family:'JetBrains Mono';font-size:11px;">${p.hierarchy}</td>
+                      <td><strong>$${p.ctnPrice.toFixed(2)}</strong></td>
+                      <td><span class="badge b-green">Active</span></td>
                     </tr>
                   `).join('')}
                 </tbody>
               </table>
             </div>
           </div>
-
+        ` : state.catalogTab === 'prices' ? `
           <div class="card">
-            <div class="card-head">Invoice &amp; FOC Summary <span>Auto-Calculated</span></div>
-            <div style="display:grid;gap:10px;font-size:13px;">
-              <div style="display:flex;justify-content:space-between;"><span>Total Ordered Cases</span><strong>${totalCases} cases</strong></div>
-              <div style="display:flex;justify-content:space-between;color:#15803D;"><span>FOC Promo Unlocked (10+1)</span><strong>+${focCases} FREE cases</strong></div>
-              <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);font-size:16px;">
-                <strong>Net Payable</strong><strong>$${subtotal.toFixed(2)}</strong>
+            <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+              <button class="btn btn-sm ${state.priceSection==='stock_points'?'btn-primary':'btn-outline'}" onclick="state.priceSection='stock_points';render()">📍 Stock Point Prices (Depots)</button>
+              <button class="btn btn-sm ${state.priceSection==='zone_prices'?'btn-primary':'btn-outline'}" onclick="state.priceSection='zone_prices';render()">🗺️ Zone Prices</button>
+              <button class="btn btn-sm ${state.priceSection==='special'?'btn-primary':'btn-outline'}" onclick="state.priceSection='special';render()">⭐ Special VIP Contracts</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>SKU</th><th>Product</th><th>Depot Price (CTN)</th><th>Zone Tier Price</th><th>VIP Contract Price</th><th>Quick Adjust</th></tr></thead>
+                <tbody>
+                  ${state.products.map((p, idx) => `
+                    <tr>
+                      <td style="font-family:'JetBrains Mono';font-weight:700;">${p.sku}</td>
+                      <td style="font-weight:600;">${p.nameEn}</td>
+                      <td><strong>$${p.ctnPrice.toFixed(2)}</strong></td>
+                      <td style="color:#4F46E5;font-weight:700;">$${p.zonePrice.toFixed(2)}</td>
+                      <td style="color:#B45309;font-weight:700;">$${p.vipPrice.toFixed(2)}</td>
+                      <td style="display:flex;gap:5px;">
+                        <button class="btn btn-outline btn-sm" onclick="adjustPrice(${idx}, -0.5)">-$0.50</button>
+                        <button class="btn btn-outline btn-sm" onclick="adjustPrice(${idx}, 0.5)">+$0.50</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : `
+          <div style="display:grid;gap:12px;">
+            ${state.promotions.map((pr, idx) => `
+              <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                    <span style="font-family:'JetBrains Mono';font-size:11px;font-weight:700;color:var(--primary);">${pr.id}</span>
+                    <span class="badge ${pr.type==='FOC'?'b-green':'b-amber'}">${pr.type} Scheme</span>
+                    <span class="badge ${pr.active?'b-blue':'b-slate'}">${pr.active?'Live':'Paused'}</span>
+                  </div>
+                  <div style="font-family:'Manrope';font-size:15px;font-weight:800;">${pr.title}</div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+                    <strong>Rule:</strong> ${pr.rule} · <strong>Channel:</strong> ${pr.channel} · <strong>Valid:</strong> ${pr.period}
+                  </div>
+                </div>
+                <button class="btn btn-sm ${pr.active?'btn-outline':'btn-green'}" onclick="togglePromo(${idx})">
+                  ${pr.active ? 'Pause Promo' : 'Activate Promo'}
+                </button>
               </div>
+            `).join('')}
+          </div>
+        `}
+      `
+    }
+
+    /* ============================================================
+       VIEW 3: USER MANAGEMENT (from sys-admin/index.vue)
+    ============================================================ */
+    function renderUsers() {
+      const q = state.userSearch.toLowerCase()
+      const filtered = state.users.filter(u =>
+        (!q || u.name.toLowerCase().includes(q) || u.code.toLowerCase().includes(q) || u.zone.toLowerCase().includes(q)) &&
+        (state.userRoleFilter === 'all' || u.role === state.userRoleFilter) &&
+        (state.userStatusFilter === 'all' || (state.userStatusFilter === 'active' ? u.active : !u.active))
+      )
+      const groups = Object.keys(ROLE_META).map(role => ({
+        role, ...ROLE_META[role], users: filtered.filter(u => u.role === role)
+      })).filter(g => g.users.length > 0)
+
+      return `
+        <div class="page-head">
+          <div>
+            <h1>System Admin — User &amp; Role Management</h1>
+            <p>Onboard field reps, ASMs, and admins across role-grouped accounts with instant access control</p>
+          </div>
+          <button class="btn btn-primary" onclick="openOnboardUserModal()">+ Onboard User</button>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <input class="inp" style="max-width:300px;" placeholder="Search name, code, territory..." value="${state.userSearch}" oninput="state.userSearch=this.value;render()" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select class="inp" style="width:auto;" onchange="state.userRoleFilter=this.value;render()">
+              <option value="all">All Roles (${state.users.length})</option>
+              ${Object.entries(ROLE_META).map(([k, m]) => `<option value="${k}" ${state.userRoleFilter===k?'selected':''}>${m.icon} ${m.label}</option>`).join('')}
+            </select>
+            <select class="inp" style="width:auto;" onchange="state.userStatusFilter=this.value;render()">
+              <option value="all">All Status</option>
+              <option value="active" ${state.userStatusFilter==='active'?'selected':''}>Active Only</option>
+              <option value="inactive" ${state.userStatusFilter==='inactive'?'selected':''}>Inactive Only</option>
+            </select>
+          </div>
+        </div>
+
+        ${groups.map(g => `
+          <div class="accordion">
+            <div class="acc-head">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:18px;">${g.icon}</span>
+                <strong style="font-family:'Manrope';font-size:14px;">${g.label}</strong>
+                <span class="badge ${g.badge}">${g.users.length} Account${g.users.length>1?'s':''}</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Code</th><th>Full Name</th><th>Territory / Dept</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                  ${g.users.map(u => `
+                    <tr>
+                      <td style="font-family:'JetBrains Mono';font-weight:700;">${u.code}</td>
+                      <td style="font-weight:700;">${u.name}</td>
+                      <td>${u.zone}</td>
+                      <td style="font-family:'JetBrains Mono';font-size:11.5px;">${u.phone}</td>
+                      <td><span class="badge ${u.active?'b-green':'b-red'}">${u.active?'Active':'Suspended'}</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" onclick="toggleUserActive('${u.id}')">
+                          ${u.active ? 'Disable' : 'Activate'}
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `).join('')}
+      `
+    }
+
+    /* ============================================================
+       VIEW 4: REP MOBILE PAGE (from rep/dashboard.vue)
+    ============================================================ */
+    function renderRep() {
+      const kh = state.repLang === 'KH'
+      const totalCtn = Object.values(state.repCartQty).reduce((a, b) => a + b, 0)
+      const totalUsd = state.products.reduce((sum, p) => sum + (state.repCartQty[p.sku] || 0) * p.ctnPrice, 0)
+      const focCtn = Math.floor(totalCtn / 10)
+
+      return `
+        <div class="page-head">
+          <div>
+            <h1>Sales Rep Mobile PWA Experience</h1>
+            <p>Responsive field-sales web app (no native app needed) with EN/KH toggle, GPS shift check-in, and order capture</p>
+          </div>
+        </div>
+
+        <div class="rep-phone-wrap">
+          <!-- Authentic Mobile PWA Frame -->
+          <div class="rep-phone">
+            <div class="rep-header">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <div>
+                  <div style="font-family:'Manrope';font-size:15px;font-weight:800;">${kh ? 'ផ្ទាំងគ្រប់គ្រងអ្នកលក់' : 'Rep Dashboard'}</div>
+                  <div style="font-family:'JetBrains Mono';font-size:10px;opacity:0.85;">TUESDAY · DEC 15, 2026</div>
+                </div>
+                <button class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;" onclick="state.repLang=state.repLang==='EN'?'KH':'EN';render()">
+                  ${kh ? '🇬🇧 EN' : '🇰🇭 ខ្មែរ'}
+                </button>
+              </div>
+              <div style="display:flex;background:rgba(0,0,0,0.25);padding:3px;border-radius:12px;gap:3px;">
+                ${['today','week','month'].map(p => `
+                  <button style="flex:1;border:none;padding:5px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;${state.repPeriod===p?'background:#fff;color:#004B87;':'background:transparent;color:rgba(255,255,255,0.8);'}" onclick="state.repPeriod='${p}';render()">
+                    ${p.toUpperCase()}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="padding:12px;display:grid;gap:10px;">
+              <!-- Identity & Shift Check-in -->
+              <div class="card" style="padding:11px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:9px;">
+                    <div style="width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#003B6D,#0284C7);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">V</div>
+                    <div>
+                      <div style="font-size:13px;font-weight:800;">Vanna Pich <span class="badge b-blue" style="font-size:9px;">REP-01</span></div>
+                      <div style="font-size:11px;color:var(--muted);">📍 Phnom Penh — Sen Sok</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-sm ${state.repOnShift?'btn-green':'btn-accent'}" onclick="state.repOnShift=!state.repOnShift;toast(state.repOnShift?'Shift Checked In via GPS':'Shift Checked Out');render()">
+                    ${state.repOnShift ? '● On Shift' : 'Check In'}
+                  </button>
+                </div>
+
+                ${state.repActiveStop ? `
+                  <div style="margin-top:10px;padding:9px;border-radius:10px;background:#ECFDF5;border:1px solid #A7F3D0;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <div>
+                      <div style="font-size:9.5px;font-weight:800;color:#047857;text-transform:uppercase;">Active Visit · ${state.repActiveStop.code}</div>
+                      <div style="font-size:12px;font-weight:800;color:#0F172A;">${state.repActiveStop.name}</div>
+                    </div>
+                    <div style="display:flex;gap:5px;">
+                      <button class="btn btn-sm btn-primary" onclick="state.repSubTab='order';render()">Order</button>
+                      <button class="btn btn-sm btn-outline" onclick="state.repActiveStop=null;toast('Store Visit Checked Out!');render()">Out</button>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Hero Revenue Card -->
+              <div class="rep-hero">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#7DD3FC;font-family:'JetBrains Mono';font-weight:700;">
+                  <span>${kh ? 'ចំណូលលក់សរុប' : 'SALES REVENUE'} (${state.repPeriod.toUpperCase()})</span>
+                  <span style="background:rgba(16,185,129,0.2);color:#6EE7B7;padding:2px 7px;border-radius:999px;">94.2% ACHIEVED</span>
+                </div>
+                <div style="font-family:'JetBrains Mono';font-size:26px;font-weight:800;margin-top:4px;">
+                  ${state.repPeriod==='today'?'$1,420.00':state.repPeriod==='week'?'$7,890.00':'$31,450.00'}
+                </div>
+                <div style="height:6px;background:rgba(255,255,255,0.14);border-radius:999px;margin-top:8px;overflow:hidden;">
+                  <div style="width:94%;height:100%;background:linear-gradient(90deg,#38BDF8,#34D399);"></div>
+                </div>
+              </div>
+
+              <!-- Mini Rep Action Switcher -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button class="btn btn-sm ${state.repSubTab==='overview'?'btn-primary':'btn-outline'}" style="justify-content:center;" onclick="state.repSubTab='overview';render()">📍 Call Plan</button>
+                <button class="btn btn-sm ${state.repSubTab==='order'?'btn-primary':'btn-outline'}" style="justify-content:center;" onclick="state.repSubTab='order';render()">🛒 Quick Order</button>
+              </div>
+
+              ${state.repSubTab === 'overview' ? `
+                <div class="card" style="padding:10px;display:grid;gap:7px;">
+                  ${state.stores.slice(0, 4).map(s => `
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0;">
+                      <div>
+                        <div style="font-size:12px;font-weight:700;">${s.name}</div>
+                        <div style="font-size:10px;color:var(--muted);">${s.code} · ${s.district}</div>
+                      </div>
+                      <button class="btn btn-sm btn-primary" onclick="state.repActiveStop={code:'${s.code}',name:'${s.name}',khan:'${s.district}'};toast('Checked in at ${s.name}');render()">Check In</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `
+                <div class="card" style="padding:10px;display:grid;gap:7px;">
+                  ${state.products.slice(0, 3).map(p => {
+                    const qty = state.repCartQty[p.sku] || 0
+                    return `
+                      <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;">
+                        <div><strong>${p.nameEn}</strong><div style="color:var(--muted);font-size:10px;">$${p.ctnPrice.toFixed(2)} / CTN</div></div>
+                        <div style="display:flex;align-items:center;gap:5px;">
+                          <button class="btn btn-outline btn-sm" style="padding:2px 7px;" onclick="repQty('${p.sku}',-1)">-</button>
+                          <strong>${qty}</strong>
+                          <button class="btn btn-outline btn-sm" style="padding:2px 7px;" onclick="repQty('${p.sku}',1)">+</button>
+                        </div>
+                      </div>
+                    `
+                  }).join('')}
+                  <div style="border-top:1px solid var(--border);padding-top:7px;font-size:11.5px;display:flex;justify-content:space-between;">
+                    <span>Auto FOC (10+1): <strong style="color:#15803D;">+${focCtn} CTN</strong></span>
+                    <strong>$${totalUsd.toFixed(2)}</strong>
+                  </div>
+                  <button class="btn btn-green btn-sm" style="justify-content:center;" onclick="toast('Order submitted ($${totalUsd.toFixed(2)} + ${focCtn} FOC)!')">Submit Field Order</button>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Right Explanation Panel -->
+          <div class="card" style="display:grid;gap:12px;">
+            <div class="card-title">Sales Rep Field PWA Highlights</div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.6;">
+              Designed as a mobile-first <strong>Progressive Web App (PWA)</strong> so field sales representatives run the full workflow in any mobile browser without App Store / Play Store installs.
+            </p>
+            <div style="display:grid;gap:8px;font-size:12.5px;">
+              <div>✅ <strong>Bilingual EN / ខ្មែរ Switcher:</strong> Click the language button in the phone header to test live switching.</div>
+              <div>✅ <strong>GPS Shift &amp; Store Check-In:</strong> Toggle On-Shift status or check in at any store in the Call Plan.</div>
+              <div>✅ <strong>Instant Field Order + FOC Engine:</strong> Open Quick Order to adjust carton quantities and watch Buy 10 Get 1 FOC auto-calculate.</div>
+              <div>✅ <strong>Real-Time Revenue Gauge:</strong> Switch Today / Week / Month pills inside the phone frame.</div>
             </div>
           </div>
         </div>
       `
     }
 
-    function renderApprovals() {
+    /* ============================================================
+       VIEW 5: ASM OVERVIEW KPI
+    ============================================================ */
+    function renderAsm() {
       return `
         <div class="page-head">
           <div>
-            <h1>ASM Approvals Queue</h1>
-            <p>Review field store registrations, damaged returns, and special FOC overrides</p>
+            <h1>ASM Territory Dashboard</h1>
+            <p>Live summary across Routes, Products, Active Promotions, and Field Accounts</p>
           </div>
         </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-lbl">Active Route Plans</div><div class="kpi-val">${state.routes.length}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Catalog SKUs</div><div class="kpi-val">${state.products.length}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Live Promotions</div><div class="kpi-val">${state.promotions.filter(p=>p.active).length}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Active Users</div><div class="kpi-val">${state.users.filter(u=>u.active).length} / ${state.users.length}</div></div>
+        </div>
         <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ID</th><th>Sales Rep</th><th>Request Type</th><th>Details</th><th>Status</th><th>Decision</th></tr></thead>
-              <tbody>
-                ${state.approvals.map((a, idx) => `
-                  <tr>
-                    <td style="font-family:'JetBrains Mono';font-weight:600;">${a.id}</td>
-                    <td style="font-weight:600;">${a.rep}</td>
-                    <td>${a.type}</td>
-                    <td>${a.detail}</td>
-                    <td><span class="badge ${a.status === 'Approved' ? 'b-green' : a.status === 'Rejected' ? 'b-red' : 'b-amber'}">${a.status}</span></td>
-                    <td style="display:flex;gap:6px;">
-                      <button class="action-btn btn-ok" onclick="decide(${idx}, 'Approved')">Approve</button>
-                      <button class="action-btn btn-dark" onclick="decide(${idx}, 'Rejected')">Reject</button>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+          <div class="card-title">Quick Launch Demo Flows</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn btn-primary" onclick="go('route-plan')">1. Create a Route Plan</button>
+            <button class="btn btn-primary" onclick="go('catalog')">2. Add Product / Price / Promo</button>
+            <button class="btn btn-primary" onclick="go('users')">3. Onboard &amp; Manage Users</button>
+            <button class="btn btn-accent" onclick="go('rep')">4. Open Rep Mobile Page</button>
           </div>
         </div>
       `
     }
 
+    /* ============================================================
+       INTERACTIVE HANDLERS & MODALS
+    ============================================================ */
+    window.toggleStore = id => {
+      if (state.selectedStoreIds.includes(id)) state.selectedStoreIds = state.selectedStoreIds.filter(x => x !== id)
+      else state.selectedStoreIds.push(id)
+      render()
+    }
+
+    window.selectAllVisibleStores = () => {
+      const visible = state.stores.filter(s =>
+        (!state.routeProvince || s.province === state.routeProvince) &&
+        (!state.routeDistrict || s.district === state.routeDistrict)
+      )
+      state.selectedStoreIds = visible.map(s => s.id)
+      render()
+    }
+
+    window.generateRoute = () => {
+      if (!state.selectedStoreIds.length) return toast('Select at least 1 store on the map first!')
+      const id = 'RT-0' + (state.routes.length + 1)
+      state.routes.unshift({
+        id,
+        name: state.routeName || `${state.routeProvince || 'Zone'}-${state.routeDay.slice(0,3)}`,
+        rep: state.routeRep,
+        day: state.routeDay,
+        zone: state.routeProvince || 'All Zones',
+        count: state.selectedStoreIds.length,
+        status: 'Active',
+      })
+      toast(`Route Plan "${state.routes[0].name}" created with ${state.selectedStoreIds.length} stops!`)
+      render()
+    }
+
+    window.openAddProductModal = () => {
+      openModal(`
+        <h2 style="font-family:Manrope;font-size:17px;font-weight:800;margin-bottom:12px;">Add New Product (SKU)</h2>
+        <div style="display:grid;gap:10px;">
+          <div class="form-grid">
+            <div><label class="lbl">SKU Code</label><input id="m-sku" class="inp" value="PRD-00${state.products.length+1}" /></div>
+            <div><label class="lbl">Category</label><select id="m-cat" class="inp"><option>Candy</option><option>Mint</option><option>Snacks</option><option>Jelly</option></select></div>
+          </div>
+          <div><label class="lbl">Product Name (English)</label><input id="m-en" class="inp" placeholder="e.g. Mango Chewy 24s" /></div>
+          <div><label class="lbl">Product Name (Khmer)</label><input id="m-kh" class="inp" placeholder="e.g. ស្ករស្វាយ" /></div>
+          <div class="form-grid">
+            <div><label class="lbl">Unit Hierarchy</label><input id="m-unit" class="inp" value="1 CTN = 12 BOX" /></div>
+            <div><label class="lbl">Depot Price ($/CTN)</label><input id="m-price" type="number" step="0.5" class="inp" value="20.00" /></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+            <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveNewProduct()">Save Product</button>
+          </div>
+        </div>
+      `)
+    }
+
+    window.saveNewProduct = () => {
+      const sku = document.getElementById('m-sku').value.trim() || `PRD-00${state.products.length+1}`
+      const nameEn = document.getElementById('m-en').value.trim() || 'New Assorted Candy Pack'
+      const nameKh = document.getElementById('m-kh').value.trim() || 'ផលិតផលថ្មី'
+      const category = document.getElementById('m-cat').value
+      const hierarchy = document.getElementById('m-unit').value.trim() || '1 CTN = 12 BOX'
+      const ctnPrice = parseFloat(document.getElementById('m-price').value) || 20
+      state.products.unshift({ sku, nameEn, nameKh, category, hierarchy, ctnPrice, zonePrice: +(ctnPrice*0.96).toFixed(2), vipPrice: +(ctnPrice*0.91).toFixed(2), active: true })
+      closeModal()
+      state.catalogTab = 'products'
+      toast(`Product ${sku} (${nameEn}) added!`)
+      render()
+    }
+
+    window.adjustPrice = (idx, delta) => {
+      const p = state.products[idx]
+      p.ctnPrice = Math.max(1, +(p.ctnPrice + delta).toFixed(2))
+      p.zonePrice = +(p.ctnPrice * 0.96).toFixed(2)
+      p.vipPrice = +(p.ctnPrice * 0.91).toFixed(2)
+      toast(`Updated ${p.sku} price to $${p.ctnPrice.toFixed(2)}`)
+      render()
+    }
+
+    window.openAddPromoModal = () => {
+      openModal(`
+        <h2 style="font-family:Manrope;font-size:17px;font-weight:800;margin-bottom:12px;">Create Promotion Scheme</h2>
+        <div style="display:grid;gap:10px;">
+          <div><label class="lbl">Promotion Title</label><input id="p-title" class="inp" placeholder="e.g. Festive Buy 15 Get 2 FOC" /></div>
+          <div class="form-grid">
+            <div><label class="lbl">Type</label><select id="p-type" class="inp"><option value="FOC">FOC (Free Goods)</option><option value="Discount">% Trade Discount</option></select></div>
+            <div><label class="lbl">Target Channel</label><select id="p-ch" class="inp"><option>All GT Outlets</option><option>Wholesale & GT Modern</option><option>VIP Contracts</option></select></div>
+          </div>
+          <div><label class="lbl">Rule / Mechanic</label><input id="p-rule" class="inp" value="Buy 15 CTN → Free 2 CTN" /></div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+            <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-accent" onclick="saveNewPromo()">Publish Promotion</button>
+          </div>
+        </div>
+      `)
+    }
+
+    window.saveNewPromo = () => {
+      const title = document.getElementById('p-title').value.trim() || 'Special Trade Promotion'
+      const type = document.getElementById('p-type').value
+      const channel = document.getElementById('p-ch').value
+      const rule = document.getElementById('p-rule').value.trim() || 'Buy 10 CTN → Free 1 CTN'
+      state.promotions.unshift({ id: `PRO-2026-0${state.promotions.length+1}`, title, type, rule, channel, period: 'Dec 2026 – Jan 2027', active: true })
+      closeModal()
+      state.catalogTab = 'promos'
+      toast(`Promotion "${title}" published!`)
+      render()
+    }
+
+    window.togglePromo = idx => {
+      state.promotions[idx].active = !state.promotions[idx].active
+      toast(`Promotion ${state.promotions[idx].active ? 'activated' : 'paused'}`)
+      render()
+    }
+
+    window.openOnboardUserModal = () => {
+      openModal(`
+        <h2 style="font-family:Manrope;font-size:17px;font-weight:800;margin-bottom:12px;">Onboard New User Account</h2>
+        <div style="display:grid;gap:10px;">
+          <div class="form-grid">
+            <div><label class="lbl">Full Name</label><input id="u-name" class="inp" placeholder="e.g. Visal Phan" /></div>
+            <div><label class="lbl">Role</label><select id="u-role" class="inp"><option value="sales_rep">Sales Representative</option><option value="asm">Area Sales Manager</option><option value="sales_admin">Sales Admin</option><option value="channel_mgr">Channel Manager</option></select></div>
+          </div>
+          <div class="form-grid">
+            <div><label class="lbl">Territory / Zone</label><input id="u-zone" class="inp" value="Phnom Penh — Chbar Ampov" /></div>
+            <div><label class="lbl">Phone</label><input id="u-phone" class="inp" value="096 888 123" /></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+            <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveNewUser()">Create Account</button>
+          </div>
+        </div>
+      `)
+    }
+
+    window.saveNewUser = () => {
+      const name = document.getElementById('u-name').value.trim() || 'Visal Phan'
+      const role = document.getElementById('u-role').value
+      const zone = document.getElementById('u-zone').value.trim() || 'Phnom Penh'
+      const phone = document.getElementById('u-phone').value.trim() || '096 888 123'
+      const prefix = role === 'sales_rep' ? 'REP' : role === 'asm' ? 'ASM' : role === 'sales_admin' ? 'ADM' : 'CHM'
+      state.users.unshift({ id: `USR-0${state.users.length+1}`, name, code: `${prefix}-0${state.users.length+1}`, role, zone, phone, active: true })
+      closeModal()
+      toast(`Onboarded ${name} (${prefix})!`)
+      render()
+    }
+
+    window.toggleUserActive = id => {
+      const u = state.users.find(x => x.id === id)
+      if (u) {
+        u.active = !u.active
+        toast(`${u.name} is now ${u.active ? 'Active' : 'Suspended'}`)
+        render()
+      }
+    }
+
+    window.repQty = (sku, delta) => {
+      state.repCartQty[sku] = Math.max(0, (state.repCartQty[sku] || 0) + delta)
+      render()
+    }
+
+    window.go = v => { state.view = v; render() }
+
     function render() {
-      const root = document.getElementById('view-root')
-      const views = { asm: renderAsm, gps: renderGps, stock: renderStock, orders: renderOrders, approvals: renderApprovals }
-      root.innerHTML = (views[state.view] || renderAsm)()
+      const views = {
+        'route-plan': renderRoutePlan,
+        'catalog': renderCatalog,
+        'users': renderUsers,
+        'rep': renderRep,
+        'asm': renderAsm,
+      }
+      document.getElementById('app-root').innerHTML = (views[state.view] || renderRoutePlan)()
+      document.getElementById('nav-user-cnt').textContent = state.users.length
       document.querySelectorAll('[data-view]').forEach(el => {
         el.classList.toggle('active', el.dataset.view === state.view)
       })
-    }
-
-    window.setPeriod = p => { state.period = p; render() }
-    window.selectStop = id => { state.selectedStop = id; render() }
-    window.checkIn = id => {
-      if (!state.checkedInStops.includes(id)) {
-        state.checkedInStops.push(id)
-        showToast('GPS Geofence Check-In verified!')
-      }
-      render()
-    }
-    window.reorderSku = sku => {
-      if (!state.reordered.includes(sku)) {
-        state.reordered.push(sku)
-        showToast('Replenishment request queued for ' + sku)
-      }
-      render()
-    }
-    window.chgQty = (idx, delta) => {
-      state.cart[idx].qty = Math.max(0, state.cart[idx].qty + delta)
-      render()
-    }
-    window.submitOrder = () => showToast('Synthetic Sales Order submitted & FOC applied!')
-    window.decide = (idx, status) => {
-      state.approvals[idx].status = status
-      showToast(state.approvals[idx].id + ' marked as ' + status)
-      render()
     }
 
     document.querySelectorAll('[data-view]').forEach(btn => {
