@@ -167,6 +167,17 @@
         >
           About Me
         </a>
+        <a
+          href="/cv.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 bg-white text-ink font-display font-bold text-xs sm:text-sm tracking-[0.08em] uppercase px-7 py-4 rounded-full border border-border hover:border-[#D44A1C] hover:text-[#D44A1C] active:scale-98 transition-all duration-200 shadow-xs hover:shadow-sm group"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>View / Download CV</span>
+        </a>
       </div>
 
       <!-- Quick Direct Contact Links (Phone, Email, LinkedIn) -->

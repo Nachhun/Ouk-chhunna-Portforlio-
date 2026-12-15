@@ -49,6 +49,14 @@
             >
               GitHub
             </a>
+            <a
+              href="/Ouk-Chhunna-CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-body text-sm font-semibold text-ink hover:text-[#D44A1C] animated-link transition-colors"
+            >
+              CV (PDF)
+            </a>
           </div>
         </div>
       </div>

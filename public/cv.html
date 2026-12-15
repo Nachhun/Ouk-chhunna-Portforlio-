@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ouk Chhunna — Curriculum Vitae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ink: #0A0A0A;
+      --ink-secondary: #3F3F46;
+      --ink-muted: #71717A;
+      --accent: #D44A1C;
+      --cream: #FAF8F5;
+      --surface: #F4F1EC;
+      --border: #E4E0D8;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #E9E6DF;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    /* Floating action bar (hidden when printing) */
+    .cv-toolbar {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      max-width: 210mm;
+      margin: 16px auto 12px;
+      padding: 10px 16px;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .cv-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .cv-toolbar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .cv-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #BD3E14;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* A4 Sheet */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px;
+      background: var(--white);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Accent Stripe */
+    .top-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 68%, var(--accent) 68%, var(--accent) 100%);
+    }
+
+    .page-inner {
+      padding: 10.5mm 14mm 10.5mm;
+    }
+
+    /* Header */
+    .header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 26pt;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      color: var(--ink);
+    }
+
+    .headline {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-top: 5px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 9px;
+      font-size: 8.6pt;
+      color: var(--ink-secondary);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      color: var(--ink-secondary);
+    }
+
+    .contact-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .avatar-wrap {
+      width: 26mm;
+      height: 32mm;
+      border-radius: 10px;
+      padding: 2.5px;
+      background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 100%);
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      display: block;
+      background: var(--cream);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      color: var(--accent);
+      font-size: 8.5pt;
+    }
+
+    /* Profile Summary */
+    .summary {
+      font-size: 9.2pt;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+      background: var(--cream);
+      border-left: 3px solid var(--ink);
+      padding: 8px 11px;
+    }
+
+    .summary strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Experience Items */
+    .role-block {
+      margin-bottom: 11px;
+    }
+
+    .role-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .role-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11pt;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 7pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 1.5px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .role-period {
+      font-family: 'Manrope', sans-serif;
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .role-company {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .role-intro {
+      font-size: 8.8pt;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: grid;
+      gap: 2.5px;
+    }
+
+    .bullet-list.two-col {
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 14px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 11px;
+      font-size: 8.2pt;
+      color: var(--ink-secondary);
+      line-height: 1.36;
+    }
+
+    .bullet-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .bullet-list li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .sub-heading {
+      font-family: 'Manrope', sans-serif;
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin: 6px 0 3px;
+    }
+
+    /* Core Focus Tags */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    /* Two-column lower grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+    }
+
+    /* Skills Grid */
+    .skill-group {
+      margin-bottom: 7px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-cat {
+      font-family: 'Manrope', sans-serif;
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .skill-items {
+      font-size: 8.3pt;
+      color: var(--ink-secondary);
+      line-height: 1.42;
+    }
+
+    /* Systems Cards */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .sys-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 8px;
+    }
+
+    .sys-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 8.3pt;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .sys-desc {
+      font-size: 7.7pt;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.32;
+    }
+
+    /* Education & Award box */
+    .edu-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+    }
+
+    .edu-degree {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+    }
+
+    .edu-award {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 8.2pt;
+      color: var(--ink-secondary);
+    }
+
+    .edu-award strong {
+      color: var(--accent);
+    }
+
+    /* Achievement strip */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .metric-box {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 8px;
+      background: var(--white);
+    }
+
+    .metric-val {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .metric-lbl {
+      font-size: 7.4pt;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* Print Rules */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF;
+      }
+      .cv-toolbar {
+        display: none !important;
+      }
+      .page {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Interactive Toolbar (hidden on print/PDF) -->
+  <div class="cv-toolbar">
+    <div class="cv-toolbar-left">
+      <span class="cv-toolbar-dot"></span>
+      <span>OUK CHHUNNA — CURRICULUM VITAE</span>
+    </div>
+    <div class="cv-toolbar-actions">
+      <a href="/" class="btn btn-ghost">← Portfolio</a>
+      <a href="/Ouk-Chhunna-CV.pdf" download="Ouk-Chhunna-CV.pdf" class="btn btn-ghost">Download PDF</a>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <!-- PAGE 1 -->
+  <div class="page">
+    <div class="top-bar"></div>
+    <div class="page-inner">
+      <!-- Header -->
+      <header class="header">
+        <div>
+          <div class="eyebrow">Curriculum Vitae · Cambodia</div>
+          <h1 class="name">OUK CHHUNNA</h1>
+          <p class="headline">Communication &amp; Graphic Design Leader · Full-Stack Developer · AI &amp; Business Systems</p>
+          <div class="contact-row">
+            <a class="contact-item" href="tel:0965900986"><strong>Phone:</strong> 096 590 0986</a>
+            <a class="contact-item" href="mailto:chhunnaouk168@gmail.com"><strong>Email:</strong> chhunnaouk168@gmail.com</a>
+            <a class="contact-item" href="https://ouk-chhunna-portforlio.vercel.app/" target="_blank"><strong>Portfolio:</strong> ouk-chhunna-portforlio.vercel.app</a>
+            <a class="contact-item" href="https://github.com/oukchhunna" target="_blank"><strong>GitHub:</strong> github.com/oukchhunna</a>
+          </div>
+        </div>
+        <div class="avatar-wrap">
+          <img src="images/profile.jpg" alt="Ouk Chhunna" />
+        </div>
+      </header>
+
+      <!-- 01. Professional Profile -->
+      <section class="section">
+        <h2 class="section-title"><span class="section-num">01</span> Professional Profile</h2>
+        <p class="summary">
+          Multidisciplinary leader and technologist combining <strong>Communication &amp; Graphic Design Leadership</strong> with
+          <strong>Full-Stack Software Engineering, Enterprise Business Systems, and AI-Assisted Analytics</strong>.
+          Currently leading communication strategy, digital marketing, brand management, graphic design, product launches, POSM, and KOL collaborations at
+          <strong>Aprati Foods Cambodia</strong> — backed by hands-on ownership of <strong>7+ production enterprise platforms</strong> (3,900+ Git commits)
+          across SFA, RTM, General Trade, Direct Sales GIS Routing, Retail Census, POSM Tracking, and B2B E-Commerce.
+        </p>
+      </section>
+
+      <!-- 02. Professional Experience -->
+      <section class="section">
+        <h2 class="section-title"><span class="section-num">02</span> Professional Experience</h2>
+
+        <!-- Role 1: Promoted Leader -->
+        <div class="role-block">
+          <div class="role-header">
+            <div class="role-title">
+              Communication &amp; Graphic Design Leader
+              <span class="role-badge">Promoted · Current</span>
+            </div>
+            <div class="role-period">Nov 1, 2026 – Present</div>
+          </div>
+          <div class="role-company">Aprati Foods Cambodia</div>
+          <p class="role-intro">
+            Leading and coordinating communication, digital marketing, and graphic design activities to strengthen brand awareness, improve market engagement, and support business growth and sales performance.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Communication Strategy:</strong> Develop and implement communication strategies aligned with company objectives and brand positioning.</li>
+            <li><strong>Social Media Management:</strong> Lead social media communication, content planning, campaign development, and platform management.</li>
+            <li><strong>Digital Marketing:</strong> Manage and lead digital marketing activities to increase brand visibility, audience engagement, and marketing effectiveness.</li>
+            <li><strong>Graphic Design Management:</strong> Lead and coordinate graphic design activities, ensuring creative quality, brand consistency, and visual communication standards.</li>
+            <li><strong>Marketing &amp; Budget Planning:</strong> Develop marketing plans, allocate budgets, and coordinate resources to achieve campaign objectives.</li>
+            <li><strong>Product Launch Strategy:</strong> Plan and coordinate product launch campaigns to ensure successful market promotion, generate customer interest, and support sales growth and revenue generation.</li>
+            <li><strong>POSM Management:</strong> Plan and coordinate Point-of-Sale Materials (POSM) to strengthen product visibility and support promotional activities.</li>
+            <li><strong>KOL &amp; Influencer Planning:</strong> Develop KOL strategies and coordinate influencer collaborations to increase brand awareness, product engagement, and market reach.</li>
+            <li><strong>Team Coordination:</strong> Coordinate team activities, assign responsibilities, monitor progress, and ensure marketing and creative projects are delivered on schedule.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Communication Strategy</span>
+            <span class="tag">Digital Marketing</span>
+            <span class="tag">Brand Management</span>
+            <span class="tag">Social Media Strategy</span>
+            <span class="tag">Graphic Design Management</span>
+            <span class="tag">Product Launch</span>
+            <span class="tag">Marketing Budget Planning</span>
+            <span class="tag">POSM</span>
+            <span class="tag">KOL Marketing</span>
+            <span class="tag">Sales Support</span>
+          </div>
+        </div>
+
+        <!-- Role 2: Executive -->
+        <div class="role-block" style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);">
+          <div class="role-header">
+            <div class="role-title">Digital Content &amp; Web (Business Systems) Executive</div>
+            <div class="role-period">Jan 1, 2026 – Oct 2026</div>
+          </div>
+          <div class="role-company">Aprati Foods Cambodia</div>
+          <p class="role-intro">
+            Owned end-to-end development and maintenance of enterprise web/PWA business systems while driving AI-assisted data analytics and digital content production.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Full-Stack Business Systems:</strong> Architected, developed, deployed, and maintained 7+ production Web Applications &amp; PWAs using Nuxt 3/4, Vue.js, TypeScript, Laravel, PHP, MySQL, REST APIs, and GIS/GPS geolocation.</li>
+            <li><strong>GIS &amp; Field Operations:</strong> Built interactive store mapping, OSRM dynamic delivery routing, geofencing, store visit tracking, retail census audits, POSM verification, and B2B wholesale ordering workflows.</li>
+            <li><strong>AI &amp; Data Analytics:</strong> Leveraged AI with Python, SQL, and Excel/CSV pipelines to analyze sales KPIs, territory performance, hit rates, drop size, and inventory trends for executive reporting.</li>
+            <li><strong>Digital &amp; AI Creative Production:</strong> Managed photography, video editing, graphic design, motion graphics, and AI-generated product visuals and promotional campaigns with strict brand consistency.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <div class="top-bar"></div>
+    <div class="page-inner">
+      <!-- Continued Experience -->
+      <section class="section">
+        <h2 class="section-title"><span class="section-num">02</span> Professional Experience (Continued)</h2>
+
+        <!-- Role 3: Intern -->
+        <div class="role-block">
+          <div class="role-header">
+            <div class="role-title">Digital Content &amp; AI Content Creation Intern</div>
+            <div class="role-period">Jul 2025 – Nov 2025</div>
+          </div>
+          <div class="role-company">Aprati Foods Cambodia</div>
+          <ul class="bullet-list">
+            <li><strong>AI Content Creation &amp; Digital Media:</strong> Produced AI-generated product promotion videos, visuals, posters, storyboards, and social media campaigns combining AI assets with photography, video editing, and motion graphics.</li>
+            <li><strong>B2B E-Commerce Platform:</strong> Contributed to building a web-based B2B ordering platform supporting business customer access, pricing, product catalogs, and online transactions.</li>
+            <li><strong>POSM Hanger Visibility &amp; Tracking System:</strong> Developed a Web/PWA tracking system with photo-based verification and structured POSM asset placement monitoring.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 03. Selected Production Systems -->
+      <section class="section">
+        <h2 class="section-title"><span class="section-num">03</span> Selected Production Systems Deployed</h2>
+        <div class="systems-grid">
+          <div class="sys-card">
+            <div class="sys-name">Direct Sales &amp; Dynamic Delivery Routing (Web/PWA)</div>
+            <div class="sys-desc">GIS route planning, OSRM optimization, real-time GPS delivery tracking, and order management.</div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-name">GT Field Sales &amp; Inventory Platform (Web/PWA)</div>
+            <div class="sys-desc">General Trade SFA for field visits, stock monitoring, sales orders, and territory KPIs.</div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-name">D-Day Field Sales &amp; Executive Analytics (Web/PWA)</div>
+            <div class="sys-desc">Real-time executive dashboards tracking productive calls, hit rates, drop size, and revenue.</div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-name">Retail Store Census &amp; FMCG Audit System (Web/PWA)</div>
+            <div class="sys-desc">Geolocation store mapping, field survey capture, bulk CSV/Excel analytics, and store auditing.</div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-name">POSM &amp; Merchandising Hanger Tracking (Web/PWA)</div>
+            <div class="sys-desc">Photo-verified POSM asset tracking, placement compliance, and merchandising visibility.</div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-name">Corporate Brand Portal &amp; B2B Wholesale E-Order</div>
+            <div class="sys-desc">Aprati Foods corporate web presence and self-service B2B wholesale ordering platform.</div>
+          </div>
+        </div>
+
+        <div class="metrics-bar">
+          <div class="metric-box">
+            <div class="metric-val">7+ Platforms</div>
+            <div class="metric-lbl">Enterprise Web &amp; PWA systems in production</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">3,900+ Commits</div>
+            <div class="metric-lbl">Tracked production Git engineering history</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">End-to-End</div>
+            <div class="metric-lbl">Strategy, Brand, Full-Stack &amp; AI Ownership</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Core Competencies & Technical Skills -->
+      <section class="section">
+        <h2 class="section-title"><span class="section-num">04</span> Core Competencies &amp; Technical Skills</h2>
+        <div class="grid-2">
+          <div>
+            <div class="skill-group">
+              <div class="skill-cat">Communication &amp; Brand Leadership</div>
+              <div class="skill-items">Communication Strategy, Brand Management, Social Media Strategy, Graphic Design Management, Visual Communication Standards, Team Coordination</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">Marketing, Launch &amp; KOL Strategy</div>
+              <div class="skill-items">Digital Marketing, Product Launch Campaigns, Marketing Budget Planning, POSM Management, KOL &amp; Influencer Planning, Sales Support</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">Digital Media &amp; AI Creative</div>
+              <div class="skill-items">Content Strategy, Photography, Videography, Video Editing, Motion Graphics, AI Product Videos &amp; Visuals, Promotional Posters, Brand Assets</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">AI &amp; Data Analytics</div>
+              <div class="skill-items">Python Data Analytics, AI-Assisted Development &amp; Analysis, SQL, Sales &amp; KPI Analysis, Territory &amp; Inventory Reporting, Excel/CSV Automation</div>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group">
+              <div class="skill-cat">Frontend &amp; Progressive Web Apps</div>
+              <div class="skill-items">Nuxt 3/4, Vue.js, TypeScript, Vite, Tailwind CSS, Composition API, Responsive Mobile Web, Offline-Capable PWAs</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">Backend &amp; Database Engineering</div>
+              <div class="skill-items">Laravel, PHP, RESTful APIs, Sanctum Auth, Eloquent ORM, MySQL, Relational &amp; Spatial Queries, IndexedDB / LocalStorage</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">GIS &amp; Location Technology</div>
+              <div class="skill-items">Leaflet, Mapbox, OSRM Routing, GPS, Geolocation, Geofencing, Interactive Store Mapping, Live Field Tracking</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">DevOps &amp; Enterprise Domains</div>
+              <div class="skill-items">Git, CI/CD, cPanel, Apache, PHP-FPM · SFA, Route-to-Market (RTM), General Trade (GT), Direct Sales, Logistics, B2B E-Commerce</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Education & Leadership Award -->
+      <section class="section" style="margin-bottom: 0;">
+        <h2 class="section-title"><span class="section-num">05</span> Education &amp; Recognition</h2>
+        <div class="edu-box">
+          <div class="role-header" style="margin-bottom: 1px;">
+            <div class="edu-degree">Bachelor of Information Technology &amp; Engineering</div>
+            <div class="role-period">2023 – 2026</div>
+          </div>
+          <div class="edu-school">Royal University of Phnom Penh (RUPP)</div>
+          <p style="font-size: 8.3pt; color: var(--ink-secondary); margin-top: 4px;">
+            Coursework in computer science, software engineering, systems architecture, algorithms, and relational database management.
+          </p>
+          <div class="edu-award">
+            <strong>Certification / Leadership Award:</strong> Team Leader of SDA Program in <strong>Checkin Me</strong> — led product content and graphic design team deliverables.
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

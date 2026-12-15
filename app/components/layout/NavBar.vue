@@ -158,6 +158,14 @@
                 <span>Call Phone</span>
               </a>
             </div>
+            <a
+              href="/cv.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 bg-[#D44A1C] text-white font-display font-700 text-xs uppercase tracking-wider py-3 px-4 rounded-xl shadow-sm"
+            >
+              <span>View / Download CV</span>
+            </a>
           </div>
         </div>
       </Transition>
