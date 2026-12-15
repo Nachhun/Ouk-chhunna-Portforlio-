@@ -14,31 +14,52 @@
       </NuxtLink>
 
       <!-- Desktop nav -->
-      <ul class="hidden md:flex items-center gap-5 lg:gap-7 xl:gap-9 shrink-0">
+      <ul class="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7 shrink-0">
         <li v-for="link in links" :key="link.href">
           <a
             :href="link.href"
-            class="font-display font-800 text-[15px] lg:text-[17px] tracking-[0.05em] uppercase text-ink hover:text-black transition-colors duration-200 whitespace-nowrap"
+            class="font-display font-800 text-[13px] lg:text-[15px] tracking-[0.05em] uppercase text-ink hover:text-black transition-colors duration-200 whitespace-nowrap"
             @click.prevent="scrollTo(link.href)"
           >
             {{ link.label }}
           </a>
         </li>
-        <li>
+        <li class="flex items-center gap-2.5">
           <a
-            href="mailto:chhunnaouk168@gmail.com"
-            class="inline-flex items-center gap-2 bg-ink text-cream font-display font-800 text-[15px] tracking-[0.06em] uppercase px-6 py-2.5 hover:bg-ink/85 transition-colors duration-200 whitespace-nowrap shadow-sm"
+            href="/cv.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-[#D44A1C] text-white font-display font-800 text-[13px] lg:text-[14px] tracking-[0.06em] uppercase px-4 py-2 hover:bg-[#B83E15] transition-colors duration-200 whitespace-nowrap shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>CV</span>
+          </a>
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 bg-ink text-cream font-display font-800 text-[13px] lg:text-[14px] tracking-[0.06em] uppercase px-5 py-2 hover:bg-ink/85 transition-colors duration-200 whitespace-nowrap shadow-sm"
+            @click.prevent="scrollTo('#contact')"
           >
             Contact
           </a>
         </li>
       </ul>
 
-      <!-- Mobile actions (Quick Contact + Profile Avatar Menu) -->
-      <div class="md:hidden flex items-center gap-2.5">
+      <!-- Mobile actions (CV + Quick Contact + Profile Avatar Menu) -->
+      <div class="md:hidden flex items-center gap-2">
         <a
-          href="mailto:chhunnaouk168@gmail.com"
+          href="/cv.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-xs font-display font-800 tracking-wider uppercase bg-[#D44A1C] text-white px-3 py-1.5 rounded-full shadow-xs active:scale-95 transition-all"
+        >
+          CV
+        </a>
+        <a
+          href="#contact"
           class="inline-flex items-center text-xs font-display font-800 tracking-wider uppercase bg-ink text-white px-3.5 py-1.5 rounded-full shadow-xs active:scale-95 transition-all"
+          @click.prevent="scrollTo('#contact')"
         >
           Contact
         </a>
@@ -185,7 +206,6 @@ const links = [
   { href: '#experience', label: 'Experience', number: '04', desc: 'Career & Achievements' },
   { href: '#ai', label: 'AI & Data', number: '05', desc: 'Intelligent Automation' },
   { href: '#creative', label: 'Creative', number: '06', desc: 'Media & Digital Assets' },
-  { href: '#contact', label: 'Contact', number: '07', desc: 'Get in Touch Directly' },
 ]
 
 const scrollTo = (href: string) => {
